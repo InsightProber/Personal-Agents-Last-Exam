@@ -1,0 +1,3 @@
+# Evidence index
+
+Placeholder. Before the implementation is recorded, this file lists the commit under test, the Node and Chromium versions, the viewport and the synthetic practice account; one implemented screenshot for each of the six workflow pages; each workflow's sequence of steps, tied to its browser test and to the state read back over MCP; the reports of the public verifier, the business tests, the MCP script and the browser tests; the dataset's coverage report and hash; and the list of unfinished items. Reports and screenshots are generated under `.artifacts/corvane-provider/` and are not committed.
