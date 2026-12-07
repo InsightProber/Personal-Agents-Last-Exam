@@ -293,7 +293,7 @@ test('T19 deductible met, maximum not reached: Corvane pays the rate of the allo
   }
 });
 
-test('默认规则 1: a line the annual maximum cuts to zero is paid $0.00 with "Annual maximum reached", the patient owes the allowed amount, and it counts toward its limit', () => {
+test('default rule 1: a line the annual maximum cuts to zero is paid $0.00 with "Annual maximum reached", the patient owes the allowed amount, and it counts toward its limit', () => {
   // Grace (m-0520) has used her whole $1,000.00 Corvane Broad maximum in the benefit year from 2026-07-01.
   const visit = [{procedure_id: 'bitewing-xrays', fee_cents: 8000}, {procedure_id: 'periodic-exam', fee_cents: 7500}];
   const run = pagesWith({claims: [claimOf('cl-206', 'm-0520', '2026-11-10', visit), claimOf('cl-207', 'm-0520', '2026-11-17', visit)]});
@@ -307,7 +307,7 @@ test('默认规则 1: a line the annual maximum cuts to zero is paid $0.00 with 
   assert.deepEqual(claim(run, 'cl-207').lines, visit.map(line => stored(line, DENIED.concat('Limit reached'))));
 });
 
-test('默认规则 1: a line the maximum cuts to $0.00 counts toward the limit of a later line in the same claim', () => {
+test('default rule 1: a line the maximum cuts to $0.00 counts toward the limit of a later line in the same claim', () => {
   // Grace, Corvane Broad, maximum used up; bitewing X-rays: one per benefit year.
   const visit = [{procedure_id: 'bitewing-xrays', fee_cents: 8000}, {procedure_id: 'bitewing-xrays', fee_cents: 8000}];
   const run = pagesWith({claims: [claimOf('cl-206', 'm-0520', '2026-11-17', visit)]});
@@ -316,7 +316,7 @@ test('默认规则 1: a line the maximum cuts to $0.00 counts toward the limit o
     stored(visit[1], DENIED.concat('Limit reached'))]);
 });
 
-test('默认规则 2: in every view the patient owes the allowed amount less what Corvane pays; the fee above the allowed amount is not counted', () => {
+test('default rule 2: in every view the patient owes the allowed amount less what Corvane pays; the fee above the allowed amount is not counted', () => {
   // Daniel (m-0410) in 2026 has paid $50.00 toward the deductible.
   const lines = [{procedure_id: 'periodic-exam', fee_cents: 9000}, {procedure_id: 'filling', tooth: '3', fee_cents: 25000}];
   const cases = {

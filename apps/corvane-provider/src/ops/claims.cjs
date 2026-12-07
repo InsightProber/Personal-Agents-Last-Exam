@@ -6,9 +6,9 @@
  * Nothing here prices a line: claim.processed stores the amounts, and the reads show what is stored
  * (a denied line shows its reason and no amounts; see workflow-shared.cjs).
  */
-const {fail, nextId, ENUMS, ID_PREFIX} = require('../contract.cjs');
+const {fail, nextId, printDate, ENUMS, ID_PREFIX} = require('../contract.cjs');
 const {ref, viewRef, findMember, memberRef, today} = require('./shared.cjs');
-const {objects} = require('../model.cjs');
+const {allIds} = require('../model.cjs');
 const {newestFirst, checkRequest, resultLines, resultTotals} = require('./workflow-shared.cjs');
 
 const PAY = 'corvane_paid_cents', OWE = 'patient_owes_cents';
@@ -68,14 +68,14 @@ function get(ctx, data, args) {
 
 /**
  * claims.submit: a new received claim; the same claim sent twice is stored twice. A claim is for a
- * completed visit: a date of service after today is refused before the other checks.
+ * completed visit: a date of service after today is refused before the member, provider and line checks.
  */
 function submit(ctx, data, args) {
   const day = today(ctx, data);
-  if (args.date_of_service > day) fail('invalid_input', 'Date of service is after today, ' + day + '; a claim is for a completed visit.');
+  if (args.date_of_service > day) fail('invalid_input', 'Date of service is after today, ' + printDate(day) + '; a claim is for a completed visit.');
   const lines = checkRequest(data, args, args.date_of_service);
   const claim = {
-    id: nextId(ID_PREFIX.claim, objects(data)),
+    id: nextId(ID_PREFIX.claim, allIds(data)),
     member_id: args.member_id,
     provider_id: args.provider_id,
     date_of_service: args.date_of_service,

@@ -10,7 +10,7 @@
 const {fail, nextId, ENUMS, ID_PREFIX, LIMITS} = require('../contract.cjs');
 const {localDate, addDays} = require('../engine/dates.cjs');
 const {ref, viewRef, findMember, memberRef, today} = require('./shared.cjs');
-const {objects} = require('../model.cjs');
+const {allIds} = require('../model.cjs');
 const {newestFirst, checkRequest, resultLines, resultTotals} = require('./workflow-shared.cjs');
 
 const PAY = 'corvane_would_pay_cents', OWE = 'patient_would_owe_cents';
@@ -86,7 +86,7 @@ function get(ctx, data, args) {
 function request(ctx, data, args) {
   const lines = checkRequest(data, args, args.planned_date);
   const estimate = {
-    id: nextId(ID_PREFIX.estimate, objects(data)),
+    id: nextId(ID_PREFIX.estimate, allIds(data)),
     member_id: args.member_id,
     provider_id: args.provider_id,
     planned_date: args.planned_date,

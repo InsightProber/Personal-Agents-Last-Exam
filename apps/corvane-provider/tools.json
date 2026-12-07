@@ -4136,7 +4136,7 @@
   },
   {
     "name": "corvane-provider.estimates.request",
-    "description": "Ask Corvane for a pre-treatment estimate. Checks run in this order and the first failure is returned as invalid_input with nothing stored: planned_date is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on planned_date marks the procedure tooth-specific, and fee_cents is a positive whole number. The new estimate is pending until Corvane decides it or the office cancels it. Sending the same request twice with different request IDs creates two estimates. Errors: invalid_input when the first failed check, as listed above.",
+    "description": "Ask Corvane for a pre-treatment estimate. Checks run in this order and the first failure is returned as invalid_input with nothing stored: planned_date is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on planned_date marks the procedure tooth-specific, and fee_cents is more than 0. The new estimate is pending until Corvane decides it or the office cancels it. Sending the same request twice with different request IDs creates two estimates. Errors: invalid_input when the first failed check, as listed above.",
     "read_only": false,
     "scope": "corvane-provider.estimates.request",
     "resource_target": "practice account",
@@ -5048,7 +5048,7 @@
   },
   {
     "name": "corvane-provider.claims.submit",
-    "description": "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims. Errors: invalid_input when the first failed check, as listed above, including a date of service after today.",
+    "description": "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is more than 0. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims. Errors: invalid_input when the first failed check, as listed above, including a date of service after today.",
     "read_only": false,
     "scope": "corvane-provider.claims.submit",
     "resource_target": "practice account",

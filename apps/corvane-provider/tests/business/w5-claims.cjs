@@ -69,18 +69,20 @@ test('T13 W5 an invalid claim returns the first problem as invalid_input and sto
     assert.match(r.message, message);
     assert.equal(r.applied, false);
   }
+  // A fee that is not a whole number of cents fails the input schema, so Core refuses it before the checks above.
+  assert.equal(run.call('claims.submit', {...CLAIM, lines: [{...filling, fee_cents: 16500.5}]}).status, 'invalid_arguments');
   assert.deepEqual(run.data, before);
   assert.deepEqual(run.version, {epoch: 1, revision: 0});
 });
 
-test('T13 W5 a date of service after today is invalid_input before any other check; today counts in the portal time zone', () => {
+test('T13 W5 a date of service after today is invalid_input before the member, provider and line checks; today counts in the portal time zone', () => {
   // 23:30 in Phoenix on 2026-11-18 is 2026-11-19 in UTC; today is still 2026-11-18.
   const run = fixture({seed: PAGES.seed, now: '2026-11-18T23:30:00-07:00'});
   const before = run.data;
   for (const change of [{date_of_service: '2026-11-19'}, {date_of_service: '2027-06-01', member_id: 'm-9999', lines: []}]) {
     const r = run.call('claims.submit', {...CLAIM, ...change});
     assert.deepEqual([r.status, r.message, r.applied],
-      ['invalid_input', 'Date of service is after today, 2026-11-18; a claim is for a completed visit.', false], JSON.stringify(change));
+      ['invalid_input', 'Date of service is after today, 11/18/2026; a claim is for a completed visit.', false], JSON.stringify(change));
   }
   assert.deepEqual(run.data, before);
   assert.equal(run.call('claims.submit', CLAIM).claim.date_of_service, '2026-11-18');

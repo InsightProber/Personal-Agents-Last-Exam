@@ -108,4 +108,5 @@ test('contract helpers: tooth, next ID, limit text, benefit year type', () => {
   assert.equal(limitText({period: 'none', per: 'member'}), 'No limit');
   assert.equal(benefitYearType(1), 'Calendar year');
   assert.equal(benefitYearType(7), 'Starts July 1');
+  assert.equal(contract.printDate('2026-03-09'), '03/09/2026');
 });

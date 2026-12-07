@@ -117,7 +117,7 @@ module.exports = [
     },
   },
   {
-    name: '默认规则 12: the procedure drop-down names the procedures only and does not hint which need a tooth',
+    name: 'default rule 12: the procedure drop-down names the procedures only and does not hint which need a tooth',
     scene: 'lookup-answers',
     async run(t) {
       const { page } = t;

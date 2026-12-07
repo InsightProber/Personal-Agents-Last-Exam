@@ -9,7 +9,7 @@
  */
 const {fail, nextId, ENUMS, ID_PREFIX} = require('../contract.cjs');
 const {memberRef} = require('./shared.cjs');
-const {objects} = require('../model.cjs');
+const {allIds} = require('../model.cjs');
 const {newestFirst} = require('./workflow-shared.cjs');
 
 function findThread(data, threadId) {
@@ -90,7 +90,7 @@ function send(ctx, data, args) {
       if (!ENUMS.about_kind.includes(about.kind)) fail('invalid_input', 'A thread can be about a member, a claim or an estimate.');
       aboutObject(data, about);
     }
-    thread = {id: nextId(ID_PREFIX.thread, objects(data)), subject, ...(about ? {about: {kind: about.kind, id: about.id}} : {}), messages: []};
+    thread = {id: nextId(ID_PREFIX.thread, allIds(data)), subject, ...(about ? {about: {kind: about.kind, id: about.id}} : {}), messages: []};
   } else {
     if (subject || about) fail('invalid_input', 'Subject and about are only for a new thread; leave them out to write in ' + args.thread_id + '.');
     thread = findThread(data, args.thread_id);

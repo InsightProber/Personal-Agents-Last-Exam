@@ -30,6 +30,16 @@ function objects(data) {
   return records(data).map(r => r.id);
 }
 
+/**
+ * Every ID in the seed: the practice, its providers, the networks, procedures, plans and plan
+ * versions, and every record. Step 2 requires them to be unique, and a new object's ID
+ * (contract.nextId) is chosen outside them.
+ */
+function allIds(data) {
+  return [data.practice, ...data.practice.providers, ...data.networks, ...data.procedures, ...data.plans,
+    ...data.plans.flatMap(p => p.versions), ...records(data)].map(x => x.id);
+}
+
 /** No record points into another App. */
 function references() {
   return [];
@@ -59,13 +69,10 @@ function checkReferences(data) {
     invalid('timezone ' + data.timezone + ' is not an IANA time zone.');
   }
   const seen = new Set();
-  const unique = id => {
+  for (const id of allIds(data)) {
     if (seen.has(id)) invalid('The ID ' + id + ' is used twice.');
     seen.add(id);
-  };
-  const versions = data.plans.flatMap(p => p.versions);
-  [data.practice, ...data.practice.providers, ...data.networks, ...data.procedures, ...data.plans, ...versions,
-    ...records(data)].forEach(x => unique(x.id));
+  }
   if (seen.has(OUT_OF_NETWORK)) invalid(OUT_OF_NETWORK + ' is reserved for the out-of-network view.');
 
   const byId = list => new Map(list.map(x => [x.id, x]));
@@ -309,4 +316,4 @@ function validateSeed(ctx, data) {
   checkPaidLines(data);
 }
 
-module.exports = {validateSeed, records, objects, references, assetReferences};
+module.exports = {validateSeed, records, objects, allIds, references, assetReferences};

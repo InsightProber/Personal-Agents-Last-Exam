@@ -1,5 +1,5 @@
 'use strict';
-// 默认规则 (default rules): how the engine answers where the proposal is silent, one named test per
+// Default rules: how the engine answers where the proposal is silent, one named test per
 // rule, numbered 3-9 and 11; rules with other numbers are tested with the features they concern.
 // The engine tests start from the page-state seed without paid lines and write the history they
 // need; the others send calls and events to the page-state seed through the harness.
@@ -37,7 +37,7 @@ function renew(d, from, change = () => {}) {
 const NO = (reason, next) => ({payable: false, reason, next_date: next});
 const YES = {payable: true, reason: null, next_date: null};
 
-test('默认规则 3: a member not yet effective is next payable from the effective date; a terminated member has no next date', () => {
+test('default rule 3: a member not yet effective is next payable from the effective date; a terminated member has no next date', () => {
   const d = bare();
   const elena = member(d, 'm-0415'), carmen = member(d, 'm-0411');
   assert.deepEqual(payable.answer(d, elena, 'periodic-exam', null, '2026-11-18'), NO('coverage', '2026-12-01'));
@@ -49,7 +49,7 @@ test('默认规则 3: a member not yet effective is next payable from the effect
     'a later plan version does not bring back a terminated member');
 });
 
-test('默认规则 4: the next payable date passes all five checks on that day before it is printed', () => {
+test('default rule 4: the next payable date passes all five checks on that day before it is printed', () => {
   const d = bare();
   const daniel = member(d, 'm-0410');
   // Two per 12 months, used on January 1 and March 1: the next January 1 is payable again.
@@ -65,7 +65,7 @@ test('默认规则 4: the next payable date passes all five checks on that day b
   assert.deepEqual(payable.answer(d, daniel, 'implant', '3', '2026-11-18'), NO('not_covered', '2027-01-01'));
 });
 
-test('默认规则 5: with a per-tooth limit and no tooth, the limit is not checked and the last paid date is any tooth\'s latest', () => {
+test('default rule 5: with a per-tooth limit and no tooth, the limit is not checked and the last paid date is any tooth\'s latest', () => {
   const d = bare();
   const daniel = member(d, 'm-0410');
   tessaline(d).versions[0].rules.extraction.tooth_required = false;
@@ -81,7 +81,7 @@ test('默认规则 5: with a per-tooth limit and no tooth, the limit is not chec
   assert.equal(payable.lastPaidDate(d, 'm-0410', 'extraction', null, '2026-11-18'), '2026-08-05');
 });
 
-test('默认规则 6: the whole group is replayed by date, so paid lines after the asked date count', () => {
+test('default rule 6: the whole group is replayed by date, so paid lines after the asked date count', () => {
   const d = bare();
   const daniel = member(d, 'm-0410');
   paid(d, 'm-0410', '2026-02-10', 'cleaning');
@@ -94,7 +94,7 @@ test('默认规则 6: the whole group is replayed by date, so paid lines after t
     'a filling within 24 months before a paid one breaks the limit too');
 });
 
-test('默认规则 7: born on February 29, a member turns a year older on March 1 in common years; adding months stops at the month end', () => {
+test('default rule 7: born on February 29, a member turns a year older on March 1 in common years; adding months stops at the month end', () => {
   const d = bare();
   d.members.push({id: 'm-0416', subscriber_id: 'm-0410', relationship: 'child', last_name: 'Peña', first_name: 'Lucía',
     date_of_birth: '2008-02-29', plan_id: 'plan-tessaline', effective_on: '2025-01-01'});
@@ -112,7 +112,7 @@ test('默认规则 7: born on February 29, a member turns a year older on March 
   assert.deepEqual(payable.answer(d, member(d, 'm-0410'), 'filling', '19', '2025-12-01'), NO('limit', '2026-02-28'));
 });
 
-test('默认规则 8: an orthodontic age limit applies to the age on the day treatment started', () => {
+test('default rule 8: an orthodontic age limit applies to the age on the day treatment started', () => {
   const d = bare();
   const sofia = member(d, 'm-0412');
   assert.deepEqual(payable.answer(d, sofia, 'ortho-treatment', null, '2033-05-08'), YES, 'the last day before her 19th birthday');
@@ -122,7 +122,7 @@ test('默认规则 8: an orthodontic age limit applies to the age on the day tre
   assert.deepEqual(payable.answer(d, sofia, 'fluoride', null, '2034-06-01'), NO('age', null), 'other procedures use the age on the day');
 });
 
-test('默认规则 8: treatment started at 18 years 11 months; instalments after the 19th birthday are payable and post', () => {
+test('default rule 8: treatment started at 18 years 11 months; instalments after the 19th birthday are payable and post', () => {
   const d = pages();
   member(d, 'm-0413').date_of_birth = '2007-03-20';
   paid(d, 'm-0413', '2026-02-16', 'ortho-treatment');
@@ -143,7 +143,7 @@ test('默认规则 8: treatment started at 18 years 11 months; instalments after
     'no treatment under way: the age on the day');
 });
 
-test('默认规则 9: the last plan version has no end date and answers every later date', () => {
+test('default rule 9: the last plan version has no end date and answers every later date', () => {
   const d = bare();
   const t = tessaline(d);
   renew(d, '2026-01-01', v => { v.views['corvane-select'].deductible_individual_cents = 7500; });
@@ -154,7 +154,7 @@ test('默认规则 9: the last plan version has no end date and answers every la
   assert.deepEqual(payable.answer(d, member(d, 'm-0410'), 'periodic-exam', null, '2031-06-30'), YES);
 });
 
-test('默认规则 11: coverage.changed replaces an earlier end date; a later one restores coverage up to it', () => {
+test('default rule 11: coverage.changed replaces an earlier end date; a later one restores coverage up to it', () => {
   const run = harness.pages('sandbox');
   const status = date => run.call('eligibility.get', {member_id: 'm-0411', date}).member.coverage_status;
   const end = (minute, terminatedOn) => run.event({event_id: 'ev-r11-' + minute, at: '2026-11-18T10:0' + minute + ':00-07:00',

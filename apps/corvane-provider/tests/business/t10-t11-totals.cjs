@@ -172,7 +172,7 @@ test('service.posted refuses a service dated after today in the portal time zone
     payload: {member_id: 'm-0410', date, procedure_id: 'filling', tooth: '5', allowed_cents: 14000, paid_cents: 11200}});
   const before = run.data;
   const refused = at('22:00:00', '2026-11-19');
-  assert.deepEqual([refused.status, refused.message], ['invalid_input', 'The service date 2026-11-19 is after today, 2026-11-18.']);
+  assert.deepEqual([refused.status, refused.message], ['invalid_input', 'The service date 11/19/2026 is after today, 11/18/2026.']);
   assert.deepEqual(run.data, before);
   assert.equal(at('23:00:00', '2026-11-18').status, 'committed', 'today itself');
 });

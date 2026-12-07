@@ -52,7 +52,7 @@ function reprice(seed) {
     ...seed.estimates.filter(e => e.status === 'answered').map(e => [e, e.decided_at, e.planned_date])];
   for (const [owner, at, date] of decided) {
     const before = cutSeed(family(seed, members.get(owner.member_id)), new Date(Date.parse(at) - 1).toISOString());
-    const priced = b.priceLines({}, before, before.members.find(m => m.id === owner.member_id), owner.network_id, date, bareLines(owner.lines));
+    const priced = b.priceLines(before, before.members.find(m => m.id === owner.member_id), owner.network_id, date, bareLines(owner.lines));
     owner.lines.forEach((l, i) => {
       const p = priced[i], again = {outcome: p.outcome, allowed_cents: p.allowed_cents, deductible_cents: p.deductible_cents, paid_cents: p.paid_cents,
         patient_cents: p.patient_cents, reason: p.reason ? REASONS[p.reason] : undefined, note: p.note ? NOTES[p.note] : undefined};

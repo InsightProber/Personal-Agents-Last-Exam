@@ -116,6 +116,7 @@ test('T17 a blank message, a new thread without a subject, or a reply with a sub
   const before = run.data;
   const ONLY_NEW = /^Subject and about are only for a new thread; leave them out to write in th-9\.$/;
   const cases = [
+    [{thread_id: 'th-9', text: ''}, /^Message text cannot be blank\.$/],
     [{thread_id: 'th-9', text: '   '}, /^Message text cannot be blank\.$/],
     [{subject: 'Eligibility', text: '\n'}, /^Message text cannot be blank\.$/],
     [{text: 'Hello'}, /^A new thread needs a subject\.$/],
@@ -138,8 +139,8 @@ test('T17 thread.replied refuses blank text with invalid_input and changes nothi
   const before = run.data;
   const reply = (n, threadId, text) => run.event({event_id: 'ev-reply-text-' + n, at: '2026-11-18T14:30:00-07:00',
     operation: 'thread.replied', payload: {thread_id: threadId, text}});
-  // Blank text is refused before the thread is looked for, as in threads.send.
-  for (const [n, threadId, text] of [[1, 'th-9', '   '], [2, 'th-8', '\n\t '], [3, 'th-99', ' ']]) {
+  // Blank text, empty included, is refused before the thread is looked for, as in threads.send.
+  for (const [n, threadId, text] of [[1, 'th-9', '   '], [2, 'th-8', '\n\t '], [3, 'th-99', ' '], [5, 'th-9', '']]) {
     const r = reply(n, threadId, text);
     assert.deepEqual([r.status, r.message, r.applied], ['invalid_input', 'Message text cannot be blank.', false], JSON.stringify(text));
   }

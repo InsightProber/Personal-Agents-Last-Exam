@@ -130,10 +130,8 @@ function makeClock(zone) {
  * are answered and other offices' service lines on their date, each by engine/pricing.price on the
  * seed as it stands at that moment. tools/check-dataset.cjs prices again through it.
  */
-function priceLines(state, data, member, viewId, date, lines) {
-  const priced = pricing.price(data, member, viewId, date, lines);
-  state.pricing = 'engine';
-  return priced;
+function priceLines(data, member, viewId, date, lines) {
+  return pricing.price(data, member, viewId, date, lines);
 }
 
 /** The network a practice provider is in on a date (a generator-only table; the portal does not show it). */
@@ -560,7 +558,7 @@ function simulate(g, data, visits, claims, estimates) {
   for (const {kind, item} of events) {
     if (kind === 'service') {
       const member = g.memberById.get(item.member_id), lines = priceable(g, item.lines, item.date, item.place);
-      priceLines(g, data, member, g.offices.get(item.place).view, item.date, bare(lines)).forEach((p, i) => {
+      priceLines(data, member, g.offices.get(item.place).view, item.date, bare(lines)).forEach((p, i) => {
         if (p.outcome !== 'paid') return;
         data.services.push({id: 'sv-' + String(++services).padStart(4, '0'), member_id: member.id, date: item.date,
           procedure_id: lines[i].procedure_id, ...(lines[i].tooth ? {tooth: lines[i].tooth} : {}),
@@ -570,13 +568,13 @@ function simulate(g, data, visits, claims, estimates) {
     else if (kind === 'void') Object.assign(item.record, {status: 'voided', voided_at: item.voided});
     else if (kind === 'process') {
       const c = item.record, view = networkOn(g.ref.portal, c.provider_id, c.date_of_service);
-      const priced = priceLines(g, data, g.memberById.get(c.member_id), view, c.date_of_service, bare(c.lines));
+      const priced = priceLines(data, g.memberById.get(c.member_id), view, c.date_of_service, bare(c.lines));
       Object.assign(c, {status: 'processed', processed_at: item.processed, network_id: view, lines: c.lines.map((l, i) => withPrice(l, priced[i]))});
     } else if (kind === 'request') data.estimates.push(item.record);
     else if (kind === 'cancel') Object.assign(item.record, {status: 'cancelled', cancelled_at: item.cancelled});
     else if (kind === 'decide') {
       const e = item.record, view = networkOn(g.ref.portal, e.provider_id, e.planned_date);
-      const priced = priceLines(g, data, g.memberById.get(e.member_id), view, e.planned_date, bare(e.lines));
+      const priced = priceLines(data, g.memberById.get(e.member_id), view, e.planned_date, bare(e.lines));
       Object.assign(e, {status: 'answered', decided_at: item.decided, network_id: view, lines: e.lines.map((l, i) => withPrice(l, priced[i]))});
     }
   }
@@ -745,7 +743,7 @@ function declaration(seed, meta) {
 /** Builds everything in memory: {seed, text, sha256, meta, dataset, coverage}. */
 function build() {
   const ref = reference(), window = ref.portal.window;
-  const g = {ref, now: ms(ref.portal.virtual_now), clock: makeClock(ref.portal.timezone), pricing: null,
+  const g = {ref, now: ms(ref.portal.virtual_now), clock: makeClock(ref.portal.timezone),
     procById: new Map(ref.procedures.map(p => [p.id, p])), offices: new Map(ref.portal.other_offices.map(o => [o.id, o]))};
   for (const c of ref.portal.practice.changes) g.clock.reserve(c.at);
   for (const n of ref.messages.notices) g.clock.reserve(n.posted_at);
@@ -771,7 +769,7 @@ function build() {
   data.notices = ref.messages.notices.map((n, i) => ({id: 'nt-' + pad(i + 1), title: n.title, text: n.text, posted_at: n.posted_at}));
 
   const text = serialize(data), sha256 = crypto.createHash('sha256').update(text).digest('hex');
-  const meta = {sha256, bytes: Buffer.byteLength(text), pricing: g.pricing, window, virtualNow: ref.portal.virtual_now,
+  const meta = {sha256, bytes: Buffer.byteLength(text), pricing: 'engine', window, virtualNow: ref.portal.virtual_now,
     cases: ref.cases.length, seedFile: FILES.seed, generator: GENERATOR, caseMembers: cases.flatMap(f => f.members.map(m => m.id))};
   const {report} = require('./coverage-report.cjs');
   return {seed: data, text, sha256, meta, dataset: JSON.stringify(declaration(data, meta), null, 2) + '\n', coverage: report(data, meta)};

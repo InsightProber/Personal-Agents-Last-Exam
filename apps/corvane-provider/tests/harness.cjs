@@ -39,7 +39,6 @@ const eventValid = compile(read(app.schemas.events), schemaDir);
 const tools = new Map(read(app.tools).map(t => [t.name, {...t, validateInput: compile(t.inputSchema, root), validateOutput: compile(t.outputSchema, root)}]));
 
 const PAGES = Object.freeze({seed: 'tests/fixtures/pages.seed.json', now: read('tests/fixtures/pages.clock.json').initial_time});
-const SKIP_PREFIX = 'not implemented:';
 
 const copy = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
 function freeze(o) {
@@ -169,20 +168,12 @@ function sentArgs(name, args, version, n) {
 
 /**
  * Runs a scene's calls in order on a fresh page-state run under scene.profile, with a fresh
- * request_id and the current expected_version for each write. Stops at the first result whose
- * message starts with "not implemented:".
- * @returns {{results: object[], stopped: null|{index: number, message: string}}} results holds
- *   sceneResult() of each call that ran (the stopping call excluded)
+ * request_id and the current expected_version for each write.
+ * @returns {object[]} sceneResult() of each call, in order
  */
 function playScene(scene) {
   const run = pages(scene.profile);
-  const results = [];
-  for (const [i, c] of scene.calls.entries()) {
-    const result = run.call(c.name, sentArgs(c.name, c.arguments, run.version, i + 1));
-    if (typeof result.message === 'string' && result.message.startsWith(SKIP_PREFIX)) return {results, stopped: {index: i, message: result.message}};
-    results.push(sceneResult(result));
-  }
-  return {results, stopped: null};
+  return scene.calls.map((c, i) => sceneResult(run.call(c.name, sentArgs(c.name, c.arguments, run.version, i + 1))));
 }
 
 /**
@@ -212,4 +203,4 @@ function sceneProblems(scene) {
   return problems;
 }
 
-module.exports = {fixture, pages, playScene, sceneProblems, sceneResult, PAGES, SKIP_PREFIX};
+module.exports = {fixture, pages, playScene, sceneProblems, sceneResult, PAGES};

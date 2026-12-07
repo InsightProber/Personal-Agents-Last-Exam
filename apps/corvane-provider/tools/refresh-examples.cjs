@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Rewrites the results of the example scenes in tests/fixtures/examples/ with what the operations
-// return on the page-state seed (tests/harness.cjs, playScene). A scene is rewritten up to its first
-// call that answers "not implemented:"; later calls keep their hand-written results.
+// return on the page-state seed (tests/harness.cjs, playScene).
 // Usage, in this folder: node tools/refresh-examples.cjs [scene-name ...]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,10 +19,8 @@ if (unknown.length) {
     const name = file.slice(0, -'.json'.length);
     if (wanted.length && !wanted.includes(name)) continue;
     const scene = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-    const {results, stopped} = playScene(scene);
-    results.forEach((result, i) => { scene.calls[i].result = result; });
+    playScene(scene).forEach((result, i) => { scene.calls[i].result = result; });
     fs.writeFileSync(path.join(dir, file), JSON.stringify(scene, null, 2) + '\n');
-    console.log(name + ': ' + results.length + ' of ' + scene.calls.length + ' results refreshed' +
-      (stopped ? '; stopped at call ' + (stopped.index + 1) + ' (' + stopped.message + ')' : ''));
+    console.log(name + ': ' + scene.calls.length + ' results refreshed');
   }
 }

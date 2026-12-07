@@ -60,7 +60,7 @@ test('Dataset: passes the seed schema and seed validation, has no duplicate reco
   }
 });
 
-test('默认规则 13：交付数据集的时区是 America/Phoenix', () => {
+test('default rule 13: the delivered dataset is in the America/Phoenix time zone', () => {
   assert.equal(seed.timezone, 'America/Phoenix');
   assert.equal(localDate(NOW, seed.timezone), '2026-12-31');
   const instants = [...seed.practice.changes.map(c => c.at), ...seed.claims.flatMap(c => [c.submitted_at, c.processed_at, c.voided_at]),

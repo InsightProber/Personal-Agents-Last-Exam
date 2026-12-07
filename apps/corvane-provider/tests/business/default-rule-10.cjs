@@ -1,11 +1,11 @@
 'use strict';
-// 默认规则 10, a default where the proposal is silent: the portal accepts the same claim, estimate
+// Default rule 10, a default where the proposal is silent: the portal accepts the same claim, estimate
 // request or message twice. Only a resent request_id is a retry, and Core answers it with the stored receipt.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {pages} = require('../harness.cjs');
 
-test('默认规则 10: the same claim, estimate request or message sent twice is stored twice; a resent request_id is not', () => {
+test('default rule 10: the same claim, estimate request or message sent twice is stored twice; a resent request_id is not', () => {
   const run = pages();
   const claim = {member_id: 'm-0410', provider_id: 'prov-okafor', date_of_service: '2026-11-18',
     lines: [{procedure_id: 'periodic-exam', fee_cents: 7500}]};

@@ -5,8 +5,9 @@
  * Throw not_found / invalid_input as listed; Core then validates the result (seed schema and
  * validateSeed), so the handler does not repeat those checks.
  */
-const {fail, nextId, ID_PREFIX} = require('../contract.cjs');
+const {fail, nextId, printDate, ID_PREFIX} = require('../contract.cjs');
 const {isDate, localDate} = require('../engine/dates.cjs');
+const {allIds} = require('../model.cjs');
 
 function apply(ctx, data, event) {
   const p = event.payload;
@@ -14,9 +15,9 @@ function apply(ctx, data, event) {
   if (!data.procedures.some(x => x.id === p.procedure_id)) fail('not_found', 'No procedure has the ID ' + p.procedure_id + '.');
   if (!isDate(p.date)) fail('invalid_input', 'The date ' + p.date + ' is not a calendar date.');
   const today = localDate(ctx.virtual_now, data.timezone);
-  if (p.date > today) fail('invalid_input', 'The service date ' + p.date + ' is after today, ' + today + '.');
+  if (p.date > today) fail('invalid_input', 'The service date ' + printDate(p.date) + ' is after today, ' + printDate(today) + '.');
   data.services.push({
-    id: nextId(ID_PREFIX.service, data.services.map(s => s.id)),
+    id: nextId(ID_PREFIX.service, allIds(data)),
     member_id: p.member_id,
     date: p.date,
     procedure_id: p.procedure_id,

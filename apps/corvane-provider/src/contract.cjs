@@ -20,7 +20,10 @@
  *     applied or trace: Core owns them.
  *   - Input schemas only fix types and required keys (and forbid unknown keys); formats, ranges and
  *     line counts are checked by the handlers and answered with invalid_input and a sentence a
- *     person can read. The sentences live in src/ops/ and src/operations.cjs, not here.
+ *     person can read. The sentences live in src/ops/, src/events/ and src/operations.cjs, not here.
+ *     A sentence prints a date the way the pages do, MM/DD/YYYY (printDate); an input that is not
+ *     a calendar date is quoted as given. Seed validation (invalid_seed) quotes the seed's own
+ *     values, YYYY-MM-DD, because it points at stored records.
  */
 const APP_ID = 'corvane-provider';
 const OUT_OF_NETWORK = 'out-of-network';
@@ -161,11 +164,6 @@ function fail(code, message) {
   throw Object.assign(new Error(message), {code});
 }
 
-/** Placeholder handlers throw this until the operation is implemented; tests treat it as skipped. */
-function notImplemented(what) {
-  fail('invalid_state', 'not implemented: ' + what);
-}
-
 /**
  * Normalize a tooth given in an input. Universal numbering: permanent teeth 1-32, primary teeth A-T.
  * Accepts surrounding spaces, leading zeros ("03") and lowercase letters ("a").
@@ -188,21 +186,23 @@ function normalizeTooth(value) {
 /**
  * The ID for a new object: the prefix and the largest number among existing IDs of the form
  * prefix + digits, plus one, zero-padded to the widest existing number ('cl-204' -> 'cl-205',
- * 'sv-0121' -> 'sv-0122', 'th-9' -> 'th-10'; none yet -> prefix + '1'). No randomness.
+ * 'sv-0121' -> 'sv-0122', 'th-9' -> 'th-10'; none yet -> prefix + '1'). No randomness. Numbers
+ * are exact at any length, so the new number is above every existing one: the new ID equals no
+ * ID in ids, whatever their numbering (gaps, widths, other suffixes) or kind.
  * @param {string} prefix one of ID_PREFIX
- * @param {Iterable<string>} ids existing IDs of that kind
+ * @param {Iterable<string>} ids every ID in the seed (model.cjs, allIds), not only those of one kind
  * @returns {string}
  */
 function nextId(prefix, ids) {
-  let max = 0, width = 1;
+  let max = 0n, width = 1;
   for (const id of ids) {
     if (typeof id !== 'string' || !id.startsWith(prefix)) continue;
     const digits = id.slice(prefix.length);
     if (!/^[0-9]+$/.test(digits)) continue;
-    max = Math.max(max, Number(digits));
+    if (BigInt(digits) > max) max = BigInt(digits);
     width = Math.max(width, digits.length);
   }
-  return prefix + String(max + 1).padStart(width, '0');
+  return prefix + String(max + 1n).padStart(width, '0');
 }
 
 /**
@@ -233,6 +233,11 @@ function limitText(limit) {
  */
 function benefitYearType(startMonth) {
   return startMonth === 1 ? TEXT.calendar_year : 'Starts ' + MONTHS[startMonth - 1] + ' 1';
+}
+
+/** A date as pages and sentences print it: '2026-11-18' -> '11/18/2026'. */
+function printDate(date) {
+  return date.slice(5, 7) + '/' + date.slice(8, 10) + '/' + date.slice(0, 4);
 }
 
 /** 'practice.get' -> 'corvane-provider.practice.get'; full names pass through. */
@@ -646,7 +651,7 @@ const OPERATIONS = [
   },
   {
     name: 'estimates.request', read_only: false, module: 'estimates', handler: 'request',
-    description: 'Ask Corvane for a pre-treatment estimate. Checks run in this order and the first failure is returned as invalid_input with nothing stored: planned_date is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member\'s plan version on planned_date marks the procedure tooth-specific, and fee_cents is a positive whole number. The new estimate is pending until Corvane decides it or the office cancels it. Sending the same request twice with different request IDs creates two estimates.',
+    description: 'Ask Corvane for a pre-treatment estimate. Checks run in this order and the first failure is returned as invalid_input with nothing stored: planned_date is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member\'s plan version on planned_date marks the procedure tooth-specific, and fee_cents is more than 0. The new estimate is pending until Corvane decides it or the office cancels it. Sending the same request twice with different request IDs creates two estimates.',
     input: {
       member_id: I.member_id,
       provider_id: I.provider_id,
@@ -670,7 +675,7 @@ const OPERATIONS = [
   },
   {
     name: 'claims.submit', read_only: false, module: 'claims', handler: 'submit',
-    description: "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims.",
+    description: "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is more than 0. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims.",
     input: {
       member_id: I.member_id,
       provider_id: I.provider_id,
@@ -737,7 +742,7 @@ const OPERATIONS = [
 const ERRORS = Object.freeze({
   invalid_input: 'A business check failed; message is a sentence a person can read.',
   not_found: 'An ID names nothing in this practice account.',
-  invalid_state: 'The object is no longer in a state that allows the write. Placeholder handlers also use it, with a message starting "not implemented:".',
+  invalid_state: 'The object is no longer in a state that allows the write.',
   invalid_seed: 'validateSeed rejected the data: at load, or after a write or an event.'
 });
 const CORE_ERRORS = Object.freeze(['invalid_arguments', 'permission_denied', 'stale_version', 'idempotency_conflict',
@@ -752,7 +757,7 @@ const VIEW_ID = {type: 'string', pattern: ID_PATTERN};
 const EVENTS = [
   {
     operation: 'claim.processed', file: 'claim-processed',
-    effect: 'A received claim is priced line by line under network, as of its date of service, and becomes processed (processed_at = at, network_id = network). Lines are priced in order: each takes the deductible and maximum left after the lines before it, and each paid line, $0 included, counts toward the limits of the lines after it. What is left counts every paid line already recorded in the benefit year of the date of service, whatever its date, so between two claims the one processed first is paid first. Paid lines join the member\'s history and totals. A voided or processed claim is left unchanged and the event still commits.',
+    effect: 'A received claim is priced line by line under network, as of its date of service, and becomes processed (processed_at = at, network_id = network). Lines are priced in order: each takes the deductible and maximum left after the lines before it, and each paid line, $0 included, counts toward the limits of the lines after it. What is left counts every paid line already recorded in the benefit year of the date of service (for the orthodontic lifetime maximum, every orthodontic payment in any year), whatever its date, so between two claims the one processed first is paid first. Paid lines join the member\'s history and totals. A voided or processed claim is left unchanged and the event still commits.',
     payload: {claim_id: S.id, network: VIEW_ID},
     errors: [
       {code: 'not_found', when: 'no claim has claim_id'},
@@ -761,7 +766,7 @@ const EVENTS = [
   },
   {
     operation: 'estimate.decided', file: 'estimate-decided',
-    effect: 'A pending estimate is priced under network as of its planned date and becomes answered (decided_at = at, network_id = network), valid for 180 days. Lines are priced in order as for claim.processed; what is left counts every paid line recorded in the benefit year of the planned date when the decision arrives. No total changes. A cancelled or answered estimate is left unchanged and the event still commits.',
+    effect: 'A pending estimate is priced under network as of its planned date and becomes answered (decided_at = at, network_id = network), valid for 180 days. Lines are priced in order as for claim.processed; what is left counts every paid line recorded in the benefit year of the planned date (for the orthodontic lifetime maximum, every orthodontic payment in any year) when the decision arrives. No total changes. A cancelled or answered estimate is left unchanged and the event still commits.',
     payload: {estimate_id: S.id, network: VIEW_ID},
     errors: [
       {code: 'not_found', when: 'no estimate has estimate_id'},
@@ -792,7 +797,7 @@ const EVENTS = [
   {
     operation: 'thread.replied', file: 'thread-replied',
     effect: 'Corvane\'s reply, trimmed, joins the thread as a message from corvane at the event time.',
-    payload: {thread_id: S.id, text: S.text},
+    payload: {thread_id: S.id, text: S.string},
     errors: [
       {code: 'invalid_input', when: 'the text is blank after trimming'},
       {code: 'not_found', when: 'no thread has thread_id'}
@@ -878,6 +883,6 @@ module.exports = {
   ANSWERS, REASONS, NOTES, COVERAGE_STATUS, CATEGORIES, PANELS, TEXT, MONTHS, PAGE_TEXT,
   ENUMS, LIMITS, ID_PREFIX, ID_PATTERN, DATE_PATTERN, TOOTH_PATTERN,
   OPERATIONS, EVENTS, ERRORS, CORE_ERRORS,
-  fail, notImplemented, normalizeTooth, nextId, limitText, benefitYearType, fullName, operation,
+  fail, normalizeTooth, nextId, limitText, benefitYearType, printDate, fullName, operation,
   buildTools, buildEventsSchema
 };

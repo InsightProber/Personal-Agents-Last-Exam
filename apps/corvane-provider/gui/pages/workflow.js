@@ -340,10 +340,21 @@ function linesEditor(procedures, initial, disabled) {
   draw(initial && initial.length ? initial : [{ procedure: '', tooth: '', fee: '' }]);
 
   // Draws the lines again without the empty ones, so that a row's number is its line
-  // number in the request, and a refusal that names a line names that row.
+  // number in the request, and a refusal that names a line names that row. Drawing makes
+  // new controls, so the focus moves with the lines: an entry of a kept row keeps it, and an
+  // empty row passes it to the row that takes its place, else to Add a line.
   function dropEmpty() {
-    const values = read().filter((value) => Object.values(value).some((text) => text.trim()));
-    if (values.length !== rows.length) draw(values);
+    const values = read();
+    const kept = values.map((value) => Object.values(value).some((text) => text.trim()));
+    if (kept.every(Boolean)) return;
+    const active = document.activeElement;
+    const focused = rows.findIndex((item) => item.element.contains(active));
+    const part = focused < 0 ? null : ['procedure', 'tooth', 'fee'].find((key) => rows[focused][key].contains(active));
+    draw(values.filter((_, index) => kept[index]));
+    if (focused < 0) return;
+    const next = rows[kept.slice(0, focused).filter(Boolean).length];
+    if (next) next[kept[focused] && part ? part : 'procedure'].control.focus();
+    else add.focus();
   }
 
   const table = ui.h('table', { class: 'table lines-editor' },

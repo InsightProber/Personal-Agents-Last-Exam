@@ -5,25 +5,33 @@
 //
 // Needs `npm ci` and `npx playwright install chromium` in the repository root.
 //
-// CORVANE_BROWSER_MODE=replay (default) answers every POST /api/call from the test's
-//   example scene in tests/fixtures/examples. The session, CSRF and /api/tools still
-//   come from the real Host, under the scene's profile.
+// Without CORVANE_BROWSER_MODE the three modes below run one after another, each with
+// its own Host run and report.
+// CORVANE_BROWSER_MODE=replay answers every POST /api/call from the test's example
+//   scene in tests/fixtures/examples. The session, CSRF and /api/tools still come from
+//   the real Host, under the scene's profile.
 // CORVANE_BROWSER_MODE=real lets every call reach the App through Core; the harness only
 //   watches them. The Host run is loaded once with the page-states seed at its fixed
 //   "today"; each test starts from env.reset to that seed under its scene's profile,
 //   then opens its pages.
+// CORVANE_BROWSER_MODE=dataset is real mode on the delivered dataset
+//   (data/corvane-2025-2026.seed.json at the clock data/dataset.json names). It runs the
+//   tests whose `modes` list 'dataset', and only those; no scene describes that data, so
+//   they take expected values from the operations themselves (t.read).
 // CORVANE_BROWSER_ONLY=<text> runs the tests whose name contains <text>.
-// PALE_WEB_REPORT_DIR sets where report.json and the screenshots go
-//   (default .artifacts/corvane-provider/browser/<mode>).
+// PALE_WEB_REPORT_DIR sets where report.json and the screenshots go (default
+//   .artifacts/corvane-provider/browser/<mode>); when all modes run, each goes to <mode>
+//   inside it.
 //
 // Test files are tests/browser/*.cjs; their names have no ".test." so that a bare
 // `node --test` does not pick them up. Each exports a list of
-//   {name, scene, run: async (t) => {...}, modes}
+//   {name, scene, run: async (t) => {...}, modes, profile}
 // where `scene` is a file name in tests/fixtures/examples (without .json); the test
-// runs under the scene's profile. `modes` is optional: ['real'] marks a test whose
-// calls the scene cannot answer, which replay mode then reports as skipped. Expected
-// values come from the scene, never from constants in the test. The test context `t`
-// is described in runTest.
+// runs under the scene's profile, else `profile`, else sandbox. `modes` is optional and
+// defaults to ['replay', 'real']: ['real'] marks a test whose calls the scene cannot
+// answer, which replay mode then reports as skipped; ['dataset'] a test of the delivered
+// dataset. Expected values come from the scene or, on the dataset, from t.read, never
+// from constants in the test. The test context `t` is described in runTest.
 //
 // A scene for a page: the shell reads practice.get when the portal opens and on Refresh,
 // before the page's own calls, so each stretch of a scene in which a page is opened,
@@ -37,6 +45,8 @@ const APP = 'corvane-provider';
 const pkg = path.resolve(__dirname, '..');
 const root = path.resolve(pkg, '../..');
 const fixtures = path.join(pkg, 'tests/fixtures');
+const MODES = ['replay', 'real', 'dataset'];
+const DEFAULT_MODES = ['replay', 'real'];
 const VIEWPORT = { width: 1280, height: 900 };
 // A zone far from the practice's, so a page that used the browser's clock or zone
 // would show the wrong day.
@@ -93,16 +103,26 @@ function pagesSeed() {
   return { data, virtualNow: clock.initial_time };
 }
 
-// The real shared Web Host for this package, plus one Infra connection to the same run.
+// The delivered dataset and the clock it is loaded at, as data/dataset.json declares them.
+function datasetSeed() {
+  const declared = JSON.parse(fs.readFileSync(path.join(pkg, 'data/dataset.json'), 'utf8')).sources[0].generation.parameters;
+  return { data: JSON.parse(fs.readFileSync(path.join(pkg, declared.seed_file), 'utf8')), virtualNow: declared.virtual_now };
+}
+
+// The real shared Web Host for this package, plus an Infra and an Agent connection to the
+// same run. The Agent connection reads for the tests (t.read), apart from the page's.
 async function startHost({ stateDir }) {
   const { start } = require(path.join(root, 'runtime/web/server.cjs'));
   const { Client } = require(path.join(root, 'runtime/client.cjs'));
   const registry = path.join(pkg, 'registry.json');
   const host = await start({ app: APP, registry, run: 'browser', stateDir, profile: 'sandbox' });
   const infra = new Client(APP, 'infra', host.run, stateDir, 'corvane-browser-test', { registry });
+  const agent = new Client(APP, 'agent', host.run, stateDir, 'corvane-browser-reads', { registry });
   try {
     await infra.initialize();
+    await agent.initialize();
   } catch (error) {
+    await Promise.allSettled([infra.close(), agent.close()]);
     await host.close();
     throw error;
   }
@@ -116,8 +136,9 @@ async function startHost({ stateDir }) {
       return reply.result.tools.map((tool) => tool.name);
     },
     infra: (name, args = {}) => infra.call(name, args),
+    agent: (name, args = {}) => agent.call(fullName(name), args),
     async close() {
-      await infra.close();
+      await Promise.allSettled([infra.close(), agent.close()]);
       await host.close();
     },
   };
@@ -227,19 +248,20 @@ function createReplay({ scene, catalog, permitted }) {
 }
 
 async function runTest(test, { mode, host, browser, out, scenesDir }) {
-  const entry = { name: test.name, file: test.file, scene: test.scene || null, profile: null, status: 'passed', checks: [], screenshots: [] };
-  if (test.modes && !test.modes.includes(mode)) {
+  const entry = { name: test.name, file: test.file, scene: test.scene || null, profile: null, status: 'passed', checks: [], screenshots: [], records: [] };
+  const modes = test.modes || DEFAULT_MODES;
+  if (!modes.includes(mode)) {
     entry.status = 'skipped';
-    entry.reason = `runs in ${test.modes.join(' and ')} mode only`;
+    entry.reason = `runs in ${modes.join(' and ')} mode only`;
     console.log(`SKIP ${test.name}\n     ${entry.reason}`);
     return entry;
   }
+  const real = mode !== 'replay';
   const problems = [];
   const allowed = [];
   const requests = [];
   const responses = [];
   const reading = [];
-  const notImplemented = new Set();
   let context;
   let page;
   let replay = null;
@@ -247,7 +269,7 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
   let events = 0;
   try {
     const scene = test.scene ? readScene(scenesDir, test.scene) : null;
-    const profile = (scene && scene.profile) || 'sandbox';
+    const profile = (scene && scene.profile) || test.profile || 'sandbox';
     entry.profile = profile;
     await management(host, 'env.reset', { expected_version: await stateVersion(host), profile }, 'ready');
     const permitted = new Set(await host.tools());
@@ -264,10 +286,7 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
       if (!isCall(response.request())) return;
       const answered = { name: callOf(response.request()).name, status: response.status(), body: null };
       responses.push(answered);
-      reading.push(response.json().then((body) => {
-        answered.body = body;
-        if (body && body.status === 'invalid_state' && /^not implemented:/.test(body.message || '')) notImplemented.add(answered.name);
-      }, () => {}));
+      reading.push(response.json().then((body) => { answered.body = body; }, () => {}));
     });
     if (replay) {
       await context.route(CALLS, async (route) => {
@@ -326,6 +345,10 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
         assert.ok(condition, name);
         entry.checks.push(name);
       },
+      // Keeps a fact for the evidence in the report, e.g. a write's receipt: {step, ...value}.
+      record(step, value) {
+        entry.records.push({ step, ...value });
+      },
       // Scene calls with their position: calls('practice.get'), call('practice.update', 0).
       calls: (name) => calls().filter((call) => !name || call.name === fullName(name)),
       call(name, nth = 0) {
@@ -338,10 +361,18 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
         if (!found) throw new Error(`Scene ${test.scene} has no ${fullName(name)} after call ${previous.index}`);
         return found;
       },
-      // The App's data as Core holds it (real mode only).
+      // The App's data as Core holds it (real and dataset modes; null in replay).
       async state() {
-        if (mode !== 'real') return null;
+        if (!real) return null;
         return (await management(host, 'env.snapshot', {}, 'ok')).snapshot.data;
+      },
+      // Real and dataset modes: an operation's answer on the test's own Agent connection,
+      // which is apart from the page's; a read must answer ok.
+      async read(name, args = {}) {
+        if (!real) throw new Error('t.read needs CORVANE_BROWSER_MODE=real or dataset');
+        const result = await host.agent(name, args);
+        assert.equal(result.status, 'ok', `${name}: ${JSON.stringify(result)}`);
+        return result;
       },
       // Arms a lost answer: the next call matching `predicate` reaches the App, but its
       // answer never reaches the page. Resolves once armed, with {answer}: a promise of
@@ -380,7 +411,7 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
       },
       async shot(name) {
         const file = `${slug(name)}.png`;
-        await page.screenshot({ path: path.join(out, file), fullPage: true });
+        await page.screenshot({ path: path.join(out, file), fullPage: true, animations: 'disabled', caret: 'hide' });
         entry.screenshots.push(file);
       },
       // The account changes elsewhere, so the page's next write gets stale_version.
@@ -399,15 +430,15 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
           payload: { notice_id: `nt-browser-${events + 1}`, title: 'Holiday hours', text: 'Provider Services is closed on November 26, 2026.' },
         });
       },
-      // Real mode: applies an App event through Infra (env.apply_event); it must commit.
+      // Real and dataset modes: applies an App event through Infra (env.apply_event); it must commit.
       async event(event) {
-        if (mode !== 'real') throw new Error('t.event needs CORVANE_BROWSER_MODE=real');
+        if (!real) throw new Error('t.event needs CORVANE_BROWSER_MODE=real or dataset');
         events += 1;
         return management(host, 'env.apply_event', { expected_version: await stateVersion(host), event }, 'committed');
       },
-      // Real mode: moves the run's virtual clock forward (env.advance_time).
+      // Real and dataset modes: moves the run's virtual clock forward (env.advance_time).
       async advanceTime(virtualNow) {
-        if (mode !== 'real') throw new Error('t.advanceTime needs CORVANE_BROWSER_MODE=real');
+        if (!real) throw new Error('t.advanceTime needs CORVANE_BROWSER_MODE=real or dataset');
         events += 1;
         return management(host, 'env.advance_time', { expected_version: await stateVersion(host), virtual_now: virtualNow, request_id: `browser-clock-${events}` }, 'committed');
       },
@@ -418,14 +449,13 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
     const unexpected = problems.filter((problem) => !allowed.some((pattern) => pattern.test(problem)));
     assert.deepEqual(unexpected, [], 'no page errors and no console errors');
   } catch (error) {
-    entry.status = notImplemented.size ? 'skipped' : 'failed';
-    if (notImplemented.size) entry.reason = `not implemented yet: ${[...notImplemented].join(', ')}`;
+    entry.status = 'failed';
     entry.error = error && error.stack ? error.stack : String(error);
     if (replay && replay.unmatched.length) entry.unmatched = replay.unmatched;
     if (problems.length) entry.browser_errors = problems;
-    if (page && entry.status === 'failed') {
+    if (page) {
       const file = `${slug(test.name)}-failed.png`;
-      await page.screenshot({ path: path.join(out, file), fullPage: true }).then(() => entry.screenshots.push(file), () => {});
+      await page.screenshot({ path: path.join(out, file), fullPage: true, animations: 'disabled', caret: 'hide' }).then(() => entry.screenshots.push(file), () => {});
     }
   } finally {
     if (context) await context.close();
@@ -434,35 +464,37 @@ async function runTest(test, { mode, host, browser, out, scenesDir }) {
   console.log(`${label} ${test.name}${entry.status === 'passed' ? ` (${entry.checks.length} checks)` : ''}`);
   if (entry.reason) console.log(`     ${entry.reason}`);
   if (entry.unmatched) for (const call of entry.unmatched) console.log(`     not in the scene: ${call.name} ${JSON.stringify(call.arguments)}: ${call.why}`);
-  if (entry.error) console.log((entry.status === 'skipped' ? entry.error.split('\n')[0] : entry.error).split('\n').map((line) => `     ${line}`).join('\n'));
+  if (entry.error) console.log(entry.error.split('\n').map((line) => `     ${line}`).join('\n'));
   return entry;
 }
 
-async function main(options = {}) {
-  const mode = options.mode || process.env.CORVANE_BROWSER_MODE || 'replay';
-  if (!['replay', 'real'].includes(mode)) throw new Error('CORVANE_BROWSER_MODE must be replay or real');
+// allowEmpty: a mode in which no test was chosen passes (all modes run, and the chosen tests
+// may belong to another).
+async function runMode(mode, options, out, { allowEmpty = false } = {}) {
   const only = options.only === undefined ? process.env.CORVANE_BROWSER_ONLY : options.only;
   const scenesDir = options.scenesDir || path.join(fixtures, 'examples');
-  const out = path.resolve(options.reportDir || process.env.PALE_WEB_REPORT_DIR || path.join(root, '.artifacts', APP, 'browser', mode));
   fs.mkdirSync(out, { recursive: true });
-  const tests = loadTests().filter((test) => !only || test.name.includes(only));
+  // Dataset tests run in dataset mode only, and the scene tests only in the other two.
+  const tests = loadTests().filter((test) => (test.modes || DEFAULT_MODES).includes('dataset') === (mode === 'dataset'))
+    .filter((test) => !only || test.name.includes(only));
   const report = { schema: 'corvane-provider.browser-report.v1', mode, checked_at: new Date().toISOString(), node: process.version, browser: null, viewport: VIEWPORT, browser_time_zone: BROWSER_TIME_ZONE, tests: [], passed: false };
   const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'corvane-browser-'));
   let host;
   let browser;
   try {
     host = await (options.startHost || startHost)({ stateDir });
-    if (mode === 'real') {
-      const seed = options.seed || pagesSeed();
-      await management(host, 'env.load_seed', { expected_version: await stateVersion(host), data: seed.data, virtual_now: seed.virtualNow }, 'ready');
+    if (mode !== 'replay') {
+      const seed = options.seed || (mode === 'dataset' ? datasetSeed() : pagesSeed());
+      const loaded = await management(host, 'env.load_seed', { expected_version: await stateVersion(host), data: seed.data, virtual_now: seed.virtualNow }, 'ready');
       const { snapshot } = await management(host, 'env.snapshot', {}, 'ok');
-      assert.equal(snapshot.virtual_now, seed.virtualNow, 'the run starts at the page-states seed time');
+      assert.equal(snapshot.virtual_now, seed.virtualNow, 'the run starts at the seed\'s time');
+      report.seed = { records: loaded.loaded, virtual_now: seed.virtualNow };
     }
     const { chromium } = require('playwright');
     browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
     report.browser = browser.version();
     for (const test of tests) report.tests.push(await runTest(test, { mode, host, browser, out, scenesDir }));
-    report.passed = report.tests.length > 0 && report.tests.every((test) => test.status !== 'failed');
+    report.passed = (report.tests.length > 0 || allowEmpty) && report.tests.every((test) => test.status !== 'failed');
   } catch (error) {
     report.error = error && error.stack ? error.stack : String(error);
     console.error(report.error);
@@ -477,11 +509,29 @@ async function main(options = {}) {
   return report;
 }
 
+// One mode's report, or, when no mode is chosen, {passed, modes: [report, ...]} of all three.
+async function main(options = {}) {
+  const chosen = options.mode || process.env.CORVANE_BROWSER_MODE;
+  const base = options.reportDir || process.env.PALE_WEB_REPORT_DIR;
+  if (chosen) {
+    if (!MODES.includes(chosen)) throw new Error(`CORVANE_BROWSER_MODE must be one of ${MODES.join(', ')}`);
+    return runMode(chosen, options, path.resolve(base || path.join(root, '.artifacts', APP, 'browser', chosen)));
+  }
+  const only = options.only === undefined ? process.env.CORVANE_BROWSER_ONLY : options.only;
+  const reports = [];
+  for (const mode of MODES) reports.push(await runMode(mode, options, path.resolve(base || path.join(root, '.artifacts', APP, 'browser'), mode), { allowEmpty: Boolean(only) }));
+  // A run that chose no test at all fails: CORVANE_BROWSER_ONLY matched no test name.
+  const ran = reports.reduce((sum, report) => sum + report.tests.length, 0);
+  if (!ran) console.log(only ? `No test name contains "${only}".` : 'No browser test was found.');
+  return { passed: ran > 0 && reports.every((report) => report.passed), modes: reports };
+}
+
 if (require.main === module) {
   main().then((report) => { if (!report.passed) process.exitCode = 1; }, (error) => { console.error(error); process.exitCode = 1; });
 }
 
 // main(options) runs the suite programmatically. Options: mode, only, scenesDir,
-// reportDir, seed ({data, virtualNow}, real mode) and startHost (a function returning
-// an object shaped like startHost's result), e.g. to run the same tests on another seed.
+// reportDir, seed ({data, virtualNow}, real and dataset modes) and startHost (a function
+// returning an object shaped like startHost's result), e.g. to run the same tests on
+// another seed.
 module.exports = { main, createReplay };
