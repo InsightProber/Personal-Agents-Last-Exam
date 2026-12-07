@@ -2581,7 +2581,7 @@
   },
   {
     "name": "corvane-provider.estimates.get",
-    "description": "One estimate. Once answered, each line gives the allowed amount, the deductible applied, what Corvane would pay and what the patient would owe; a line that would not be paid gives the reason instead of the four amounts, which are null. Before the estimate is answered they are null. network is the view it was priced under and valid_until is 180 days after the decision. status is pending, answered, cancelled or expired (answered, with valid_until before today). fee_cents in totals adds up every line; a line that would not be paid adds nothing to the other totals. Errors: not_found when no estimate has estimate_id.",
+    "description": "One estimate. Once answered, each line gives the allowed amount, the deductible applied, what Corvane would pay and what the patient would owe; a line that would not be paid gives the reason instead of the four amounts, which are null. Before the estimate is answered they are null. Lines are priced in order, so an earlier line takes the deductible and the remaining maximum first. network is the view it was priced under and valid_until is 180 days after the decision. status is pending, answered, cancelled or expired (answered, with valid_until before today). fee_cents in totals adds up every line; a line that would not be paid adds nothing to the other totals. Errors: not_found when no estimate has estimate_id.",
     "read_only": true,
     "scope": "corvane-provider.estimates.get",
     "resource_target": "practice account",
@@ -3156,7 +3156,7 @@
   },
   {
     "name": "corvane-provider.claims.get",
-    "description": "One claim. Once processed, each line is paid or denied and gives the allowed amount, the deductible applied, what Corvane paid and what the patient owes; a denied line gives the denial reason instead of the four amounts, which are null. Before the claim is processed they are null. network is the view it was priced under. fee_cents in totals adds up every line; a denied line adds nothing to the other totals. Errors: not_found when no claim has claim_id.",
+    "description": "One claim. Once processed, each line is paid or denied and gives the allowed amount, the deductible applied, what Corvane paid and what the patient owes; a denied line gives the denial reason instead of the four amounts, which are null. Before the claim is processed they are null. Lines are priced in order, so an earlier line takes the deductible and the remaining maximum first. network is the view it was priced under. fee_cents in totals adds up every line; a denied line adds nothing to the other totals. Errors: not_found when no claim has claim_id.",
     "read_only": true,
     "scope": "corvane-provider.claims.get",
     "resource_target": "practice account",
@@ -5048,7 +5048,7 @@
   },
   {
     "name": "corvane-provider.claims.submit",
-    "description": "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims. Errors: invalid_input when the first failed check, as listed above.",
+    "description": "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims. Errors: invalid_input when the first failed check, as listed above, including a date of service after today.",
     "read_only": false,
     "scope": "corvane-provider.claims.submit",
     "resource_target": "practice account",

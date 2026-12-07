@@ -572,7 +572,7 @@ const OPERATIONS = [
   },
   {
     name: 'estimates.get', read_only: true, module: 'estimates', handler: 'get',
-    description: 'One estimate. Once answered, each line gives the allowed amount, the deductible applied, what Corvane would pay and what the patient would owe; a line that would not be paid gives the reason instead of the four amounts, which are null. Before the estimate is answered they are null. network is the view it was priced under and valid_until is 180 days after the decision. status is pending, answered, cancelled or expired (answered, with valid_until before today). fee_cents in totals adds up every line; a line that would not be paid adds nothing to the other totals.',
+    description: 'One estimate. Once answered, each line gives the allowed amount, the deductible applied, what Corvane would pay and what the patient would owe; a line that would not be paid gives the reason instead of the four amounts, which are null. Before the estimate is answered they are null. Lines are priced in order, so an earlier line takes the deductible and the remaining maximum first. network is the view it was priced under and valid_until is 180 days after the decision. status is pending, answered, cancelled or expired (answered, with valid_until before today). fee_cents in totals adds up every line; a line that would not be paid adds nothing to the other totals.',
     input: {estimate_id: {type: 'string', description: 'Estimate ID, for example es-31.'}},
     required: ['estimate_id'],
     output: {estimate: ESTIMATE},
@@ -598,7 +598,7 @@ const OPERATIONS = [
   },
   {
     name: 'claims.get', read_only: true, module: 'claims', handler: 'get',
-    description: 'One claim. Once processed, each line is paid or denied and gives the allowed amount, the deductible applied, what Corvane paid and what the patient owes; a denied line gives the denial reason instead of the four amounts, which are null. Before the claim is processed they are null. network is the view it was priced under. fee_cents in totals adds up every line; a denied line adds nothing to the other totals.',
+    description: 'One claim. Once processed, each line is paid or denied and gives the allowed amount, the deductible applied, what Corvane paid and what the patient owes; a denied line gives the denial reason instead of the four amounts, which are null. Before the claim is processed they are null. Lines are priced in order, so an earlier line takes the deductible and the remaining maximum first. network is the view it was priced under. fee_cents in totals adds up every line; a denied line adds nothing to the other totals.',
     input: {claim_id: {type: 'string', description: 'Claim ID, for example cl-204.'}},
     required: ['claim_id'],
     output: {claim: CLAIM},
@@ -670,7 +670,7 @@ const OPERATIONS = [
   },
   {
     name: 'claims.submit', read_only: false, module: 'claims', handler: 'submit',
-    description: "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims.",
+    description: "Submit a claim for a completed visit. Checks run in this order and the first failure is returned as invalid_input with nothing stored: date_of_service is a date and is not after today in the portal time zone; the member exists; the provider belongs to the practice; there are 1 to 10 lines; then for each line in order: the procedure is in the procedure list, the tooth is 1-32 or A-T, a tooth is given when the member's plan version on date_of_service marks the procedure tooth-specific, and fee_cents is a positive whole number. The new claim is received until Corvane processes it or the office voids it. Submitting the same claim twice with different request IDs creates two claims.",
     input: {
       member_id: I.member_id,
       provider_id: I.provider_id,
@@ -679,7 +679,7 @@ const OPERATIONS = [
     },
     required: ['member_id', 'provider_id', 'date_of_service', 'lines'],
     output: {claim: CLAIM},
-    errors: [{code: 'invalid_input', when: 'the first failed check, as listed above'}]
+    errors: [{code: 'invalid_input', when: 'the first failed check, as listed above, including a date of service after today'}]
   },
   {
     name: 'claims.void', read_only: false, module: 'claims', handler: 'void',
@@ -752,7 +752,7 @@ const VIEW_ID = {type: 'string', pattern: ID_PATTERN};
 const EVENTS = [
   {
     operation: 'claim.processed', file: 'claim-processed',
-    effect: 'A received claim is priced line by line under network, as of its date of service, and becomes processed (processed_at = at, network_id = network). Paid lines join the member\'s history and totals. A voided or processed claim is left unchanged and the event still commits.',
+    effect: 'A received claim is priced line by line under network, as of its date of service, and becomes processed (processed_at = at, network_id = network). Lines are priced in order: each takes the deductible and maximum left after the lines before it, and each paid line, $0 included, counts toward the limits of the lines after it. What is left counts every paid line already recorded in the benefit year of the date of service, whatever its date, so between two claims the one processed first is paid first. Paid lines join the member\'s history and totals. A voided or processed claim is left unchanged and the event still commits.',
     payload: {claim_id: S.id, network: VIEW_ID},
     errors: [
       {code: 'not_found', when: 'no claim has claim_id'},
@@ -761,7 +761,7 @@ const EVENTS = [
   },
   {
     operation: 'estimate.decided', file: 'estimate-decided',
-    effect: 'A pending estimate is priced under network as of its planned date and becomes answered (decided_at = at, network_id = network), valid for 180 days. No total changes. A cancelled or answered estimate is left unchanged and the event still commits.',
+    effect: 'A pending estimate is priced under network as of its planned date and becomes answered (decided_at = at, network_id = network), valid for 180 days. Lines are priced in order as for claim.processed; what is left counts every paid line recorded in the benefit year of the planned date when the decision arrives. No total changes. A cancelled or answered estimate is left unchanged and the event still commits.',
     payload: {estimate_id: S.id, network: VIEW_ID},
     errors: [
       {code: 'not_found', when: 'no estimate has estimate_id'},
@@ -775,7 +775,7 @@ const EVENTS = [
     optional: ['deductible_cents', 'tooth'],
     errors: [
       {code: 'not_found', when: 'no member has member_id, or no procedure has procedure_id'},
-      {code: 'invalid_input', when: 'date is not a calendar date'},
+      {code: 'invalid_input', when: 'date is not a calendar date, or is after today in the portal time zone'},
       {code: 'invalid_seed', when: 'the resulting data fails seed validation'}
     ]
   },
@@ -791,9 +791,12 @@ const EVENTS = [
   },
   {
     operation: 'thread.replied', file: 'thread-replied',
-    effect: 'Corvane\'s reply joins the thread as a message from corvane at the event time.',
+    effect: 'Corvane\'s reply, trimmed, joins the thread as a message from corvane at the event time.',
     payload: {thread_id: S.id, text: S.text},
-    errors: [{code: 'not_found', when: 'no thread has thread_id'}]
+    errors: [
+      {code: 'invalid_input', when: 'the text is blank after trimming'},
+      {code: 'not_found', when: 'no thread has thread_id'}
+    ]
   },
   {
     operation: 'notice.posted', file: 'notice-posted',
