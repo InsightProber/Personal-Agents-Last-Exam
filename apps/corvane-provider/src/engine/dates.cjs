@@ -2,9 +2,7 @@
 /*
  * Calendar arithmetic on 'YYYY-MM-DD' strings. The bottom of the engine: it imports nothing.
  * Dates compare as strings ('2026-03-01' < '2026-11-18'); no Date object leaves this file.
- * isDate and localDate are implemented; every operation needs them.
  */
-const todo = what => { throw Object.assign(new Error('not implemented: engine/dates.' + what), {code: 'invalid_state'}); };
 
 /**
  * Whether value is a 'YYYY-MM-DD' string naming a real calendar day ('2026-02-29' is not).
@@ -36,13 +34,26 @@ function localDate(instant, timeZone) {
   return part('year').padStart(4, '0') + '-' + part('month') + '-' + part('day');
 }
 
+const ymd = date => date.split('-').map(Number);
+const pad2 = n => String(n).padStart(2, '0');
+const format = (y, m, d) => String(y).padStart(4, '0') + '-' + pad2(m) + '-' + pad2(d);
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysIn = (y, m) => (m === 2 ? (isLeap(y) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31);
+/** 'MM-DD' of a birthday in year: February 29 births have theirs on March 1 in common years. */
+const monthDay = (bm, bd, year) => (bm === 2 && bd === 29 && !isLeap(year) ? '03-01' : pad2(bm) + '-' + pad2(bd));
+
 /**
  * date plus days (negative days go back).
  * @param {string} date 'YYYY-MM-DD'
  * @param {number} days whole days
  * @returns {string} 'YYYY-MM-DD'
  */
-function addDays(date, days) { return todo('addDays'); }
+function addDays(date, days) {
+  const [y, m, d] = ymd(date);
+  const t = new Date(0);
+  t.setUTCFullYear(y, m - 1, d + days);
+  return format(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+}
 
 /**
  * The same day months later; when the target month is shorter, its last day:
@@ -51,7 +62,12 @@ function addDays(date, days) { return todo('addDays'); }
  * @param {number} months whole months, 0 or more
  * @returns {string} 'YYYY-MM-DD'
  */
-function addMonths(date, months) { return todo('addMonths'); }
+function addMonths(date, months) {
+  const [y, m, d] = ymd(date);
+  const index = y * 12 + m - 1 + months;
+  const year = Math.floor(index / 12), month = index - year * 12 + 1;
+  return format(year, month, Math.min(d, daysIn(year, month)));
+}
 
 /**
  * Age in whole years on date. The birthday itself counts; someone born on February 29 turns a year
@@ -60,7 +76,12 @@ function addMonths(date, months) { return todo('addMonths'); }
  * @param {string} date 'YYYY-MM-DD', not before dateOfBirth
  * @returns {number}
  */
-function ageOn(dateOfBirth, date) { return todo('ageOn'); }
+function ageOn(dateOfBirth, date) {
+  const [by, bm, bd] = ymd(dateOfBirth);
+  const year = Number(date.slice(0, 4));
+  const age = year - by;
+  return date.slice(5) < monthDay(bm, bd, year) ? age - 1 : age;
+}
 
 /**
  * The date someone born on dateOfBirth reaches age (February 29 births: March 1 in common years).
@@ -69,7 +90,10 @@ function ageOn(dateOfBirth, date) { return todo('ageOn'); }
  * @param {number} age whole years
  * @returns {string} 'YYYY-MM-DD'
  */
-function birthday(dateOfBirth, age) { return todo('birthday'); }
+function birthday(dateOfBirth, age) {
+  const [by, bm, bd] = ymd(dateOfBirth);
+  return String(by + age).padStart(4, '0') + '-' + monthDay(bm, bd, by + age);
+}
 
 /**
  * The benefit year containing date, for a plan whose benefit year starts on the first day of
@@ -79,7 +103,10 @@ function birthday(dateOfBirth, age) { return todo('birthday'); }
  * @param {number} startMonth 1-12, plans[].benefit_year_start_month
  * @returns {{year: number, start: string, end: string}}
  */
-function benefitYear(date, startMonth) { return todo('benefitYear'); }
+function benefitYear(date, startMonth) {
+  const [y, m] = ymd(date);
+  return benefitYearStarting(m >= startMonth ? y : y - 1, startMonth);
+}
 
 /**
  * The benefit year that starts in year: benefitYearStarting(2026, 1) is
@@ -88,6 +115,9 @@ function benefitYear(date, startMonth) { return todo('benefitYear'); }
  * @param {number} startMonth 1-12
  * @returns {{year: number, start: string, end: string}}
  */
-function benefitYearStarting(year, startMonth) { return todo('benefitYearStarting'); }
+function benefitYearStarting(year, startMonth) {
+  const end = startMonth === 1 ? format(year, 12, 31) : format(year + 1, startMonth - 1, daysIn(year + 1, startMonth - 1));
+  return {year, start: format(year, startMonth, 1), end};
+}
 
 module.exports = {isDate, localDate, addDays, addMonths, ageOn, birthday, benefitYear, benefitYearStarting};
