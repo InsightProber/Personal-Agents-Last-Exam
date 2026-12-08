@@ -108,15 +108,15 @@ test('App interface declarations reject unknown values and more than one Web App
 
 test('the task registry includes an App package that is not in the repository root registry', (t) => {
   const { root, task, out } = fixture(t);
-  const appId = 'corvane-provider';
+  const appId = 'lyra';
   const workspace = path.join(task, 'environment/workspace', appId);
   fs.mkdirSync(workspace);
   for (const [from, to] of [['fixtures/minimal.json', 'seed.json'], ['fixtures/binding.json', 'binding.json'], ['fixtures/policies.json', 'policies.json']]) {
-    fs.copyFileSync(path.join(repo, 'apps', appId, from), path.join(workspace, to));
+    fs.copyFileSync(path.join(repo, 'examples/apps', appId, from), path.join(workspace, to));
   }
   const metaFile = path.join(task, 'environment/workspace/meta.json');
   const meta = read(metaFile);
-  meta.apps.push({ app_id: appId, version: '1.0.0', account_id: 'quellwood-dental', dir: appId, agent_interface: 'web' });
+  meta.apps.push({ app_id: appId, version: '1.0.0', account_id: 'lyra-demo', dir: appId });
   write(metaFile, meta);
   refresh(root);
 
@@ -126,7 +126,7 @@ test('the task registry includes an App package that is not in the repository ro
   assert.deepEqual(registry.apps.find((app) => app.app_id === appId), {
     app_id: appId,
     version: '1.0.0',
-    path: `apps/${appId}`,
+    path: `examples/apps/${appId}`,
   });
 });
 
