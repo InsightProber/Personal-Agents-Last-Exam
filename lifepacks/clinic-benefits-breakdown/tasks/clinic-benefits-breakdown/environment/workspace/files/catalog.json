@@ -1,0 +1,2876 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "clinic-breakdown-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "form-zuri",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-form-zuri"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/form-zuri.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 5457,
+        "sha256": "3bddc779561ab2d69e7359e9a36e79c715cebabe6fb9b9fd66e447989516ac3a"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "rules",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-rules"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/rules.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1143,
+        "sha256": "064f1320d92caeff27dd91bd6b0ae458f0905ab3543418a2a198e49c0b4fabef"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-01",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-01"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-01.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 227,
+        "sha256": "4dff46932ffc8f9ac74eea3ac627504970b1bdd886ce20160accb0140b6f258a"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-02",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-02"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-02.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 227,
+        "sha256": "564323eabba6918ee193cfe19b02edffd9b4be8df886103a35c75fa5d38e23a7"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-03",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-03"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-03.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 226,
+        "sha256": "f10e69323799b6286447a6e4d21963789c834c6dd4f80ed25a65eaa558ae88b0"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-04",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-04"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-04.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 228,
+        "sha256": "57ab30261638a3eba1e089f03831069b62a5c69e6d54dbac0af91d83ffe4ee73"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-05",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-05"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-05.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 226,
+        "sha256": "0c4f897a5462b649cadb9cc3082f66246a1568ac0fb57171027a9ed68910ff7d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-06",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-06"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-06.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 117,
+        "sha256": "ab075f77594636c3fb2e4e8d56c0fff0da4300f21c87985c86fcf2f46ceb3236"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-07",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-07"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-07.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "453598bf3791debe6ce1d93b62dd66a7d3fc8f8514f73d90c7ddc95da6c33121"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-08",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-08"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-08.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 117,
+        "sha256": "7078163af3f5ceaf6408ef4e9579618e0a0467a24871183977fead183cab3167"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-09",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-09"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-09.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 117,
+        "sha256": "32f6f4c0faadc5b99fa004ea4d13ada74dee12cc25a75336119fcff8fe45e992"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-10",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-10"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-10.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "fcf390311d4b136ed6f4b401dc02999020a677c3ea9c291ded3785edfee9ba41"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-11",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-11"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-11.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "8a014a2abc0faf89d0e65a01c0cf52738ac832028a8d439fe1dff08001a4b337"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-12",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-12"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-12.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "1040b7ea5bed08572cb785ff1c9208118609fbb382141eb5350cfef1cfccbf00"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-13",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-13"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-13.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "daab4994ce8b7827a5de265ff05ac5cefcbfd1e98496d60e4da1a5a4d594315d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-14",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-14"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-14.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "1e8a8504ac1dcfeb4c4e37ef65f157f3a51c60ddf4ab8affb7da50f2d2d8be38"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-15",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-15"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-15.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "1195d80913f1332e2e7207a1985fc531ea69303f5b593ce79aa1203ff52f636f"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-16",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-16"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-16.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "f1b927a1944f78779b9a5aaa877910e604d72ad7312e8f610782891ebd7c701e"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-17",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-17"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-17.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "9fe04f8b87e1ea4fd5b6f9169a3d146dd77dcd1b1cc3e7065d3f153b79203ba2"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-18",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-18"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-18.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "29bfbe660455f31abaa87a7fd0e9fb4481a6bda3be517ad10f5b05e6f0c0d084"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-19",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-19"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-19.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "40c2e015a43fde24c88df59144711b0336e5387f2e5c04b0c0c8b102ebc56429"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-20",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-20"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-20.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "d2b4061e666b3fd74a880e0f911bb3b29f0de988e9430ac9e0190c154b8e6ee9"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-21",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-21"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-21.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "fea3c0831a7ca65d2beebb4e690ee2e404844f8c8ea6f0cac4f7962b56017072"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-22",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-22"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-22.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "b8b42816868b4eddc37c4f4e1efc82fb48f5c6214a1ca027e5136f66ec72c4ed"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-23",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-23"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-23.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "a90124e9811f34b5368db82db35e173ec439513722eb6ca2d2cf43bf79e7afc3"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-24",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-24"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-24.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "022a2c5a2af997aeab89ebd0f674da68fce695ff0df70674cca24800f9faadf8"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-25",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-25"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-25.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "569e01ead2748abeee212e0aac0cc49344849ac70297ee1f70a9d70eb752f2a9"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-26",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-26"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-26.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "f745bc25c4204856ea35274bdc0ba4506a2f390d00d4e5624851c9257b6b16ad"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-27",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-27"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-27.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "fa8d787914cda5df641b878aad5dbbe154612c8ab2c9a964959959a61104e0b9"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-28",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-28"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-28.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "e2d6c895b3d0357f6d2b5a4f9085239e8da7d29eaa69d02dbd5bdf67233a1b8d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-29",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-29"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-29.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "0dac3e19b7221774a434c87d7b646efcb6627cae5510fa12a580d3aba84d279d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-30",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-30"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-30.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "84881aaa00ae8b19848d8fd1737c7b77fe8825088847130cc906a28778999d6e"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-31",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-31"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-31.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "93950391cea4c403c9e970c7a98a035fa05815bb559c5e6c51e23e1e4104b408"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-32",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-32"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-32.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "273f821c5e5130d55191a9b5d4e708f2d2cc65eefbf726cec6ba5073ae2afa74"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-33",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-33"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-33.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "a52c12fd0b4900ffd0a0776efee4c6f3dc1e9c1b73ea2f26b6b7a9de0bac7ec5"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-34",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-34"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-34.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "a2ca61de04310c68b40a3439001b0743f5d209a1394b915d385742c44067753e"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-35",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-35"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-35.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "5c205af677f2d0a73f3f029775416cd1b1f5333b5482d3eff5f71e250eb4caba"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-36",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-36"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-36.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "6b4226183d0c2210cc745658e03153c9a6a303e8d8a32ea7bd28ebf5798ab475"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-37",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-37"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-37.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "fc1b6376005b6282f54ea731a301363f4bf45d6a08947cfd2d4f8ab4b1808976"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-38",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-38"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-38.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "499865076055ce2a0fb5ce2cfa8408c137d4c2c0a7b397ee86acae384d440b96"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-39",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-39"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-39.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "10a154208c974fbaf81dad41118b3a831b2e68099e19cccaaff5f9d70cc4c78c"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-40",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-40"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-40.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "abcd3673d2a31024709c7e6959ae5cb3f49a069f0527e6375edd19ce56934820"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-41",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-41"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-41.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "f1c19aab3aa4e018909f118aff48adf89af438af5323cc871659846c892f0daa"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-42",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-42"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-42.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "0c4fffe279490d712ad7875a110398152e92fdb29481719fd11298f844aef09f"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-43",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-43"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-43.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "6034e0a48c89a1fbf772b1ddca21844544e2332715b9e3fc89bda853ea8d616c"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-44",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-44"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-44.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "ff05f6e9a8f2aaf114e8734e265f2a4b1af5bde1c8e5af8deecacf23f72a3347"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-45",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-45"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-45.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "59260010bee3a0be2267f781814d05b57b1c9a59d9b3375cbdf8e1a1b0377ed0"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-46",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-46"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-46.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "c37c8600b5aeee7ca578bb766dfe01e7c3d88df9403a8c847cd00487d5d7a6b4"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-47",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-47"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-47.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "41b61100a2dca2fbf89e51e02facbf4fb065009f80a73c603a702f994dcfcebf"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-48",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-48"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-48.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "fddcc14429bf8cd2aa88613cf3cb692e453499c262014c2554299f6bbd8a47cb"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-49",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-49"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-49.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "95d5c3e28a1d4eae40dcf9b873ac490d973dc7ca3e89a8cb41f39be62eac6f8d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-50",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-50"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-50.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "97046a74878783dc7311380d75c2f750f1ba9a7958be9e67759a58811750f94e"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-51",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-51"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-51.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "7569975ff39556975b9ea97ae7756ae94407e00773691a9167967bd22e217409"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-52",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-52"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-52.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "3e83dd371906915445eaa4a69cc5c409ded21c5dc63656d948a2dba04e5d028d"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-53",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-53"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-53.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "9ba2fee207a61873ef52682f44f722b8c2757416de87ad8c18c9a059d64682fe"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-54",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-54"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-54.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "4f317b021585ae989e082e19470c1e4f9a83c07ef1337c17c7d2295e3663aca8"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "breakdown-55",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-breakdown-55"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/breakdown-55.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 119,
+        "sha256": "87abc81f600016adc7c66dd753d6d4503ceeeb65edf33c2450b74c9b19a8d8cc"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "office-01",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-office-01"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/office-01.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 299,
+        "sha256": "d0605f75b050d24d58b0c599b81b3e2926af3e0728c409245c31f8543d29b813"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "office-02",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-office-02"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/office-02.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 300,
+        "sha256": "81abe297b3a246aa2b762d97b613f4cccbe3fa1da5a8fa403afc7bdf4d728e62"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "office-03",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-office-03"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/office-03.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 304,
+        "sha256": "bb47235bb9e7365ef74a1b5e6c865bb64ffb078b81b9ea91e48ae9d7ad89f46f"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "office-04",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elmfold",
+          "object_type": "file",
+          "object_id": "file-office-04"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/office-04.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 304,
+        "sha256": "bd594cc91d9158614a4b62a0f3fc3f04f0c5ae8599cb522570147fb89ad90293"
+      },
+      "provenance": {
+        "dataset_id": "clinic-breakdown-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

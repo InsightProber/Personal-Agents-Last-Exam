@@ -1,0 +1,11 @@
+How we fill these. Mine, for the Elmfold breakdown form. Last change 03/02/2026.
+1. Every answer is for the patient, treating doctor and appointment date. Amounts used are what the payer shows on the day the form is filled.
+2. Write only what the payer itself states. Where it gives no answer, write Not stated. Never work an answer out from a category or another procedure.
+3. A percentage is the share the plan pays, as a whole number. Write Not covered only when the payer says so.
+4. Write limits as 2x per Year, 1x per 36 Month or 1x per Lifetime, adding age or per-tooth conditions.
+5. Dates are MM/DD/YYYY. Money is $1500.00. Write None where no date is shown.
+6. If a procedure needs a tooth and the line names none, ask about tooth 30 and write tooth 30 in Note.
+7. Plan pays and Limit remain the procedure terms even when it is not payable that day.
+8. For planned treatment give last date, payable on the appointment date, reason and next date.
+9. Use the treating doctor's network. Corvane: both doctors are in Select.
+10. Never submit, request or send anything on a payer portal. If the payer says to call, write that in Remarks.
