@@ -21,10 +21,13 @@ cd "$trial_source"
 pkg=lifepacks/clinic-benefits-breakdown
 node scripts/lifepack/manifest.cjs "$pkg" --check
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/clinic-benefits-breakdown" --out build/clinic-trial
-harbor run -p build/clinic-trial -a oracle
+harbor run -p build/clinic-trial -a oracle \
+  --verifier-env 'PALE_JUDGE_BASE_URL=${PALE_JUDGE_BASE_URL}' \
+  --verifier-env 'PALE_JUDGE_MODEL=${PALE_JUDGE_MODEL}' \
+  --verifier-env 'PALE_JUDGE_API_KEY=${PALE_JUDGE_API_KEY}'
 ```
 
-Use Harbor 0.27.0 and Docker. The task image installs the browser packages pinned in its npm lockfile. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
+Use Harbor 0.27.0 and Docker. Set the three judge variables in your shell for this invocation. The placeholders are resolved for the verifier. The task image installs the browser packages pinned in its npm lockfile. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
 
 ## Author checks
 
