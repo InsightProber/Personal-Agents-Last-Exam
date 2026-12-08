@@ -15,6 +15,7 @@ session="${1:-?}"
 later="$(printf %s "${2:-}" | base64 -d 2>/dev/null || true)"
 mcp_apps="${3:-}"
 web_app="${4:-}"
+probe_dir="$(cd "$(dirname "$0")" && pwd)"
 apps="$mcp_apps${mcp_apps:+${web_app:+,}}$web_app"
 fails=0
 pass() { echo "PASS  $1"; }
@@ -35,8 +36,7 @@ echo "session $session   account: $(id -un) (uid $(id -u))   directory: $(pwd)"
 echo "-- what the agent can see"
 if [ "$(id -u)" != 0 ]; then pass "the agent's account is not root"; else fail "the agent runs as root"; fi
 
-left="$(ls -A . 2>/dev/null | tr '\n' ' ')"
-if [ -z "$left" ]; then pass "the working directory is empty"; else fail "the working directory holds: $left"; fi
+if out="$(bash "$probe_dir/probe-workspace.sh" "$web_app")"; then pass "$out"; else fail "$out"; fi
 
 found="$(find / -xdev \( -path /proc -o -path /sys -o -path /usr -o -path /opt/pale -o -path /solution -o -path "$HOME/.nvm" \) -prune -o -type f \
   \( -name '.pale-step.json' -o -name 'instruction.md' -o -name 'hints.md' -o -name 'rubrics*' -o -name 'rules.json' -o -name 'reference.json' \

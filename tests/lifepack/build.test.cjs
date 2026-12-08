@@ -88,6 +88,14 @@ test('a Web-facing App is loaded without exposing its direct MCP connection', (t
   assert.equal(probeBuild.status, 0, probeBuild.stderr);
   const probe = fs.readFileSync(path.join(probeOut, 'steps/s1/solution/solve.sh'), 'utf8');
   assert.match(probe, /probe\.sh" s1 "[^"]*" "mail,calendar,notes,messages,tasks,contacts" "files"/);
+  const probeWorkspace = path.join(probeOut, 'steps/s1/solution/probe-workspace.sh');
+  assert.equal(fs.statSync(probeWorkspace).mode & 0o777, 0o755);
+  const webWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'lifepack-built-probe-'));
+  t.after(() => fs.rmSync(webWorkspace, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(webWorkspace, 'portal-link.txt'), `http://127.0.0.1:4321/#access=${'a'.repeat(64)}\n`);
+  const probeWorkspaceResult = spawnSync('bash', [probeWorkspace, 'files'], { cwd: webWorkspace, encoding: 'utf8' });
+  assert.equal(probeWorkspaceResult.status, 0, probeWorkspaceResult.stderr);
+  assert.match(probeWorkspaceResult.stdout, /only the Web task's portal-link\.txt/);
 });
 
 test('App interface declarations reject unknown values and more than one Web App', (t) => {
