@@ -1,5 +1,7 @@
 # Clinic task validation
 
+Harbor 0.27.0 ran the task against the pinned Corvane environment from #329. All 17 business trials matched their expected outcomes. The isolation probe and the model-facing browser entry point also passed. [Harbor results, screenshots and reproduction commands](harbor/README.md)
+
 The local reference used headless Chromium against the Corvane environment from PR #329. It read the original form and rules from Files, found Dr. Ferrand's network update in Messages, selected the dependent's eligibility page, used the appointment date and the Broad network, consulted limits, totals and history, and saved the result through Files. The model-facing browser MCP smoke is recorded separately in the demo directory.
 
 The screenshot sequence and its parity report cover 11 pages or page states. Across them, 2,655 DOM field bindings matched the corresponding values in actual Web Host responses. The reference used the rendered text to fill the form. Each case in the regression file ran against a fresh state.
