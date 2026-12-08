@@ -13,7 +13,7 @@ The adapter source is pinned in the package manifest. The Corvane App comes from
 ```sh
 git fetch origin refs/pull/497/head refs/pull/329/head
 trial_source=$(mktemp -d)
-git archive d1d1f5712db36735ab1dcc8422cc1359be695b5e | tar -x -C "$trial_source"
+git archive 5520757a8467e14fd3f5ba0e0d2f1ae2537b1389 | tar -x -C "$trial_source"
 git archive b6ff967c5a2fe135dee291d0b37f84f3a4a0e816 apps/corvane-provider | tar -x -C "$trial_source"
 mkdir -p "$trial_source/lifepacks"
 cp -R lifepacks/clinic-benefits-breakdown "$trial_source/lifepacks/"

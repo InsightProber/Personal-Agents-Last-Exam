@@ -30,14 +30,14 @@
       "id": "lifepack-harbor-steps",
       "kind": "adapter",
       "version": "0.3.0",
-      "revision": "d1d1f5712db36735ab1dcc8422cc1359be695b5e",
-      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/d1d1f5712db36735ab1dcc8422cc1359be695b5e",
+      "revision": "5520757a8467e14fd3f5ba0e0d2f1ae2537b1389",
+      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/5520757a8467e14fd3f5ba0e0d2f1ae2537b1389",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
           "scripts/lifepack"
         ],
-        "sha256": "b7805c5aa84bf1598bdc881ed25645202c5a074587cd1b9fb38bed9d10c627c1"
+        "sha256": "a1e4df835bcbca4788fd796842866be5c5d246f07fdeb4a0408a725c3cc03ad9"
       }
     },
     {
@@ -83,7 +83,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "c679d9e5a60e502b0473bc80963a8142c2e78fc74bd7b6154752f57f55460b91",
+    "README.md": "0913af5530a8adeeea08f95f09bafe6f4b2b2f6b7504302708ba01e6fa2de839",
     "authoring/build-workspace.cjs": "5125cd4971e8f9d84914a0ae9a4fa4722f5093c28b8e3c11e9b275cf980c8f8c",
     "authoring/form-schema.json": "0634a1d1ca5927559722e0e8ae005480dc58da89238b4050ea914c1c029bacba",
     "authoring/generated/control-gold.json": "9d562fc832eaee5c6885b8874a25655c781acd0f1bfb042fbbf66184da69c5d8",
