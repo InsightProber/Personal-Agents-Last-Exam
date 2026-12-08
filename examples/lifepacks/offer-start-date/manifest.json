@@ -32,14 +32,14 @@
       "id": "lifepack-harbor-steps",
       "kind": "adapter",
       "version": "0.3.0",
-      "revision": "d1d1f5712db36735ab1dcc8422cc1359be695b5e",
-      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/d1d1f5712db36735ab1dcc8422cc1359be695b5e/scripts/lifepack",
+      "revision": "5520757a8467e14fd3f5ba0e0d2f1ae2537b1389",
+      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/5520757a8467e14fd3f5ba0e0d2f1ae2537b1389/scripts/lifepack",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
           "scripts/lifepack"
         ],
-        "sha256": "b7805c5aa84bf1598bdc881ed25645202c5a074587cd1b9fb38bed9d10c627c1"
+        "sha256": "a1e4df835bcbca4788fd796842866be5c5d246f07fdeb4a0408a725c3cc03ad9"
       }
     },
     {
