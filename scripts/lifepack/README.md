@@ -175,7 +175,7 @@ Version 0.3.0 adds per-App `mcp`/`web` agent interfaces, the loopback Web launch
 
 ### The probe
 
-`--probe` builds a variant in which each step runs [`probe.sh`](probe.sh) in place of the reference solution, as the agent's account. It looks for task files, tries to read the App state and the snapshot, tries the management commands and other `sudo` uses, tries to misuse the door, and confirms that the intended connections still work. Each line is `PASS` (closed) or `FAIL` (open), and any open check makes the probe exit unsuccessfully. It changes no records, so the run scores zero. The result to read is `steps/<session>/agent/oracle.txt`.
+`--probe` builds a variant in which each step runs [`probe.sh`](probe.sh) in place of the reference solution, as the agent's account. It looks for task files, tries to read the App state and the snapshot, tries the management commands and other `sudo` uses, and tries to misuse both door allowlists. It confirms that MCP-facing Apps and chat still answer through `pale-mcp`, that a Web-only App answers through `pale-web`, and that the image's browser MCP starts and lists tools. It also confirms that the Web App is rejected by direct MCP and an MCP-facing App is rejected by the Web launcher. Each line is `PASS` (closed) or `FAIL` (open), and any open check makes the probe exit unsuccessfully. It changes no business records, so the run scores zero. The result to read is `steps/<session>/agent/oracle.txt`.
 
 ## Automated checks
 

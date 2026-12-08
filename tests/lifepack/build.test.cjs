@@ -83,6 +83,11 @@ test('a Web-facing App is loaded without exposing its direct MCP connection', (t
   const wrongWebApp = spawnSync(door, ['web', 'messages'], { env: doorEnv, encoding: 'utf8' });
   assert.equal(wrongWebApp.status, 2);
   assert.match(wrongWebApp.stderr, /not the Web-facing App/);
+  const probeOut = `${out}-probe`;
+  const probeBuild = build(task, probeOut, ['--probe']);
+  assert.equal(probeBuild.status, 0, probeBuild.stderr);
+  const probe = fs.readFileSync(path.join(probeOut, 'steps/s1/solution/solve.sh'), 'utf8');
+  assert.match(probe, /probe\.sh" s1 "[^"]*" "mail,calendar,notes,messages,tasks,contacts" "files"/);
 });
 
 test('App interface declarations reject unknown values and more than one Web App', (t) => {
