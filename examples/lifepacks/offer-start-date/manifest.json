@@ -32,22 +32,22 @@
       "id": "lifepack-harbor-steps",
       "kind": "adapter",
       "version": "0.3.0",
-      "revision": "ba7a8dd2b009c7d4a8144a792ad33f3c944814ea",
-      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/ba7a8dd2b009c7d4a8144a792ad33f3c944814ea/scripts/lifepack",
+      "revision": "d1d1f5712db36735ab1dcc8422cc1359be695b5e",
+      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/d1d1f5712db36735ab1dcc8422cc1359be695b5e/scripts/lifepack",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
           "scripts/lifepack"
         ],
-        "sha256": "2d3a3fbe33a4cdf3763fec435f3a37dad9d7511903aa263e3b07702b460f1c75"
+        "sha256": "b7805c5aa84bf1598bdc881ed25645202c5a074587cd1b9fb38bed9d10c627c1"
       }
     },
     {
       "id": "pale-runtime",
       "kind": "core",
       "version": "1.6.0",
-      "revision": "ba7a8dd2b009c7d4a8144a792ad33f3c944814ea",
-      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/ba7a8dd2b009c7d4a8144a792ad33f3c944814ea/runtime",
+      "revision": "d1d1f5712db36735ab1dcc8422cc1359be695b5e",
+      "source": "https://github.com/InsightProber/Personal-Agents-Last-Exam/tree/d1d1f5712db36735ab1dcc8422cc1359be695b5e/runtime",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
