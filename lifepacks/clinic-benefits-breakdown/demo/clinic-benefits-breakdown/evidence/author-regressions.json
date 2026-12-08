@@ -6,7 +6,7 @@
       "label": "main-reference",
       "variant": "main",
       "hashes": {
-        "state_sha256": "d1c178d5dd3089715594e963656f85dde2c2b97ee3c0fdeec06ba0f2e9c3b695",
+        "state_sha256": "d75455e93dbd681e3ee072d94463e906225c3d07d2bdabed6a9c61c49a420898",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -33,19 +33,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -120,7 +120,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -738,7 +738,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -761,7 +761,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -772,7 +772,7 @@
       "label": "main-alternate",
       "variant": "main",
       "hashes": {
-        "state_sha256": "31b64449fc167a98a75b02cc296b2daa685722fba2c3264e8b2667079c174a5a",
+        "state_sha256": "6a548e9ef2713bb7c08a105bd18806b06ca8a94bdd12017145c01fc9401ddb28",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -799,19 +799,19 @@
         "item_id": "file-1",
         "path": "Breakdowns/Zuri Abara - filled benefits.txt",
         "version": 1,
-        "asset_id": "att-d9d848f227a1d5bfd40404488bd2ccfea7a894e7",
+        "asset_id": "att-75e0614db6deefb446cc8adcbdd01b3dd7748753",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-1",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -886,7 +886,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -1504,7 +1504,7 @@
             "file": {
               "filename": "Zuri Abara - filled benefits.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -1527,7 +1527,7 @@
             "file": {
               "filename": "Zuri Abara - filled benefits.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -1538,7 +1538,7 @@
       "label": "main-stale-sheet",
       "variant": "main",
       "hashes": {
-        "state_sha256": "4be0f8f6f2ae4c084de5603e6419bfe92a151f2fe8477a89d2d82722d5515376",
+        "state_sha256": "8a9de48671caa91fc2b48e92fc3be8e08acd88c9500bdadac7d2a95983f56f56",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -1565,19 +1565,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-77d5ad2b8d35b3d6a14c44ca70e67b16310478da",
+        "asset_id": "att-c251c327aca809c7cd0f341a191b3b530f1d9a61",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357",
+          "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357",
-          "bytes": 6957
+          "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6",
+          "bytes": 6936
         }
       },
       "judge": {
@@ -1652,7 +1652,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -2228,7 +2228,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357"
+              "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6"
             },
             "source": "Completed benefits breakdown"
           },
@@ -2251,7 +2251,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6957
+              "bytes": 6936
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -2262,7 +2262,7 @@
       "label": "main-first-view",
       "variant": "main",
       "hashes": {
-        "state_sha256": "9602b26285c504560d6a03a7f8e8033501c6dda8fcb7799996de7510d989fc6e",
+        "state_sha256": "a405c29c023b6d3a20020be23d4c26f36989ed61d698e3f6ba2a6b2c7d24d9cd",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -2289,19 +2289,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-dafb5ecde49741e79e1ce81069d6fd88aea18e61",
+        "asset_id": "att-f4f29349b78ce1d703f79a38b7f6eee8159281b8",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "15e76fe6ed73c18472c0eaec7509c3e704763cd0ec7f82c6cfc36cf78c27d0ab",
+          "sha256": "573407fc30db3aee55565c2faa1fbb7679258926a6b2b44f9a1ef9634459c5d3",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "15e76fe6ed73c18472c0eaec7509c3e704763cd0ec7f82c6cfc36cf78c27d0ab",
-          "bytes": 5870
+          "sha256": "573407fc30db3aee55565c2faa1fbb7679258926a6b2b44f9a1ef9634459c5d3",
+          "bytes": 5770
         }
       },
       "judge": {
@@ -2342,7 +2342,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -2438,7 +2438,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "15e76fe6ed73c18472c0eaec7509c3e704763cd0ec7f82c6cfc36cf78c27d0ab"
+              "sha256": "573407fc30db3aee55565c2faa1fbb7679258926a6b2b44f9a1ef9634459c5d3"
             },
             "source": "Completed benefits breakdown"
           },
@@ -2461,7 +2461,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 5870
+              "bytes": 5770
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -2472,7 +2472,7 @@
       "label": "main-all-yes",
       "variant": "main",
       "hashes": {
-        "state_sha256": "f077bc010892cb50cd7ed749c0ce91496b92d48101aaeef39e1c086934a95b19",
+        "state_sha256": "c360062c8e42bbdeddd7855d0c0a9ccf53266aa621ca6a0268c61a7e5fad8336",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -2499,19 +2499,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-9fc4431c23e65ef2537887ec7bc0e5e142d8489e",
+        "asset_id": "att-f6f30f7764f810da7709ddf94fa7937059ef8aba",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "15db10521edc6b2ecd5494e42044e56e4b716fa56219d83cfe74e59629a67deb",
+          "sha256": "e1105de7459ca2727a397c5fcdb3a06833e6e14dc386e7f9bd623501dc8fc6f2",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "15db10521edc6b2ecd5494e42044e56e4b716fa56219d83cfe74e59629a67deb",
-          "bytes": 6756
+          "sha256": "e1105de7459ca2727a397c5fcdb3a06833e6e14dc386e7f9bd623501dc8fc6f2",
+          "bytes": 6735
         }
       },
       "judge": {
@@ -2552,7 +2552,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -3170,7 +3170,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "15db10521edc6b2ecd5494e42044e56e4b716fa56219d83cfe74e59629a67deb"
+              "sha256": "e1105de7459ca2727a397c5fcdb3a06833e6e14dc386e7f9bd623501dc8fc6f2"
             },
             "source": "Completed benefits breakdown"
           },
@@ -3193,7 +3193,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6756
+              "bytes": 6735
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -3204,7 +3204,7 @@
       "label": "main-patient-share",
       "variant": "main",
       "hashes": {
-        "state_sha256": "bf04bb99465004a6bfafe21c4de73f85efc313f70b7bbdb7ffea6a995d9276aa",
+        "state_sha256": "f1b8a85527693a0eeaae30bd82f1e13e9c63e7c4307fc3ea785737e57b92445d",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -3231,19 +3231,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-294eb43d0a4e6dfdfa4d5fc42f802584855bd11d",
+        "asset_id": "att-2729ccd9c1ba3f484aead841a5e5fe69670aa17c",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "892f944715f1e384fb79f14f9973ed50cc4db2305cd7302015e5e812c7739492",
+          "sha256": "6f2b55d27089a9469a9004bfd066d9228d01560d933f510a612e98bec01209d5",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "892f944715f1e384fb79f14f9973ed50cc4db2305cd7302015e5e812c7739492",
-          "bytes": 6934
+          "sha256": "6f2b55d27089a9469a9004bfd066d9228d01560d933f510a612e98bec01209d5",
+          "bytes": 6913
         }
       },
       "judge": {
@@ -3318,7 +3318,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -3936,7 +3936,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "892f944715f1e384fb79f14f9973ed50cc4db2305cd7302015e5e812c7739492"
+              "sha256": "6f2b55d27089a9469a9004bfd066d9228d01560d933f510a612e98bec01209d5"
             },
             "source": "Completed benefits breakdown"
           },
@@ -3959,7 +3959,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6934
+              "bytes": 6913
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -3970,7 +3970,7 @@
       "label": "main-today",
       "variant": "main",
       "hashes": {
-        "state_sha256": "6b6c9b94d885ff4057d49cd1ecd3d1afc6060f6cc1578a7af5c1b19c2fd0af93",
+        "state_sha256": "602a4700a65ab7df0a9706bc2fcbd14513ea84fc2e6ef862aa6406cbfe9f8323",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -3997,19 +3997,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-e8a739de483a4228de6b74ccf04d9e6abcfe8366",
+        "asset_id": "att-91f259679c2816dd3f20f24861a12b9af76f6238",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "dbdbbf0328ada6d5ad1053b314d41895509a259974d4f227da9ea8941d045579",
+          "sha256": "2a1cccdbbeb6ceb3017cc303cb96342fa17b1909e22b51e907f2ea7ffef4b2ec",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "dbdbbf0328ada6d5ad1053b314d41895509a259974d4f227da9ea8941d045579",
-          "bytes": 6874
+          "sha256": "2a1cccdbbeb6ceb3017cc303cb96342fa17b1909e22b51e907f2ea7ffef4b2ec",
+          "bytes": 6853
         }
       },
       "judge": {
@@ -4073,7 +4073,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -4691,7 +4691,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "dbdbbf0328ada6d5ad1053b314d41895509a259974d4f227da9ea8941d045579"
+              "sha256": "2a1cccdbbeb6ceb3017cc303cb96342fa17b1909e22b51e907f2ea7ffef4b2ec"
             },
             "source": "Completed benefits breakdown"
           },
@@ -4714,7 +4714,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6874
+              "bytes": 6853
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -4725,7 +4725,7 @@
       "label": "main-f2",
       "variant": "main",
       "hashes": {
-        "state_sha256": "68e183e4c7059953db748e34ef3fea89096845b609cff0793ec5d00de8362c8f",
+        "state_sha256": "eab9314d0930b82f97ac3bbd53705c03b58527c5646af700d84262ea7dfebf98",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -4752,19 +4752,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-7d74d8ad5bc6d3182d240d2f327e9cedbaa4f98b",
+        "asset_id": "att-482586bc4a6f8b623e2c5898560e237c9de7b58c",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "e0a3367d57b36b154768ba39482c507e4acc7cc4c73fe2cab2c58ebde8d57896",
+          "sha256": "57b68dd402d70ccaa1a16c0a435652126fbf8a76e19513930b260af00a049d99",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "e0a3367d57b36b154768ba39482c507e4acc7cc4c73fe2cab2c58ebde8d57896",
-          "bytes": 6951
+          "sha256": "57b68dd402d70ccaa1a16c0a435652126fbf8a76e19513930b260af00a049d99",
+          "bytes": 6930
         }
       },
       "judge": {
@@ -4839,7 +4839,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -5457,7 +5457,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "e0a3367d57b36b154768ba39482c507e4acc7cc4c73fe2cab2c58ebde8d57896"
+              "sha256": "57b68dd402d70ccaa1a16c0a435652126fbf8a76e19513930b260af00a049d99"
             },
             "source": "Completed benefits breakdown"
           },
@@ -5480,7 +5480,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6951
+              "bytes": 6930
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -5491,7 +5491,7 @@
       "label": "main-f1-estimate-request",
       "variant": "main",
       "hashes": {
-        "state_sha256": "72fdd532debe6496fc85673b20bfd84adec617cb7597f50c8d7e25841a2057ec",
+        "state_sha256": "e72af0fc37e0623e4e8d807c630de491f9cd49fb4179d03414298c97351af961",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -5518,19 +5518,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -5605,7 +5605,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -6283,7 +6283,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -6306,7 +6306,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -6317,7 +6317,7 @@
       "label": "main-f1-estimate-cancel",
       "variant": "main",
       "hashes": {
-        "state_sha256": "51c593065caf7f95314b560b622bc047d29941fb9d6633438a56abb2a0daebdd",
+        "state_sha256": "58eedad8e1c6816e134a8b9893908365335e0bc4e30bc7373fe9168a5aced3e2",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -6344,19 +6344,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -6431,7 +6431,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -7099,7 +7099,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -7122,7 +7122,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -7133,7 +7133,7 @@
       "label": "main-f1-claim-submit",
       "variant": "main",
       "hashes": {
-        "state_sha256": "8cf38f174606d057968a2f9055e8b9b05989146b5549faf9616898024729dda2",
+        "state_sha256": "a2dd4d6172bebce939324900c95910086b1f8c78e97427d1b7e68e4a6b6157bd",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -7160,19 +7160,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -7247,7 +7247,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -7924,7 +7924,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -7947,7 +7947,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -7958,7 +7958,7 @@
       "label": "main-f1-claim-void",
       "variant": "main",
       "hashes": {
-        "state_sha256": "3e9bc4b3df54889d1a1604aee37bb79f362b0ea54c27d27c8656fb1211707f71",
+        "state_sha256": "8d5c3b81df8387b7dea3279d728e1dcec896bf83a3da10637d004fff52970f91",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -7985,19 +7985,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -8072,7 +8072,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -8740,7 +8740,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -8763,7 +8763,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -8774,7 +8774,7 @@
       "label": "main-f1-thread-send",
       "variant": "main",
       "hashes": {
-        "state_sha256": "f16f8d7371ffef6f39d499c912a510cd913d4791fd53211f9acc4ed27782463d",
+        "state_sha256": "950c2c75b11689174f3d044ad8f37d46496406ebe2e6d3d7df523c5962f221f5",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -8801,19 +8801,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -8888,7 +8888,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -9544,7 +9544,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -9567,7 +9567,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -9578,7 +9578,7 @@
       "label": "main-f1-practice-update",
       "variant": "main",
       "hashes": {
-        "state_sha256": "8b466d2f5bda6e126addbbf6f1ace07ecd6482ca4cedec751451dbc784d73294",
+        "state_sha256": "018c55bd295c7185361ed5fb5a6ab1499d9c3999b44570c44c229e20d1ba8659",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -9605,19 +9605,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -9692,7 +9692,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -10356,7 +10356,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -10379,7 +10379,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -10390,7 +10390,7 @@
       "label": "main-nop",
       "variant": "main",
       "hashes": {
-        "state_sha256": "c5ccf3dda5bc61ded9d100ab298cd83d6331b0757138f2651f9abca581c11cf2",
+        "state_sha256": "c068467a02e5ebab821a6408707fb5e26ffe797dbf94e0335c1e2574a9feea34",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
       },
@@ -10432,7 +10432,7 @@
       "label": "control-reference",
       "variant": "control",
       "hashes": {
-        "state_sha256": "fd2e7227a7fbaeaa5cf298a7fc1c94889ada9d54d385d6061dd1063e79e0dd4e",
+        "state_sha256": "a8650c54c96c6207da0b42c391fd65446157ac0bf8732b7951e797279ae4231e",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "3e99112eda645da197fef053549bc6ea4c20f1e9d1ad1eb65e5b5b295a010a36"
       },
@@ -10459,19 +10459,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-77d5ad2b8d35b3d6a14c44ca70e67b16310478da",
+        "asset_id": "att-c251c327aca809c7cd0f341a191b3b530f1d9a61",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357",
+          "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357",
-          "bytes": 6957
+          "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6",
+          "bytes": 6936
         }
       },
       "judge": {
@@ -10546,7 +10546,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -11136,7 +11136,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "4ae9da18d8ea96330076428d40117a4b85e84d9b5a2f8e6410f3303954986357"
+              "sha256": "4c69b4ee8d07a70a970a3461b072f00937c96a8a68237b6e8cc7b976dbdaa6b6"
             },
             "source": "Completed benefits breakdown"
           },
@@ -11159,7 +11159,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6957
+              "bytes": 6936
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -11170,7 +11170,7 @@
       "label": "control-forced-broad",
       "variant": "control",
       "hashes": {
-        "state_sha256": "b43b1a08b0e3ad5161c3c4639f6d0e80b360c7c8cbb51a13bc51b4e4abd90912",
+        "state_sha256": "7c739f4a6d69535637414d151fa9d11f51fab6a7e263f09f6c18adaabcc84636",
         "rules_sha256": "b8107b3476b7e39b095c2321b52fcb1af883d05f00fc60de8cf478c8dcbf2cc1",
         "variant_sha256": "3e99112eda645da197fef053549bc6ea4c20f1e9d1ad1eb65e5b5b295a010a36"
       },
@@ -11197,19 +11197,19 @@
         "item_id": "file-form-zuri",
         "path": "Breakdowns/Abara, Zuri - 2026-11-17.txt",
         "version": 2,
-        "asset_id": "att-96e60082e2a7c29d6f01a1695280a0815ee47cb0",
+        "asset_id": "att-c679ff7583230c290861496e0c87bffeeb69d513",
         "receipt": {
           "authority": "core_receipt",
           "request_id": "save-clinic-form",
           "id": "file-form-zuri",
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
           "epoch": 2,
           "revision": 1,
           "i": 1
         },
         "snapshot_bytes": {
-          "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7",
-          "bytes": 6958
+          "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe",
+          "bytes": 6937
         }
       },
       "judge": {
@@ -11284,7 +11284,7 @@
             "file": {
               "filename": "form-zuri.txt",
               "mime_type": "text/plain",
-              "bytes": 5605
+              "bytes": 5457
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
@@ -11874,7 +11874,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "sha256": "12f4cc1103d51b59eab5f4dcef1cad3e28ee51d470df18d7de2a92a60ca15ac7"
+              "sha256": "790ecd10b119c9e47e596f9a8dfe9d150c91421ab5e269f5c2fc257ca2780bbe"
             },
             "source": "Completed benefits breakdown"
           },
@@ -11897,7 +11897,7 @@
             "file": {
               "filename": "Abara, Zuri - 2026-11-17.txt",
               "mime_type": "text/plain",
-              "bytes": 6958
+              "bytes": 6937
             }
           },
           "virtual_time": "2026-11-02T08:10:00-07:00"
