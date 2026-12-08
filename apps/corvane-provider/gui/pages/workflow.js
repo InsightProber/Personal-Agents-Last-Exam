@@ -271,7 +271,7 @@ async function memberStep(ctx, config) {
     title: 'Find the patient',
     className: 'member-step',
     children: [
-      ui.h('p', { class: 'note' }, `A ${config.noun} is for one member. Search with the date of birth and either the member ID or the name, then choose the patient.`),
+      ui.h('p', { class: 'note' }, `${/^[aeiou]/.test(config.noun) ? 'An' : 'A'} ${config.noun} is for one member. Search with the date of birth and either the member ID or the name, then choose the patient.`),
       holder,
     ],
   }));

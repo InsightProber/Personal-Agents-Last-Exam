@@ -44,7 +44,7 @@ node runtime/web/server.cjs --app corvane-provider \
 node apps/corvane-provider/tools/load-dataset.cjs --serve
 ```
 
-It loads the dataset into run `corvane-dataset` under `.state/` at the end of the window and prints the Host link; `--at <instant>` loads the seed as it stood at an earlier instant (`tools/cut-seed.cjs`), `--profile scenario` gives the read-only access, and `--run` and `--state-dir` choose another run. The account and people of every seed match `fixtures/binding.json`, so no binding is passed.
+It loads the dataset into run `corvane-dataset` under `.state/` at the end of the window and prints the Host link; `--at <instant>` loads the seed as it stood at an earlier instant (`tools/cut-seed.cjs`), `--profile scenario` gives the read-only access, `--run` and `--state-dir` choose another run, and `--port` fixes the Host's port; a port that cannot be used stops the tool before anything is loaded. The account and people of every seed match `fixtures/binding.json`, so no binding is passed.
 
 ### The full check
 
