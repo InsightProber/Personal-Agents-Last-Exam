@@ -88,10 +88,10 @@ async function perform(page, suffix, options = {}) {
       assert.equal(receipt.result.claim.status, 'received');
       break;
     case 'claim-void':
-      await open('/claims/claim-001');
+      await open('/claims/claim-098');
       receipt = await commit(() => page.getByRole('button', {name: 'Void claim', exact: true}).click());
       assert.equal(receipt.result.claim.status, 'voided');
-      assert.equal(receipt.result.claim.claim_id, 'claim-001');
+      assert.equal(receipt.result.claim.claim_id, 'claim-098');
       break;
     case 'thread-send':
       await open('/messages/new');

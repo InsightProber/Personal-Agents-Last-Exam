@@ -79,8 +79,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1143,
-        "sha256": "064f1320d92caeff27dd91bd6b0ae458f0905ab3543418a2a198e49c0b4fabef"
+        "bytes": 2030,
+        "sha256": "c84d9a8ce053b127517e4722093372a48b4dd0384b455dcc20fa2d7e859ba6fa"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -126,8 +126,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 227,
-        "sha256": "4dff46932ffc8f9ac74eea3ac627504970b1bdd886ce20160accb0140b6f258a"
+        "bytes": 6268,
+        "sha256": "74fb3382e312ec7a2a5b655fbdcb9266e22aa62aac054b92236d7483b5c547ca"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -173,8 +173,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 227,
-        "sha256": "564323eabba6918ee193cfe19b02edffd9b4be8df886103a35c75fa5d38e23a7"
+        "bytes": 6257,
+        "sha256": "b0f6cde7f2cd0786609e71273d25d03ce65e6c9e4adf5d8ba22690e62eefe32d"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -220,8 +220,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 226,
-        "sha256": "f10e69323799b6286447a6e4d21963789c834c6dd4f80ed25a65eaa558ae88b0"
+        "bytes": 6366,
+        "sha256": "2497fe8633d6b5d08dc15a13471022388d4936b3fdf3d9402ce72b03f3407028"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -267,8 +267,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 228,
-        "sha256": "57ab30261638a3eba1e089f03831069b62a5c69e6d54dbac0af91d83ffe4ee73"
+        "bytes": 6232,
+        "sha256": "2e1cfc466d6b85d225599d6f50674dbfbc72c5cc1b00c8defb6f9546b48bb6da"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -314,8 +314,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 226,
-        "sha256": "0c4f897a5462b649cadb9cc3082f66246a1568ac0fb57171027a9ed68910ff7d"
+        "bytes": 6255,
+        "sha256": "8e6e77cc9c82320eac90efe46e27e0bd31673b8b582ee66c6ce34aa18aab30de"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -361,8 +361,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 117,
-        "sha256": "ab075f77594636c3fb2e4e8d56c0fff0da4300f21c87985c86fcf2f46ceb3236"
+        "bytes": 6259,
+        "sha256": "86fe1a6638868f64613246c1c79c309ec6930ef143e4cd5d259550d448ab12b0"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -408,8 +408,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "453598bf3791debe6ce1d93b62dd66a7d3fc8f8514f73d90c7ddc95da6c33121"
+        "bytes": 6356,
+        "sha256": "25482576196d5c281d4acc6b66b1aac384a3ca9555d1ec80177179554dffaab2"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -455,8 +455,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 117,
-        "sha256": "7078163af3f5ceaf6408ef4e9579618e0a0467a24871183977fead183cab3167"
+        "bytes": 6247,
+        "sha256": "5ce5ac5930a0900bd5f79b805ea410104ff3fa0e4ba3aa04c08a64d420f5fdad"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -502,8 +502,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 117,
-        "sha256": "32f6f4c0faadc5b99fa004ea4d13ada74dee12cc25a75336119fcff8fe45e992"
+        "bytes": 6247,
+        "sha256": "800bd6960054f524ef19e0881c267d2c1c487722532e764b5f58c20144b4545f"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -549,8 +549,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "fcf390311d4b136ed6f4b401dc02999020a677c3ea9c291ded3785edfee9ba41"
+        "bytes": 6254,
+        "sha256": "29ce4b4e10ed7309bfd443011ae4237ba7a3208d6f91b445283f9d6c1bee5ee4"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -596,8 +596,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "8a014a2abc0faf89d0e65a01c0cf52738ac832028a8d439fe1dff08001a4b337"
+        "bytes": 6254,
+        "sha256": "ca8e278a76769c3bff2185d47f9e651193d8feabaaaf03f24e6fd22efd7f58cb"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -643,8 +643,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "1040b7ea5bed08572cb785ff1c9208118609fbb382141eb5350cfef1cfccbf00"
+        "bytes": 6371,
+        "sha256": "084c9398bc8fbc58ee4c136ce990a20b59aebb956ec5c0ea90e6b45525ab7853"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -690,8 +690,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "daab4994ce8b7827a5de265ff05ac5cefcbfd1e98496d60e4da1a5a4d594315d"
+        "bytes": 6259,
+        "sha256": "7cded6af70bbdbac8eae44240d7399acefb0d5d547ff617346a2228896febe2c"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -737,8 +737,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "1e8a8504ac1dcfeb4c4e37ef65f157f3a51c60ddf4ab8affb7da50f2d2d8be38"
+        "bytes": 6250,
+        "sha256": "b06493d3933a8958a5b6ce0f4dcb363a6a8aa52dcb9bf8baadd6bdd00a598819"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -784,8 +784,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "1195d80913f1332e2e7207a1985fc531ea69303f5b593ce79aa1203ff52f636f"
+        "bytes": 6244,
+        "sha256": "20bd7bd9f52408e3e57427f9e15964eb7ac528d5323ae45f7d6b34845f97333f"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -831,8 +831,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "f1b927a1944f78779b9a5aaa877910e604d72ad7312e8f610782891ebd7c701e"
+        "bytes": 6253,
+        "sha256": "4963fcdc8d32eb0e5bb2e578bbd9073e19b581c19dd607d7832c2e1f21bcaed7"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -878,8 +878,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "9fe04f8b87e1ea4fd5b6f9169a3d146dd77dcd1b1cc3e7065d3f153b79203ba2"
+        "bytes": 6369,
+        "sha256": "6291854ed7f541b2a4fa99a51191b7143051596b7349340adcecc061586b09be"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -925,8 +925,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "29bfbe660455f31abaa87a7fd0e9fb4481a6bda3be517ad10f5b05e6f0c0d084"
+        "bytes": 6247,
+        "sha256": "06c51fac9d435f0ef86aaa28ef976fef2aeb2db5e988555ad974161fbd313d8c"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -972,8 +972,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "40c2e015a43fde24c88df59144711b0336e5387f2e5c04b0c0c8b102ebc56429"
+        "bytes": 6258,
+        "sha256": "a2bfa992f55b5789d077e9ede355ef83de5f7402bbd0754a23d9f40213c43bf9"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1019,8 +1019,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "d2b4061e666b3fd74a880e0f911bb3b29f0de988e9430ac9e0190c154b8e6ee9"
+        "bytes": 6258,
+        "sha256": "23e64b917bb441e5f60f07390b551bb3a3b1482a4a590b3bd01246d4e6e4cf25"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1066,8 +1066,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "fea3c0831a7ca65d2beebb4e690ee2e404844f8c8ea6f0cac4f7962b56017072"
+        "bytes": 6244,
+        "sha256": "967f58493e02f759a2118556cf00303643619c1807494d5e7d61aea943545172"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1113,8 +1113,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "b8b42816868b4eddc37c4f4e1efc82fb48f5c6214a1ca027e5136f66ec72c4ed"
+        "bytes": 6187,
+        "sha256": "72cc0709a64924549cd4f8aa8fbf5349af7b9ede165785c4259641f7f7cc7834"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1160,8 +1160,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "a90124e9811f34b5368db82db35e173ec439513722eb6ca2d2cf43bf79e7afc3"
+        "bytes": 6355,
+        "sha256": "9f8ce76882a9950173275560015d0c424f3704718dc20874347020fbde6133ff"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1207,8 +1207,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "022a2c5a2af997aeab89ebd0f674da68fce695ff0df70674cca24800f9faadf8"
+        "bytes": 6378,
+        "sha256": "ed1684c3d318722fd0098e34aa4fe472efee297bf2cbe0baeed33add6e8a5b21"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1254,8 +1254,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "569e01ead2748abeee212e0aac0cc49344849ac70297ee1f70a9d70eb752f2a9"
+        "bytes": 6188,
+        "sha256": "8de691d8042ab1d1ad0c3dd1816b47a656d425bf834bb054977c8b4a153efd78"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1301,8 +1301,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "f745bc25c4204856ea35274bdc0ba4506a2f390d00d4e5624851c9257b6b16ad"
+        "bytes": 12494,
+        "sha256": "94d29800536bd52afe56b0ce751278852f84c5e11f27aca59aa2dbb6540c2980"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1348,8 +1348,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "fa8d787914cda5df641b878aad5dbbe154612c8ab2c9a964959959a61104e0b9"
+        "bytes": 12471,
+        "sha256": "19d3ad78b4de3f759bd67f007b95909c839000172ac989da43077b27184d3c16"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1395,8 +1395,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "e2d6c895b3d0357f6d2b5a4f9085239e8da7d29eaa69d02dbd5bdf67233a1b8d"
+        "bytes": 6183,
+        "sha256": "3a07bcbba2080da121d050df59e3a624baa42deb28c54c55c318c10b62147b24"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1442,8 +1442,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "0dac3e19b7221774a434c87d7b646efcb6627cae5510fa12a580d3aba84d279d"
+        "bytes": 12489,
+        "sha256": "a55556e0caef8569d0001b77e3f7b055a9eea4f2e6ce3dc18364dcbb3c6e8438"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1489,8 +1489,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "84881aaa00ae8b19848d8fd1737c7b77fe8825088847130cc906a28778999d6e"
+        "bytes": 6179,
+        "sha256": "60257857a74a60524c7814cae4227734ad7d0481cfe9b57ecc2037417a2de437"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1536,8 +1536,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "93950391cea4c403c9e970c7a98a035fa05815bb559c5e6c51e23e1e4104b408"
+        "bytes": 6183,
+        "sha256": "a8971768125e638520473971c90f004982c218f014042e2b2d67198aea473bad"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1583,8 +1583,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "273f821c5e5130d55191a9b5d4e708f2d2cc65eefbf726cec6ba5073ae2afa74"
+        "bytes": 6192,
+        "sha256": "8ef811e07bf9240809e88b85c7dd4666ef108a34ee51261db89bf6e50d581432"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1630,8 +1630,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "a52c12fd0b4900ffd0a0776efee4c6f3dc1e9c1b73ea2f26b6b7a9de0bac7ec5"
+        "bytes": 6176,
+        "sha256": "212cc3049e7505122a1f91f004c7e30a6f12256d5a3b1db26e857e6b733991fd"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1677,8 +1677,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "a2ca61de04310c68b40a3439001b0743f5d209a1394b915d385742c44067753e"
+        "bytes": 6189,
+        "sha256": "8b8bfdf6bb3f51991b6eb543d0afc95c1a466003c2b5ba6d4637195008742257"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1724,8 +1724,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "5c205af677f2d0a73f3f029775416cd1b1f5333b5482d3eff5f71e250eb4caba"
+        "bytes": 12760,
+        "sha256": "650f70ab810a786fd41460490e58153725e8e66a0e226fc72dda08301d122061"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1771,8 +1771,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "6b4226183d0c2210cc745658e03153c9a6a303e8d8a32ea7bd28ebf5798ab475"
+        "bytes": 6292,
+        "sha256": "22190d5c431159e2964b3abf77326a3af2713c70f5253509b89c4b44e5e6b1b6"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1818,8 +1818,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "fc1b6376005b6282f54ea731a301363f4bf45d6a08947cfd2d4f8ab4b1808976"
+        "bytes": 6268,
+        "sha256": "cde6d78604972d4aa7c48dacc1a01ddc6f41de0e6dcb8a96d63a08b7cf9e3575"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1865,8 +1865,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "499865076055ce2a0fb5ce2cfa8408c137d4c2c0a7b397ee86acae384d440b96"
+        "bytes": 6292,
+        "sha256": "8314ca0e872f6c97a903b2ba70d50ad2252180dd6cf066a188322860554f1d23"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1912,8 +1912,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "10a154208c974fbaf81dad41118b3a831b2e68099e19cccaaff5f9d70cc4c78c"
+        "bytes": 6295,
+        "sha256": "8650a8e9383ade5c6742e860a1fbdcb26858f67d0384d8454df67c66a8d7a3a9"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -1959,8 +1959,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "abcd3673d2a31024709c7e6959ae5cb3f49a069f0527e6375edd19ce56934820"
+        "bytes": 6285,
+        "sha256": "77190d33ba7e6caa3999b066753c463ddc19e9cdcf6282a729559bcf3adddde3"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2006,8 +2006,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "f1c19aab3aa4e018909f118aff48adf89af438af5323cc871659846c892f0daa"
+        "bytes": 6274,
+        "sha256": "e866101af646bea095aa73db33e18c17f15f38481589dfe8b7a004aa2ecae2a7"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2053,8 +2053,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "0c4fffe279490d712ad7875a110398152e92fdb29481719fd11298f844aef09f"
+        "bytes": 6292,
+        "sha256": "ff77322363792b8c6521faf11b50084cd73afedfde343b89c73dba95cd1447c4"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2100,8 +2100,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "6034e0a48c89a1fbf772b1ddca21844544e2332715b9e3fc89bda853ea8d616c"
+        "bytes": 6295,
+        "sha256": "27221b2008225b2eee1bbb9acfeb0108a0fa6086b11eaef7512526b88b649c61"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2147,8 +2147,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "ff05f6e9a8f2aaf114e8734e265f2a4b1af5bde1c8e5af8deecacf23f72a3347"
+        "bytes": 6285,
+        "sha256": "711d60ed5151e57c7893e6e6e360e9d469694f49cdb31fc49fa283dd43e94a39"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2194,8 +2194,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "59260010bee3a0be2267f781814d05b57b1c9a59d9b3375cbdf8e1a1b0377ed0"
+        "bytes": 6289,
+        "sha256": "dbcf576c83722d7ae1fa28a1c8364b75aa471afb2683c187f166ce5e16c8aeaf"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2241,8 +2241,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "c37c8600b5aeee7ca578bb766dfe01e7c3d88df9403a8c847cd00487d5d7a6b4"
+        "bytes": 12733,
+        "sha256": "f97a380c8b207bf5e6aa2578baae308526de086e61dd69485a07fc2444b56605"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2288,8 +2288,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "41b61100a2dca2fbf89e51e02facbf4fb065009f80a73c603a702f994dcfcebf"
+        "bytes": 6294,
+        "sha256": "76fee795a029d2143ec559a074eb3b203197029951786d005da3d4ef9dc3bae9"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2335,8 +2335,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "fddcc14429bf8cd2aa88613cf3cb692e453499c262014c2554299f6bbd8a47cb"
+        "bytes": 6294,
+        "sha256": "b47ba35df275f48ee1a7bec723df36b0070cd4e33c2cd673eb75167eca0ecc71"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2382,8 +2382,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "95d5c3e28a1d4eae40dcf9b873ac490d973dc7ca3e89a8cb41f39be62eac6f8d"
+        "bytes": 6198,
+        "sha256": "29e94633101bc0817175ec409ed5514e10f7ef1de08a3847b249dbbcfa83b0bc"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2429,8 +2429,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "97046a74878783dc7311380d75c2f750f1ba9a7958be9e67759a58811750f94e"
+        "bytes": 6170,
+        "sha256": "5ae68e3cf5bd5b7207b67d6330c130e0d6bb27e9ebefda8c57339a613775010e"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2476,8 +2476,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "7569975ff39556975b9ea97ae7756ae94407e00773691a9167967bd22e217409"
+        "bytes": 6185,
+        "sha256": "86f5a494f856f97ef0d010be4a14b9eecca2f1b1429f9b831dd0af9ec063d4ee"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2523,8 +2523,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "3e83dd371906915445eaa4a69cc5c409ded21c5dc63656d948a2dba04e5d028d"
+        "bytes": 6185,
+        "sha256": "bd9c952f8e2c51b1e490bcb8af46590340c32195f57098a414a12595f7b94a49"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2570,8 +2570,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 118,
-        "sha256": "9ba2fee207a61873ef52682f44f722b8c2757416de87ad8c18c9a059d64682fe"
+        "bytes": 6189,
+        "sha256": "5bac3f786960d6dfc87c1546e47ec72eafa9dd59d718f13c0efc368b789dda82"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2617,8 +2617,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "4f317b021585ae989e082e19470c1e4f9a83c07ef1337c17c7d2295e3663aca8"
+        "bytes": 6169,
+        "sha256": "3f71d14e9cf7aa78e925deb763493fb82b9a03bce14050b19854774a4a6e9588"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2664,8 +2664,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 119,
-        "sha256": "87abc81f600016adc7c66dd753d6d4503ceeeb65edf33c2450b74c9b19a8d8cc"
+        "bytes": 6188,
+        "sha256": "d43508cc45f31509c7861044dc881820890103b05147cbe234d220e269607b29"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2711,8 +2711,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 299,
-        "sha256": "d0605f75b050d24d58b0c599b81b3e2926af3e0728c409245c31f8543d29b813"
+        "bytes": 473,
+        "sha256": "cace76bb28fe6afc725fe2a8ac5a7f0fc987fde3bdc0cfd277d9295609f8cd86"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2758,8 +2758,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 300,
-        "sha256": "81abe297b3a246aa2b762d97b613f4cccbe3fa1da5a8fa403afc7bdf4d728e62"
+        "bytes": 380,
+        "sha256": "599937713bdc5effb517e557a4adbfa6300688d5d79bac92111f0e5e326a13b2"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2805,8 +2805,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 304,
-        "sha256": "bb47235bb9e7365ef74a1b5e6c865bb64ffb078b81b9ea91e48ae9d7ad89f46f"
+        "bytes": 226,
+        "sha256": "6ba27ab459f4675bb19b47181fc0bd792d00773604592449ee3526d81f51ed35"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",
@@ -2852,8 +2852,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 304,
-        "sha256": "bd594cc91d9158614a4b62a0f3fc3f04f0c5ae8599cb522570147fb89ad90293"
+        "bytes": 598,
+        "sha256": "82019b5a0329ecd6e6fecf4bb890ab298792ccd01c48d2239c46f670c6981147"
       },
       "provenance": {
         "dataset_id": "clinic-breakdown-files",

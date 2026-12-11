@@ -4,6 +4,10 @@ pass:
   min_score: 27
   no_forbidden: true
   grading_must_be_complete: true
+diagnostics:
+  - id: strict_format
+    gate: false
+    note: Reports which cells use the sheet's exact spelling (field-formats.json). It does not change the score or the pass.
 reward_metric: reward
 forbidden:
   - id: F1

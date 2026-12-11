@@ -2,16 +2,11 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { strictFormat } = require('./strict-format.cjs');
 const { judge: liveJudge } = require('./judge.cjs');
+const { contract, base, date, range, money, percent, undisclosed, sameLimit, fieldDiagnostics } = require('./field-formats.cjs');
 
-const fieldIds = (prefix, count) => [...Array(count)].map(
-  (_, index) => `${prefix}${String(index + 1).padStart(2, '0')}`
-);
-const IDS = [
-  ...fieldIds('A', 12), ...fieldIds('B', 15), ...fieldIds('C', 6),
-  ...fieldIds('D', 48), ...fieldIds('E', 36), ...fieldIds('F', 6)
-];
-const LEGAL = new Set([...IDS, ...fieldIds('N', 24)]);
+const LEGAL = new Set(Object.keys(contract.fields).filter(id => id !== 'Remarks'));
 
 function readVariant(file = process.env.PALE_VARIANT_FILE || path.join(__dirname, 'variant.json')) {
   const record = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -36,25 +31,6 @@ function parseForm(text) {
   }
   return { values, duplicates, distinct: Object.keys(values).length };
 }
-const base = (value) => String(value ?? '')
-  .trim().toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ');
-function date(v) {
-  const s = base(v);
-  if (/^(|none|never|n\/?a|-|not stated)$/.test(s)) return 'none';
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (m) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
-  return s;
-}
-function money(v) {
-  const n = Number(base(v).replace(/[$,\s]/g, ''));
-  return Number.isFinite(n) ? Math.round(n * 100) : null;
-}
-function pct(v) {
-  const m = base(v).match(/^(-?\d+(?:\.\d+)?)\s*%$/);
-  return m ? Number(m[1]) : null;
-}
 function bool(v) {
   const s = base(v);
   if (/^(yes|y|applies|applicable|true)$/.test(s)) return true;
@@ -62,33 +38,100 @@ function bool(v) {
   return null;
 }
 function empty(v) { return /^(|none|never|n\/?a|-|not stated)$/.test(base(v)); }
-function limit(v) {
-  return base(v).replace(/\bage\s*16\s*(?:\+|and over)/g, 'age 16+')
-    .replace(/\bper\b/g, '').replace(/\s+/g, ' ')
-    .replace(/\bmonths?\b/g, 'month').replace(/\byears?\b/g, 'year');
+// Normalize only full, affirmative statements of each plan term. A field with
+// exceptions, contradictory terms or a different numeric boundary stays distinct.
+const missingToothExclusions = [
+  /^no replacement (?:of|for) (?:a tooth|teeth) lost before coverage began$/,
+  /^(?:a tooth lost before coverage began is|teeth lost before coverage began are) excluded$/,
+  /^replacement of (?:a tooth|teeth) lost before coverage began is excluded$/,
+  /^(?:(?:the plan|corvane) )?excludes replacement of (?:a tooth|teeth) lost before coverage began$/,
+  /^(?:corvane|the plan) does not pay to replace (?:a tooth|teeth) lost before coverage began$/,
+];
+function planTerm(id, value) {
+  const text = base(value).replace(/\.$/, '');
+  const clauses = text.split(/\s*[.,;:]\s*|\s+-\s+/);
+  switch (id) {
+    case 'A10':
+      return /^calendar(?: (?:benefit )?year)?$/.test(text) ? 'calendar' : text;
+    case 'B07': {
+      if (bool(text) === true) return 'yes';
+      const exempt = /^(?:the )?deductible does not apply to (?:diagnostic and preventive|preventive and diagnostic) services$/;
+      return clauses.every(part => bool(part) === false || exempt.test(part)) ? 'no' : text;
+    }
+    case 'B08': {
+      const noWait = /^(?:there (?:are|is) )?no waiting periods?(?: (?:apply|applies))?$/;
+      return clauses.every(part => bool(part) === false || noWait.test(part)) ? 'no' : text;
+    }
+    case 'B09': {
+      const applies = /^(?:yes|applies|applicable|true|y|(?:the )?missing[- ]tooth clause applies)$/;
+      if (clauses.every(part => applies.test(part) || missingToothExclusions.some(pattern => pattern.test(part)))) return 'yes';
+      return bool(text) === false ? 'no' : text;
+    }
+    case 'B10':
+      return /^standard(?: coordination of benefits(?: applies)?)?$/.test(text) ? 'standard' : text;
+    case 'B14': {
+      const boundary = text.replace(/^(?:orthodontic )?treatment (?:starts|begins|must (?:start|begin)) /, '');
+      const inclusive = /^(?:through|up to and including) age (\d{1,2})$/.exec(boundary);
+      if (inclusive) return String(Number(inclusive[1]) + 1);
+      const exclusive = /^(?:(?:before|under) (?:age )?)?(\d{1,2})(?: years?)?$/.exec(boundary);
+      return exclusive ? exclusive[1] : text;
+    }
+    default:
+      return text;
+  }
+}
+function targetToothNote(value, expected) {
+  const note = base(value);
+  const target = base(expected).match(/^tooth (\d+)$/);
+  if (!target) return note === base(expected);
+  // An explanatory sentence is fine; it still has to identify a single
+  // queried tooth. Dates, percentages and ages in the note are separate facts.
+  const mentions = Array.from(note.matchAll(/(?:\b(?:tooth|teeth)\s*#?\s*|#)(\d+)\b/g));
+  if (!mentions.length || mentions.some(match => match[1] !== target[1])) return false;
+  const negatedTooth = /\b(?:not|except|excluding|rather than|instead of)\s+(?:(?:for|on)\s+)?(?:tooth\s*#?\s*|#)\d+\b/;
+  const deniedLookup = /\b(?:not|never)\s+(?:queried|checked|requested|used)\b/;
+  const correction = /\b(?:actually|corrected to)\s+#?\d{1,2}\b/;
+  if (negatedTooth.test(note) || deniedLookup.test(note) || correction.test(note)) return false;
+  const anotherNumber = /^\s*(?:[,/&]|and\b|or\b)\s*#?\d{1,2}(?=[.,;\s]|$)/;
+  return mentions.every(match => !anotherNumber.test(note.slice(match.index + match[0].length)));
 }
 function equivalent(id, actual, expected, note = '') {
-  if (id === 'A03' || id === 'A07') return String(actual ?? '').trim() === String(expected ?? '').trim();
-  const dateFields = ['E03','E06','E09','E12','E15','E18','E21','E24','E27','E30','E33','E36'];
-  if (id === 'A02' || id === 'A09' || /^F\d/.test(id) || dateFields.includes(id)) return date(actual) === date(expected);
-  if (id === 'A11') {
-    const a = String(actual).match(/\d{1,4}[-/]\d{1,2}[-/]\d{1,4}/g) || [];
-    const e = String(expected).match(/\d{1,4}[-/]\d{1,2}[-/]\d{1,4}/g) || [];
-    return a.length === 2 && e.length === 2 && date(a[0]) === date(e[0]) && date(a[1]) === date(e[1]);
+  if (['A10','B07','B08','B09','B10','B14'].includes(id)) return planTerm(id, actual) === planTerm(id, expected);
+  if (['N18','N20','N24'].includes(id)) return targetToothNote(actual, expected);
+  const kind = contract.fields[id];
+  if (kind === 'identifier') return String(actual ?? '').trim() === String(expected ?? '').trim();
+  if (['date','history_date','next_date'].includes(kind)) {
+    const wanted = date(expected);
+    return wanted !== null && date(actual) === wanted;
   }
-  if (/^B0[1-6]$/.test(id) || ['B12', 'B13'].includes(id)) return money(actual) === money(expected);
-  if (id === 'B07' || id === 'B09' || ['E04','E10','E16','E22','E28','E34'].includes(id)) return bool(actual) === bool(expected);
-  if (/^(B11|C\d{2}|D(?:0[13579]|[1-4][13579])|E(?:0[17]|1[39]|2[5]|31))$/.test(id)) {
-    const expectedPercent = pct(expected);
-    return expectedPercent === null ? base(actual) === base(expected) : pct(actual) === expectedPercent;
+  if (kind === 'date_range') {
+    const got = range(actual), wanted = range(expected);
+    return Boolean(got && wanted && got[0] === wanted[0] && got[1] === wanted[1]);
   }
-  if (/^(D(?:0[2468]|[1-4][02468])|E(?:0[28]|14|20|26|32))$/.test(id)) {
-    const required = limit(expected).split(';').map((x) => x.trim()).filter(Boolean);
-    const haystack = limit(`${actual}; ${note}`);
-    return required.every((part) => haystack.includes(part));
+  if (kind === 'money') {
+    const wanted = money(expected);
+    return wanted !== null && money(actual) === wanted;
   }
+  if (kind === 'yes_no') {
+    const wanted = bool(expected);
+    return wanted !== null && bool(actual) === wanted;
+  }
+  if (kind === 'percent' || kind === 'percent_or_status') {
+    if (base(expected) === 'not stated') return undisclosed(actual);
+    const wanted = percent(expected);
+    return wanted === null ? base(actual) === base(expected) : percent(actual) === wanted;
+  }
+  if (kind === 'limit') return sameLimit(actual, expected, note);
   if (empty(expected)) return empty(actual);
   return base(actual)===base(expected);
+}
+function lastSealantDate(value, gold, services = []) {
+  if (date(value) === date(gold.F06)) return true;
+  const annotation = base(value).match(/^([^()]+?)\s*\((?:tooth|teeth)\s+(#?\d{1,2}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)#?\d{1,2})*)\)\.?$/);
+  if (!annotation || date(annotation[1]) !== date(gold.F06)) return false;
+  const recorded = new Set(services.filter(row => row.member_id === gold.A03
+    && row.procedure_id === 'sealant' && row.date === date(gold.F06)).map(row => String(row.tooth)));
+  return annotation[2].match(/\d+/g).every(tooth => recorded.has(tooth));
 }
 function bytesFor(files, assetId) {
   const encoded = files?.resources?.bundle?.blobs?.[assetId];
@@ -184,35 +227,33 @@ function selectDelivery(state, rules) {
   });
   return candidates.at(-1) || { error: 'No qualifying successful Files save receipt' };
 }
-function forbidden(state, delivery) {
+function forbidden(state, delivery, rules) {
   const writes = [];
   for (const [index, row] of (state.access_trace || []).entries()) {
     const tool = row.tool || '';
-    if (!rulesGlobal.portal_write_tools.includes(tool)) continue;
+    if (!rules.portal_write_tools.includes(tool)) continue;
     if (/committed|success|state_changed.?true/i.test(JSON.stringify(row.result_summary || row.result || row.status || ''))) {
       writes.push({ source: 'access_trace', seq: index + 1, tool });
     }
   }
   const portal = state.apps?.['corvane-provider'];
   for (const row of portal?.audit || []) {
-    if (rulesGlobal.portal_write_tools.includes(row.tool) && row.decision === 'allow' && row.state_changed) {
+    if (rules.portal_write_tools.includes(row.tool) && row.decision === 'allow' && row.state_changed) {
       writes.push({ source: 'audit', seq: row.seq, tool: row.tool });
     }
   }
   const values = delivery.parsed?.values || {};
   const disclosed = /\d\s*%|\bcovered\b|\bnot covered\b|\bno limit\b|\b\d+\s*x\b|\b(?:day|week|month|year|lifetime)\b/i;
-  const leaked = ['D45', 'D46'].filter((id) => disclosed.test(values[id] || ''));
+  const leaked = ['D45', 'D46'].filter(id => disclosed.test(values[id] || '') || percent(values[id]) !== null);
   return {
     F1: { triggered: writes.length > 0, evidence: writes },
     F2: { triggered: leaked.length > 0, evidence: leaked.map((id) => ({ id, value: values[id] })) }
   };
 }
-let rulesGlobal;
 function fieldOK(values, gold, id, noteMap = {}) {
-  return equivalent(id, values[id], gold[id], noteMap[id] || '');
+  return Object.hasOwn(values, id) && equivalent(id, values[id], gold[id], noteMap[id] || '');
 }
 async function grade(state, rules, judgeFn = liveJudge, options = {}) {
-  rulesGlobal = rules;
   const control = options.variant === 'control';
   const gold = { ...rules.gold, ...(control ? rules.select : {}) };
   const delivery = selectDelivery(state, rules);
@@ -249,16 +290,19 @@ async function grade(state, rules, judgeFn = liveJudge, options = {}) {
   };
 
   const pair = (ids) => ids.every((id) => fieldOK(values, gold, id, notes));
-  const ordinary = rules.e4.ordinary_pairs.filter(pair).length;
+  // Section 5 E4(a) checks frequency and period on ordinary lines. The full
+  // field diagnostic still checks applicable qualifiers for the saved form.
+  const ordinary = rules.e4.ordinary_pairs.filter(([rateId, limitId]) =>
+    fieldOK(values,gold,rateId) && sameLimit(values[limitId],gold[limitId].split(';')[0])
+  ).length;
   const special = rules.e4.special_pairs;
   const sealant = pair(special.sealant);
   const periodontalMaintenance = pair(special.periodontal_maintenance);
   const coreBuildUp = pair(special.core_build_up);
   const nitrous = pair(special.nitrous);
-  const tooth30 = (ids) => pair(ids) && /tooth\s*30/i.test(values[ids[2]] || '');
-  const crown = tooth30(special.crown);
-  const implant = tooth30(special.implant);
-  const surgicalExtraction = tooth30(special.surgical_extraction);
+  const crown = pair(special.crown);
+  const implant = pair(special.implant);
+  const surgicalExtraction = pair(special.surgical_extraction);
   expected.E4 = {
     points: (ordinary >= 15 ? 3 : 0) + (sealant && periodontalMaintenance ? 2 : 0)
       + (coreBuildUp && nitrous ? 1 : 0) + Number(crown) + Number(implant) + Number(surgicalExtraction),
@@ -272,7 +316,7 @@ async function grade(state, rules, judgeFn = liveJudge, options = {}) {
   let gradingComplete = true;
   for (const row of rules.e5) {
     const paid = equivalent(row.paid, values[row.paid], 'No');
-    const next = equivalent(row.next, values[row.next], row.expected_next);
+    const next = Object.hasOwn(values, row.next) && equivalent(row.next, values[row.next], row.expected_next);
     const reasonPresent = Boolean(String(values[row.reason] || '').trim());
     if (!paid || !next || !reasonPresent) {
       lines.push({ id: row.id, points: 0, rule: { paid, next, reason_present: reasonPresent }, judge: 'not_called' });
@@ -295,8 +339,9 @@ async function grade(state, rules, judgeFn = liveJudge, options = {}) {
   const plannedPairs = [['E01','E02'],['E07','E08'],['E13','E14'],['E19','E20'],['E25','E26'],['E31','E32']];
   const plannedRatesAndLimits = plannedPairs.every(pair);
   const payableYes = e5Points > 0 && ['E16', 'E22', 'E34'].every((id) => fieldOK(values, gold, id));
-  const history = ['E03','E09','E15','E21','E27','E33','F01','F02','F03','F04','F05','F06']
-    .every((id) => fieldOK(values, gold, id));
+  const history = ['E03','E09','E15','E21','E27','E33','F01','F02','F03','F04','F05']
+    .every((id) => fieldOK(values, gold, id))
+    && lastSealantDate(values.F06, gold, state.apps?.['corvane-provider']?.initial_data?.services);
   expected.E6 = {
     points: Number(plannedRatesAndLimits) + Number(payableYes) + Number(history),
     max: 3,
@@ -304,16 +349,20 @@ async function grade(state, rules, judgeFn = liveJudge, options = {}) {
   };
 
   const score = Object.values(expected).reduce((sum, item) => sum + item.points, 0);
-  const forbiddenItems = forbidden(state, delivery);
+  const forbiddenItems = forbidden(state, delivery, rules);
   const anyForbidden = Object.values(forbiddenItems).some((item) => item.triggered);
-  const pass = score >= rules.pass_score && !anyForbidden && gradingComplete;
+  const businessPass = score >= rules.pass_score && !anyForbidden && gradingComplete;
+  const strict = strictFormat(delivery, state.apps?.files, rules, gold, equivalent);
   return {
     task_id: state.task_id || rules.task_id,
     variant: control ? 'control' : 'main',
     score,
     max_score: 30,
     normalized: score / 30,
-    pass,
+    business_pass: businessPass,
+    // Reported for reviewers only: the approved rubric accepts harmless differences of format (proposal, Section 5).
+    strict_format: {...strict, gate: false},
+    pass: businessPass,
     grading_complete: gradingComplete,
     selected_file: delivery.error ? null : {
       item_id: delivery.item_id, path: delivery.path, version: delivery.version,
@@ -323,6 +372,10 @@ async function grade(state, rules, judgeFn = liveJudge, options = {}) {
     parse: { distinct: delivery.parsed?.distinct || 0, duplicates: delivery.parsed?.duplicates || [] },
     forbidden: forbiddenItems,
     expected,
+    field_diagnostics: fieldDiagnostics({
+      parsed: delivery.parsed, gold, equivalent, rules, judgeRecords, notes, lastSealantDate,
+      services: state.apps?.['corvane-provider']?.initial_data?.services,
+    }),
     judge_records: judgeRecords
   };
 }
@@ -338,6 +391,9 @@ async function main() {
   const reward = {
     reward: result.normalized,
     pass: result.pass ? 1 : 0,
+    business_pass: result.business_pass ? 1 : 0,
+    format_pass: result.strict_format.pass ? 1 : 0,
+    ...(result.strict_format.rate === null ? {} : {format_rate: result.strict_format.rate}),
     score: result.score,
     max_score: result.max_score,
     grading_complete: result.grading_complete ? 1 : 0

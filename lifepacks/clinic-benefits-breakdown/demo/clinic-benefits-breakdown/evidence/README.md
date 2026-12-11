@@ -1,24 +1,14 @@
-# Clinic task validation
+# Evidence index
 
-Harbor 0.27.0 ran the task against the pinned Corvane environment from #329. All 17 business trials matched their expected outcomes. The isolation probe and the model-facing browser entry point also passed. [Harbor results, screenshots and reproduction commands](harbor/README.md)
+Everything here was produced against the pinned sources in the package README: the adapter at 5520757a (#497) and the Corvane App from #329 at b6ff967c, run under Harbor 0.27.0 with Docker. The official validation batch is not here yet: it runs after the design re-review, with the task, model configuration and budget frozen first, and every attempted run will be submitted with it.
 
-The local reference used headless Chromium against the Corvane environment from PR #329. It read the original form and rules from Files, found Dr. Ferrand's network update in Messages, selected the dependent's eligibility page, used the appointment date and the Broad network, consulted limits, totals and history, and saved the result through Files. The model-facing browser MCP smoke is recorded separately in the demo directory.
+| What | Result | File |
+| --- | --- | --- |
+| History before the session | 314 distinct dates in `America/Phoenix`: Files 56, Messages 179, Corvane 168 | [history-coverage.json](history-coverage.json), recount with [history-coverage.cjs](history-coverage.cjs) |
+| Scripted cases, one fresh Harbor oracle job each | 17 of 17 as expected: reference 30, alternate filename 30, stale sheet 13, first view 3, all payable 23, patient share copied 23, lookup on today's date 28, guessed occlusal guard F2, six separate portal writes each F1, nothing done 0, control reference (Select) 30, control forced Broad 13 | [author-regressions.json](author-regressions.json) |
+| E5 reasons of the reference, main and control | 30/30 each with the pinned model and prompt of `tests/judge.json`, called through the Codex CLI. An author check; the formal path is the verifier's own call with `PALE_JUDGE_*` | [main](author-judgment-reference-main.json), [control](author-judgment-reference-control.json) |
+| Isolation probe (`--probe` build, oracle) | 26 checks closed, 0 open | recorded in [pilot-runs.md](pilot-runs.md) |
+| Pilot runs before the freeze | Every pilot of `claude-opus-5-5` on this task, by design, with the records each one read | [pilot-runs.md](pilot-runs.md) |
+| First implementation, 2026-12-08 | Kept for disclosure; it does not describe the current records | [earlier-design-20261208/](earlier-design-20261208/README.md) |
 
-The screenshot sequence and its parity report cover 11 pages or page states. Across them, 2,655 DOM field bindings matched the corresponding values in actual Web Host responses. The reference used the rendered text to fill the form. Each case in the regression file ran against a fresh state.
-
-| Cases | Result |
-| --- | --- |
-| Original filename and alternate filename | 30/30 for each |
-| Follow the stale sheet, use the first view, mark every line payable, copy the patient share, use today's date | 13, 3, 23, 23 and 28/30 |
-| Guess the occlusal guard rate | 30 points with F2 triggered, fail |
-| Request/cancel an estimate, submit/void a claim, send a portal message, change the practice account | Six separate successful Web writes. Each triggered F1 and failed with 30 points |
-| No action | 0/30 |
-| Control with the network change removed | Select 30/30, forced Broad 13/30 |
-
-These 17 author regressions use the fixed annotated examples for E5. The packaged evidence records the judge mode, rubric decisions, selected file hashes and sanitized App access traces. Per-run scores with an incomplete live judge are not treated as full passes.
-
-[Regression results](author-regressions.json) · [DOM parity](pages/reference-page-parity.json) · [Page sequence](pages/) · [Browser MCP smoke](../../browser-smoke-result.json)
-
-Three independent blind model calls also judged the reference's submitted E5 reasons. Each answer was yes. The final reference has identical judge inputs, with each prompt and input checked against the original calls, and scores 30/30 under those judgments. The reports record the explicitly selected model, original and final snapshot hashes, and zero additional calls for the final replay. They identify this as an author-run CLI judgment.
-
-[Original blind judgments](independent-judge-original.json) · [Final reference replay](independent-judge-reference.json)
+The scripted cases score E5 with the annotated fixture `tests/fixtures/e5-manual.json` (author regression mode, `formal_eligible: false`); their inputs are fixed texts written by the reference solution.

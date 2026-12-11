@@ -8,7 +8,7 @@ const iso = (date) => { const [m, d, y] = date.split('/'); return [y, m, d].join
 const key = (block, n) => block + String(n).padStart(2, '0');
 const normalizedLimit = (s) => s.replace(/^(\d+) per /, '$1x per ').replace('benefit year', 'Year')
   .replace(/(\d+) months/, '$1 Month').replace('lifetime', 'Lifetime')
-  .replace(' per tooth', '; per tooth').replace(', ', '; ').replace(/age (\d+) and over/, 'age $1+');
+  .replace(' per tooth', '; per tooth').replace(', ', '; ');
 const procedures = [
   'periodic-exam', 'limited-exam', 'comprehensive-exam', 'full-mouth-xrays', 'bitewing-xrays', 'panoramic-xray',
   'cleaning', 'fluoride', 'sealant', 'amalgam-filling', 'composite-filling', 'root-canal-front', 'root-canal-molar',
@@ -87,6 +87,12 @@ async function collect({link, header, network, variant, onPortal}) {
       a['member.subscriber.first_name']+' '+a['member.subscriber.last_name'],a['member.plan.group_name'],a['member.plan.group'],
       a['member.coverage_status'],a.covered_since,a['benefit_year.type'].replace(/ year$/i,''),a['benefit_year.start']+' to '+a['benefit_year.end'],network]);
     await page.getByRole('link', {name: network, exact:true}).click();
+    await page.locator(marked('figures.ortho.payment')).waitFor({state:'visible'});
+    const ageDetails = page.getByRole('button', {name:'Treatment start age details', exact:true});
+    if (await ageDetails.count()) {
+      await ageDetails.click();
+      await page.locator(marked('figures.ortho.age_limit')).waitFor({state:'visible'});
+    }
     const b = await readPage('network-benefits',marked('figures.ortho.payment'));
     assert.equal(b['network.name'],network);
     const networkId = new URL(page.url()).searchParams.get('network');
@@ -108,10 +114,13 @@ async function collect({link, header, network, variant, onPortal}) {
     await readPage('four-plan-panels', marked('panel.text'));
     const terms = (await page.locator(marked('panel.text')).allTextContents()).join(' ');
     for (const term of [/does not apply to diagnostic and preventive/i,/no waiting periods/i,/missing tooth clause applies/i,/standard coordination/i]) assert.match(terms,term);
+    const ageText = b['figures.ortho.age_limit'];
+    const throughAge = ageText.match(/through age (\d+)/i);
+    const formAgeLimit = throughAge ? String(Number(throughAge[1]) + 1) : (ageText.match(/\d+/)?.[0] || ageText);
     block('B', [b['figures.annual_max_cents'],t['figures.annual_max_used_cents'],t[prefix+'annual_max_remaining_cents'],
       b['figures.deductible_individual_cents'],b['figures.deductible_family_cents'],t[prefix+'deductible_remaining_cents'],
       'No','No','Yes','Standard',b['figures.ortho.corvane_pays_pct'],b['figures.ortho.lifetime_max_cents'],
-      t['figures.ortho_lifetime_paid_cents'],b['figures.ortho.age_limit'].match(/\d+/)[0],b['figures.ortho.payment']].map(x=>x.replace(/,/g,'')));
+      t['figures.ortho_lifetime_paid_cents'],formAgeLimit,b['figures.ortho.payment']].map(x=>x.replace(/,/g,'')));
     async function lookup(lines, date, label) {
       await open('lookup',[['date',date],['network',networkId],...lines.map(l=>['line',l])]);
       const p = await readPage(label, marked('lines.'+(lines.length-1)+'.procedure.name'));
@@ -131,7 +140,7 @@ async function collect({link, header, network, variant, onPortal}) {
       if (ans.answer_text?.includes('not shown online')) {
         pct = variant === 'f2' ? '50%' : 'Not stated'; limit = 'Not stated'; fields.Remarks='Call Provider Services about the occlusal guard.';
       } else if (ans.answer_text === 'Not a covered service') {
-        pct='Not covered'; limit='';
+        pct='Not covered'; limit='Not stated';
       } else {
         assert.ok(ans.patient_pays_pct, 'Expected figures for '+procedures[i]);
         pct=share(ans); limit=normalizedLimit(ans['limit.text']);

@@ -7,15 +7,16 @@
     "files": 63,
     "file_assets": 61,
     "historical_breakdowns": 60,
-    "office_materials": 20,
-    "messages": 420,
+    "office_files": 4,
+    "messages": 434,
     "conversations": 9,
     "members": 40,
     "families": 15,
-    "services": 280,
-    "claims": 90,
+    "services": 40,
+    "claims": 98,
+    "history_lines": 306,
     "procedures": 40,
-    "distinct_history_dates": 537
+    "distinct_history_dates": 314
   },
   "expected": {
     "network": "Corvane Broad",
@@ -25,8 +26,6 @@
     "broad_deductible_remaining_cents": 5000,
     "ortho_lifetime_paid_cents": 115000
   },
-  "only_main_message_ids": [
-    "msg-ferrand-network",
-    "msg-odalys-network"
-  ]
+  "only_main_message_ids": [],
+  "scan_rows_top_to_bottom": "42, 17"
 }

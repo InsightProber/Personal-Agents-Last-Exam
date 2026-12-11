@@ -161,6 +161,17 @@ async function main() {
       max_score: outcome.max_score,
       normalized: outcome.normalized,
       pass: outcome.pass,
+      ...(outcome.strict_format && {
+        business_pass: outcome.business_pass,
+        strict_format: {
+          pass: outcome.strict_format.pass,
+          compliant: outcome.strict_format.compliant,
+          total: outcome.strict_format.total,
+          rate: outcome.strict_format.rate,
+          failures: outcome.strict_format.failures,
+          structural_errors: outcome.strict_format.structural_errors
+        }
+      }),
       grading_complete: outcome.grading_complete,
       expected: Object.fromEntries(Object.entries(outcome.expected || {}).map(([id, item]) => [id, item.points])),
       forbidden: Object.fromEntries(Object.entries(outcome.forbidden || {}).map(([id, item]) => [id, item.triggered]))
