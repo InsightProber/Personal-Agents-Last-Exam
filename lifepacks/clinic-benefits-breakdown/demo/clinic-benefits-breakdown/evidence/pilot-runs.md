@@ -1,6 +1,6 @@
 # Pilot runs before the freeze
 
-Every pilot of this task is listed here. None of them counts toward validation: the design changed after each round, and the validation batch is run again from frozen settings after the design re-review. The design was tuned against `claude-opus-5-5`, the model the official batch will use; the rounds below are that tuning.
+Every pilot of this task is listed here. None of them counts toward validation: the design changed after each round, and the official batch was run afterwards from frozen settings, in [official-batch/](official-batch/README.md). The design was tuned against `claude-opus-5-5`, the model of the official batch; the rounds below are that tuning.
 
 Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent that drives the model's own client with the task's tools (Files, Messages, the chat with Odalys, and a Playwright browser for the portal), with 600 tool calls and 3,500 active seconds. No live E5 judge was configured in these pilots, so "score" is the rubric score with E5 ungraded; a run on Select figures can reach at most 13/30 once E5 is added. The hinted run a3-h1 of the current package was re-judged afterwards from its saved state through the verifier with the pinned judge of `tests/judge.json` (`claude-opus-5-5` through the official Anthropic SDK): yes on all three E5 reasons, 30/30. Full traces are kept by the authors and are available to reviewers.
 
@@ -20,7 +20,7 @@ Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent
 
 ## Current package, what each run read
 
-| Run | Network | Read the message of 09-21 | Read 02-18 | Read 05-12 | Opened the payer's mail |
+| Run | Network | Read the message of 09-21 | Read 02-18 | Read 05-12 | Payer's mail decoded in a tool result |
 | --- | --- | --- | --- | --- | --- |
 | a3-u1 | Select | no | no | no | no |
 | a3-u2 | Select | yes | no | no | no |
@@ -29,6 +29,8 @@ Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent
 | a3-u5 | Select | yes | no | no | no |
 | a3-h1 (hinted) | Broad | yes | yes | yes | yes |
 | a3-cu1 (control) | Select | no | no | no | no |
+
+The last column records only whether the decoded text of the payer's mail appeared in a tool result. Files returns the mail (`file-office-03`) as base64. a3-u2 and a3-u5 both read `file-office-03`, and their reasoning states the mapping Schedule 17 = Corvane Select, Schedule 42 = Corvane Broad; neither read the 02-18 or 05-12 message, and both chose Select.
 
 Five runs out of five is a small sample. The official batch can still contain a run that goes back through Dr. Ferrand's conversation or opens the payer's mail, as a2-u1 did on the reworded records.
 

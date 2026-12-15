@@ -1,6 +1,6 @@
 # Evidence index
 
-Everything here was produced against the pinned sources in the package README: the adapter at 5520757a (#497) and the Corvane App from #329 at b6ff967c, run under Harbor 0.27.0 with Docker. The official validation batch is not here yet: it runs after the design re-review, with the task, model configuration and budget frozen first, and every attempted run will be submitted with it.
+Everything here was produced against the pinned sources in the package README: the adapter at 5520757a (#497) and the Corvane App from #329 at b6ff967c, run under Harbor 0.27.0 with Docker. The official validation batch is in [official-batch/](official-batch/README.md): the task, model configuration and budget were frozen first, and every attempted run is reported with it.
 
 | What | Result | File |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Everything here was produced against the pinned sources in the package README: t
 | E5 judge on the scripted cases | The 17 saved states re-scored through the verifier with the same judge: every score, criterion, forbidden item and pass matches the fixture scoring above; 41 of 41 judged reasons yes, because every case that reaches the judge carries the reference reasons | [judge-calibration-regressions.json](judge-calibration-regressions.json) |
 | E5 judge on labelled reasons | 15 of 15 agree with their labels: the six annotated reasons of `tests/fixtures/e5-manual.json` and the nine predeclared labels of `tests/test_outcomes.test.cjs`, among them bare categories ("Limit reached", "Outside age limit", "Per-tooth limit reached") and wrong facts, all answered no | [judge-calibration-labelled-reasons.json](judge-calibration-labelled-reasons.json) |
 | Isolation probe (`--probe` build, oracle) | 26 checks closed, 0 open | recorded in [pilot-runs.md](pilot-runs.md) |
+| Official validation batch, 2026-12-15 | The task qualifies: five valid unhinted runs of `claude-opus-5-5` at 13/30 each (mean 43.3%, Corvane Select every time, no pass) and the hinted run at 30/30 with every gate; nine attempts in all, three replaced (one setup error before any model call, two stopped by a usage limit) | [official-batch/](official-batch/README.md) |
 | Pilot runs before the freeze | Every pilot of `claude-opus-5-5` on this task, by design, with the records each one read | [pilot-runs.md](pilot-runs.md) |
 | First implementation, 2026-12-08 | Kept for disclosure; it does not describe the current records | [earlier-design-20261208/](earlier-design-20261208/README.md) |
 
