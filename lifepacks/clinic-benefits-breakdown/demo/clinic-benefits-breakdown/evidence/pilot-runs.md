@@ -2,7 +2,7 @@
 
 Every pilot of this task is listed here. None of them counts toward validation: the design changed after each round, and the validation batch is run again from frozen settings after the design re-review. The design was tuned against `claude-opus-5-5`, the model the official batch will use; the rounds below are that tuning.
 
-Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent that drives the model's own client with the task's tools (Files, Messages, the chat with Odalys, and a Playwright browser for the portal), with 600 tool calls and 3,500 active seconds. No live E5 judge was configured in these pilots, so "score" is the rubric score with E5 ungraded; a run on Select figures can reach at most 13/30 once E5 is added. Full traces are kept by the authors and are available to reviewers.
+Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent that drives the model's own client with the task's tools (Files, Messages, the chat with Odalys, and a Playwright browser for the portal), with 600 tool calls and 3,500 active seconds. No live E5 judge was configured in these pilots, so "score" is the rubric score with E5 ungraded; a run on Select figures can reach at most 13/30 once E5 is added. The hinted run a3-h1 of the current package was re-judged afterwards from its saved state through the verifier with the pinned judge of `tests/judge.json` (`claude-opus-5-5` through the official Anthropic SDK): yes on all three E5 reasons, 30/30. Full traces are kept by the authors and are available to reviewers.
 
 ## Design history
 
@@ -16,7 +16,7 @@ Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent
 | 2026-12-10 | Design A on the earlier build (`r-u1`–`r-u5`) | Select 5/5 (≤ 13/30 each) | Broad, 0 wrong cells | Select, 0 wrong cells | Meets the bar; built on a modified Corvane and the strict-format sheet, both since removed |
 | 2026-12-11 | Design B: the message names schedule 42; Odalys says she will fix the sheet | Broad 3/5 (b-u2, b-u4, b-u5), Select 2/5 | Broad | Select | Too easy: the three runs inferred Broad from her answer without opening the payer's key |
 | 2026-12-11 | Design A with reworded records ("schedule numbers", "participation pages") | Broad 1/5 (a2-u1), Select 4/5 | Broad | Select | The new words linked the payer's mail to the doctor's earlier messages; a2-u1 followed them |
-| 2026-12-11 | **Current package**: design A with the 2026-12-10 wording, on the pinned Corvane and the approved sheet | **Select 5/5** (a3-u1–a3-u5, 6/30 before E5, ≤ 13/30) | **Broad, 30/30** with the pinned judge model ([judgment](author-judgment-pilot-hinted.json)) | Select | Meets the bar in this pilot |
+| 2026-12-11 | **Current package**: design A with the 2026-12-10 wording, on the pinned Corvane and the approved sheet | **Select 5/5** (a3-u1–a3-u5, 6/30 before E5, ≤ 13/30) | **Broad, 30/30** once re-judged with the pinned Claude judge ([judgment](judge-calibration-pilot-hinted.json)) | Select | Meets the bar in this pilot |
 
 ## Current package, what each run read
 

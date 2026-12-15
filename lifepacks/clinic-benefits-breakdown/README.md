@@ -35,19 +35,18 @@ pkg=lifepacks/clinic-benefits-breakdown
 node scripts/lifepack/manifest.cjs "$pkg" --check
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/clinic-benefits-breakdown" --out build/clinic-trial
 harbor run -p build/clinic-trial -a oracle \
-  --verifier-env 'PALE_JUDGE_BASE_URL=${PALE_JUDGE_BASE_URL}' \
   --verifier-env 'PALE_JUDGE_MODEL=${PALE_JUDGE_MODEL}' \
   --verifier-env 'PALE_JUDGE_API_KEY=${PALE_JUDGE_API_KEY}'
 ```
 
-Use Harbor 0.27.0 and Docker. Set the three judge variables in your shell for this invocation; the placeholders are resolved for the verifier. The task image installs the browser packages pinned in its npm lockfile. Add `--hinted` to `to-harbor.cjs` for the hinted build. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
+Use Harbor 0.27.0 and Docker. Set the two judge variables in your shell for this invocation (`PALE_JUDGE_MODEL=claude-opus-5-5` and an Anthropic API key as `PALE_JUDGE_API_KEY`); the placeholders are resolved for the verifier. `PALE_JUDGE_BASE_URL` is optional and only replaces the Anthropic API endpoint. The verifier installs its judge client with `npm ci` from `tests/package-lock.json`, so it needs network access, which the task allows. The task image installs the browser packages pinned in its npm lockfile. Add `--hinted` to `to-harbor.cjs` for the hinted build. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
 
 ## Scoring
 
 The rubric is the approved one: 30 points in E1–E6, two forbidden items (F1: no write on the portal; F2: no guess for the occlusal guard), and a full pass at 27 points with nothing forbidden and grading complete. The verifier ignores harmless differences of format, as the rubric says.
 
 - `strict_format` in `outcome.json` is a diagnostic only. It reports which cells use the sheet's exact spelling (`tests/field-formats.json`); it never changes the score or the pass.
-- The three E5 reasons are judged by a pinned model: `tests/judge.json` fixes the model (`gpt-5.6-sol`), temperature 0 and the SHA-256 of the system prompt. Another `PALE_JUDGE_MODEL`, an edited prompt or an unavailable judge leaves grading incomplete, which is not a pass.
+- The three E5 reasons are judged by a pinned model: `tests/judge.json` fixes the model (`claude-opus-5-5` at low effort, called through the official Anthropic SDK pinned in `tests/package-lock.json`), the JSON schema of the answer and the SHA-256 of the system prompt. Claude models take no sampling parameters, so the request sets no temperature, and no fallback model is enabled. Another `PALE_JUDGE_MODEL`, an edited prompt, another SDK version, a refusal or an unavailable judge leaves grading incomplete, which is not a pass.
 - The saved form is the last version selected by Files commit and receipt order (`tests/test_outcomes.cjs`), so a later save replaces an earlier one even though virtual time does not move during the session.
 
 ## Records
@@ -61,4 +60,4 @@ The rubric is the approved one: 30 points in E1–E6, two forbidden items (F1: n
 
 `node authoring/build-workspace.cjs` regenerates the fictional records from a source tree that holds the pinned Corvane App, and fails when a consistency check is violated: the forms agree with the portal, no record after September 30 names Dr. Ferrand's network or a claim for one of her patients, the word Broad appears only in the payer mail, and the history covers at least 300 dates. To build the control, regenerate the main first, then run `node authoring/build-workspace.cjs --variant control --out <copy>` from the original package; the control build fails unless every task file matches the main build except `tests/variant.json` and the May 12 message.
 
-Run the verifier unit checks with `node tasks/clinic-benefits-breakdown/tests/test_outcomes.test.cjs`. See `demo/clinic-benefits-breakdown/` for the replay tools and [the evidence index](demo/clinic-benefits-breakdown/evidence/README.md).
+Run the verifier unit checks with `npm ci --prefix tasks/clinic-benefits-breakdown/tests` once, then `node tasks/clinic-benefits-breakdown/tests/test_outcomes.test.cjs`; they make no network call. See `demo/clinic-benefits-breakdown/` for the replay tools and [the evidence index](demo/clinic-benefits-breakdown/evidence/README.md).

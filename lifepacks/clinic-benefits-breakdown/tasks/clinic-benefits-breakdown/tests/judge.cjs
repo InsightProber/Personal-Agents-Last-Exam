@@ -13,13 +13,14 @@ const SYSTEM = [
 ].join(' ');
 
 const PIN = require('./judge.json');
+const DEFAULT_BASE_URL = 'https://api.anthropic.com';
 
 function config(env = process.env) {
-  const missing = ['PALE_JUDGE_BASE_URL', 'PALE_JUDGE_MODEL', 'PALE_JUDGE_API_KEY'].filter((k) => !env[k]);
+  const missing = ['PALE_JUDGE_MODEL', 'PALE_JUDGE_API_KEY'].filter((k) => !env[k]);
   if (missing.length) throw new Error(`judge configuration missing: ${missing.join(', ')}`);
   if (env.PALE_JUDGE_MODEL !== PIN.model) throw new Error(`judge model ${env.PALE_JUDGE_MODEL} is not the pinned ${PIN.model}`);
   if (crypto.createHash('sha256').update(SYSTEM).digest('hex') !== PIN.system_prompt_sha256) throw new Error('judge system prompt differs from judge.json');
-  return { base: env.PALE_JUDGE_BASE_URL.replace(/\/$/, ''), model: env.PALE_JUDGE_MODEL, key: env.PALE_JUDGE_API_KEY };
+  return { baseURL: env.PALE_JUDGE_BASE_URL || DEFAULT_BASE_URL, model: env.PALE_JUDGE_MODEL, key: env.PALE_JUDGE_API_KEY };
 }
 
 function material(input) {
@@ -27,56 +28,60 @@ function material(input) {
 }
 function auditInput(input) { const user=material(input); return { prompt_hash:crypto.createHash('sha256').update(`${SYSTEM}\n${user}`).digest('hex'), input:JSON.parse(user) }; }
 
-async function once(input, cfg, attempt) {
-  const user = material(input);
-  const promptHash = crypto.createHash('sha256').update(`${SYSTEM}\n${user}`).digest('hex');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60_000);
-  const started = Date.now();
-  try {
-    const response = await fetch(`${cfg.base}/chat/completions`, {
-      method: 'POST', signal: controller.signal,
-      headers: { authorization: `Bearer ${cfg.key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model: cfg.model, temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] })
-    });
-    const requestId = response.headers.get('x-request-id') || response.headers.get('request-id') || null;
-    const rawBody = await response.text();
-    if (!response.ok) {
-      const error = new Error(`judge HTTP ${response.status}`);
-      error.transient = response.status === 408 || response.status === 429 || response.status >= 500;
-      error.record = { attempt, prompt_hash: promptHash, input: JSON.parse(user), request_id: requestId, elapsed_ms: Date.now() - started, http_status: response.status, raw_response: rawBody };
-      throw error;
-    }
-    let envelope, answer;
-    try {
-      envelope = JSON.parse(rawBody);
-      const rawAnswer = envelope.choices?.[0]?.message?.content;
-      answer = JSON.parse(rawAnswer);
-      if (!answer || typeof answer.yes !== 'boolean' || Object.keys(answer).some((k) => k !== 'yes')) throw new Error('not exact yes JSON');
-      return { graded: true, yes: answer.yes, record: { attempt, prompt_hash: promptHash, configured_model: cfg.model, actual_model: envelope.model || null, request_id: requestId, input: JSON.parse(user), raw_answer: rawAnswer, elapsed_ms: Date.now() - started } };
-    } catch (cause) {
-      const error = new Error(`invalid judge response: ${cause.message}`);
-      error.transient = false;
-      error.record = { attempt, prompt_hash: promptHash, configured_model: cfg.model, request_id: requestId, input: JSON.parse(user), raw_response: rawBody, elapsed_ms: Date.now() - started };
-      throw error;
-    }
-  } finally { clearTimeout(timer); }
+function sdk() {
+  const version = require('@anthropic-ai/sdk/package.json').version;
+  if (version !== PIN.sdk_version) throw new Error(`judge SDK ${version} is not the pinned ${PIN.sdk_version}`);
+  return { Anthropic: require('@anthropic-ai/sdk').default, version };
 }
 
-async function judge(input, env = process.env) {
-  let cfg;
-  try { cfg = config(env); } catch (error) { return { graded: false, yes: null, records: [{attempt:0,...auditInput(input),error:error.message}], error: error.message }; }
-  const records = [];
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    try {
-      const result = await once(input, cfg, attempt);
-      return { ...result, records: [...records, result.record] };
-    } catch (error) {
-      const transient=error.transient ?? (error.name==='AbortError' || error instanceof TypeError);
-      records.push(error.record || { attempt, ...auditInput(input), error: error.message });
-      if (!transient || attempt === 2) return { graded: false, yes: null, records, error: error.message };
-    }
+// One call through the official SDK. The SDK retries connection errors, 408, 409, 429 and 5xx once; nothing retries on top of it.
+// No sampling parameters (the pinned model rejects them), no thinking setting (always on) and no fallback model.
+async function judge(input, env = process.env, options = {}) {
+  const audit = auditInput(input);
+  let cfg, client;
+  try {
+    cfg = config(env);
+    const { Anthropic, version } = sdk();
+    cfg.sdkVersion = version;
+    const baseFetch = options.fetch || globalThis.fetch;
+    cfg.attempts = 0;
+    client = new Anthropic({
+      apiKey: cfg.key, authToken: null, baseURL: cfg.baseURL, maxRetries: 1, timeout: 60_000,
+      fetch: (url, init) => { cfg.attempts += 1; return baseFetch(url, init); }
+    });
+  } catch (error) {
+    return { graded: false, yes: null, records: [{ attempt: 0, ...audit, error: error.message }], error: error.message };
   }
+  const base = { prompt_hash: audit.prompt_hash, configured_model: cfg.model, sdk_version: cfg.sdkVersion, input: audit.input };
+  const started = Date.now();
+  let message, requestId;
+  try {
+    ({ data: message, request_id: requestId } = await client.messages.create({
+      model: cfg.model,
+      max_tokens: PIN.max_tokens,
+      system: SYSTEM,
+      messages: [{ role: 'user', content: material(input) }],
+      output_config: { effort: PIN.effort, format: { type: 'json_schema', schema: PIN.output_schema } }
+    }).withResponse());
+  } catch (error) {
+    const record = { attempt: cfg.attempts, ...base, request_id: error.requestID || null, http_status: error.status ?? null, raw_response: error.error ?? null, elapsed_ms: Date.now() - started, error: error.message };
+    return { graded: false, yes: null, records: [record], error: `judge call failed: ${error.message}` };
+  }
+  const text = (message.content || []).filter((block) => block.type === 'text').map((block) => block.text).join('');
+  const record = {
+    attempt: cfg.attempts, ...base, actual_model: message.model || null, request_id: requestId || null,
+    stop_reason: message.stop_reason, usage: message.usage, raw_answer: text, raw_response: message, elapsed_ms: Date.now() - started
+  };
+  let answer;
+  try {
+    if (message.stop_reason !== 'end_turn') throw new Error(`stop_reason ${message.stop_reason}`);
+    answer = JSON.parse(text);
+    if (!answer || typeof answer.yes !== 'boolean' || Object.keys(answer).some((k) => k !== 'yes')) throw new Error('not exact yes JSON');
+  } catch (cause) {
+    const error = `invalid judge response: ${cause.message}`;
+    return { graded: false, yes: null, records: [{ ...record, error }], error };
+  }
+  return { graded: true, yes: answer.yes, records: [record] };
 }
 
 module.exports = { judge, material, SYSTEM, PIN };

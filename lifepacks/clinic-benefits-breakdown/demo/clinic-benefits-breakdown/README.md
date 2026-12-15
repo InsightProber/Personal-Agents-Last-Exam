@@ -5,7 +5,7 @@
 The formal path uses the real judge configuration and is the only path eligible as trial evidence:
 
 ```sh
-PALE_JUDGE_BASE_URL=... PALE_JUDGE_MODEL=... PALE_JUDGE_API_KEY=... \
+PALE_JUDGE_MODEL=claude-opus-5-5 PALE_JUDGE_API_KEY=... \
 node demo/clinic-benefits-breakdown/replay-evidence.cjs \
   --state /path/to/state.json \
   --variant-file tasks/clinic-benefits-breakdown/tests/variant.json \
