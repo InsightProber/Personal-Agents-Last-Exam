@@ -110,6 +110,7 @@ function plan(task) {
   let webApps = 0;
   for (const app of meta.apps || []) {
     need(isId(app.app_id), `invalid App ID: ${app.app_id}`);
+    need(!['access-trace', 'browser'].includes(app.app_id), `environment/workspace/meta.json: an App cannot be named "${app.app_id}"; that name is reserved for the access trace and the browser MCP`);
     const agentInterface = app.agent_interface || 'mcp';
     need(['mcp', 'web'].includes(agentInterface), `environment/workspace/meta.json: ${app.app_id}.agent_interface must be "mcp" or "web"`);
     if (agentInterface === 'web') webApps += 1;
@@ -297,7 +298,12 @@ function build(task, sessions, opts, integrity) {
       '  echo "$out" | tee /logs/agent/setup-error.txt >&2',
       '  exit 1',
       'fi',
-      ...(webApps.length ? [`pale-web ${webApps[0]} > portal-link.txt`] : []),
+      ...(webApps.length ? [
+        `if ! out="$(pale-web ${webApps[0]} 2>&1 > portal-link.txt)"; then`,
+        '  echo "$out" | tee /logs/agent/setup-error.txt >&2',
+        '  exit 1',
+        'fi',
+      ] : []),
       'rm -f .pale-step.json setup.sh',
       '',
     ].join('\n'), 0o755);

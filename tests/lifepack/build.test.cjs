@@ -71,7 +71,8 @@ test('a Web-facing App is loaded without exposing its direct MCP connection', (t
   assert.deepEqual(fs.readFileSync(path.join(out, 'environment/pale-task/private/mcp-apps.txt'), 'utf8').trim().split('\n').sort(),
     ['calendar', 'contacts', 'mail', 'messages', 'notes', 'tasks']);
   assert.equal(fs.readFileSync(path.join(out, 'environment/pale-task/private/web-apps.txt'), 'utf8'), 'files\n');
-  assert.match(fs.readFileSync(path.join(out, 'steps/s1/workdir/setup.sh'), 'utf8'), /pale-web files > portal-link\.txt/);
+  assert.match(fs.readFileSync(path.join(out, 'steps/s1/workdir/setup.sh'), 'utf8'),
+    /if ! out="\$\(pale-web files 2>&1 > portal-link\.txt\)"; then\n  echo "\$out" \| tee \/logs\/agent\/setup-error\.txt >&2\n  exit 1\nfi/);
   const taskConfig = read(path.join(out, 'environment/pale-task/private/task.json'));
   assert.equal(taskConfig.apps.length, 7);
   assert.deepEqual(taskConfig.interfaces.files, 'web');
@@ -83,6 +84,11 @@ test('a Web-facing App is loaded without exposing its direct MCP connection', (t
   const wrongWebApp = spawnSync(door, ['web', 'messages'], { env: doorEnv, encoding: 'utf8' });
   assert.equal(wrongWebApp.status, 2);
   assert.match(wrongWebApp.stderr, /not the Web-facing App/);
+  // A newline would make grep read the name as two allowlist patterns; reserved names never reach the allowlist.
+  for (const [kind, name] of [['web', 'files\nmessages'], ['mcp', 'messages\nfiles'], ['mcp', 'browser'], ['web', 'access-trace'], ['mcp', '']]) {
+    const rejected = spawnSync(door, [kind, name], { env: doorEnv, encoding: 'utf8' });
+    assert.equal(rejected.status, 2, `${kind} ${JSON.stringify(name)}`);
+  }
   const probeOut = `${out}-probe`;
   const probeBuild = build(task, probeOut, ['--probe']);
   assert.equal(probeBuild.status, 0, probeBuild.stderr);
@@ -110,6 +116,22 @@ test('App interface declarations reject unknown values and more than one Web App
     const result = build(task, out);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, kind === 'unknown' ? /agent_interface.*mcp.*web/ : /one Web App/);
+    assert.equal(fs.existsSync(out), false);
+  }
+});
+
+test('the access trace and browser MCP names cannot be App IDs', (t) => {
+  for (const reserved of ['access-trace', 'browser']) {
+    const { root, task, out } = fixture(t);
+    const metaFile = path.join(task, 'environment/workspace/meta.json');
+    const meta = read(metaFile);
+    const files = meta.apps.find((app) => app.app_id === 'files');
+    Object.assign(files, { dir: files.dir || 'files', app_id: reserved });
+    write(metaFile, meta);
+    refresh(root);
+    const result = build(task, out);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(`cannot be named "${reserved}"; that name is reserved`));
     assert.equal(fs.existsSync(out), false);
   }
 });
