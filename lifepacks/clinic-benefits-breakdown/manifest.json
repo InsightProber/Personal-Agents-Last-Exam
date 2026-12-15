@@ -232,6 +232,8 @@
     "demo/clinic-benefits-breakdown/evidence/judge-calibration-reference-control.json": "21e32ca5f1d3e250e06baf11feb33cdb2043b1c9cf51521ffd28f2b5814e6599",
     "demo/clinic-benefits-breakdown/evidence/judge-calibration-reference-main.json": "29534f770e68d50691a3e31ee183503b787b5963bcc0077dbeb01995b3adc176",
     "demo/clinic-benefits-breakdown/evidence/judge-calibration-regressions.json": "c2e521cf053c4976f7369dde976f1a5e124953641301e7321dd6c586a51e9fc1",
+    "demo/clinic-benefits-breakdown/evidence/official-batch-2/freeze.json": "391fb18c56a6d5b8e4b0bd583422c517017c141dd51bdb75af52b9a257f52720",
+    "demo/clinic-benefits-breakdown/evidence/official-batch-2/freeze.md": "3c79c167d12751e4d9bb55ca8c8202491e8a2c897772ff25dca4e436a1c8648b",
     "demo/clinic-benefits-breakdown/evidence/official-batch/README.md": "918d28faa127b3a2a8a7b40531d072eb683b3de090418b060dcc0d51136a5a1a",
     "demo/clinic-benefits-breakdown/evidence/official-batch/freeze-amendment.md": "badb95060a8c7dc32d0baeaa6af676a6d2b78a8f7392eb0540a62fb3dac67386",
     "demo/clinic-benefits-breakdown/evidence/official-batch/freeze.json": "99899c69f368ca96b6ad3f6d121b887f5424094d64ade9e1fb64535da9d0ada2",
