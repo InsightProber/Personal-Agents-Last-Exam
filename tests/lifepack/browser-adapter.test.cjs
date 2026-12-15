@@ -80,6 +80,8 @@ test('MCP and the Files GUI produce ordered, redacted access_trace records in th
   });
   assert.equal(call.status, 200, await call.text());
 
+  // A record that is still being appended (no newline yet) is left out rather than breaking the export.
+  fs.appendFileSync(path.join(stateDir, 'task/access-trace.jsonl'), '{"session":"s1","source":"mcp"');
   const snapshot = path.join(root, 'snapshot.json');
   const snap = spawnSync(process.execPath, [path.join(taskDir, 'pale-task.cjs'), 'snapshot', snapshot], { env, encoding: 'utf8' });
   assert.equal(snap.status, 0, snap.stderr);

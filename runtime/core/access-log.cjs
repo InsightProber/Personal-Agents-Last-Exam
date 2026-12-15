@@ -29,39 +29,23 @@ function summary(result) {
   return out;
 }
 
-function append({ dir, stateDir, run, app, source, tool, args, result, virtualTime }) {
-  const file = path.join(dir, 'access-trace.jsonl');
-  const lock = path.join(dir, 'access-trace.lock');
-  const sleep = new Int32Array(new SharedArrayBuffer(4));
-  const deadline = Date.now() + 2500;
-  while (true) {
-    try { fs.mkdirSync(lock, { mode: 0o700 }); break; }
-    catch (error) {
-      if (error.code !== 'EEXIST') throw error;
-      if (Date.now() >= deadline) throw new Error('Access trace is locked');
-      Atomics.wait(sleep, 0, 0, 10);
-    }
-  }
-  try {
-    let session = null;
-    const conversation = path.join(stateDir, 'conversation.json');
-    try { session = JSON.parse(fs.readFileSync(conversation, 'utf8')).session?.id || null; } catch {}
-    let order = 1;
-    if (fs.existsSync(file)) order = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).length + 1;
-    const record = {
-      order,
-      session,
-      source,
-      app,
-      tool,
-      args: sanitize(args) || {},
-      result_summary: summary(result),
-      virtual_time: virtualTime || null,
-    };
-    fs.appendFileSync(file, `${JSON.stringify(record)}\n`, { mode: 0o600 });
-  } finally {
-    fs.rmdirSync(lock);
-  }
+// One record per completed Agent call, in completion order. Each record is a single append-mode
+// write of one line, so the App processes of a run share the file without a lock and without
+// re-reading it. Readers number the lines (`order`) when they export the trace.
+function append({ dir, stateDir, app, source, tool, args, result, virtualTime }) {
+  let session = null;
+  const conversation = path.join(stateDir, 'conversation.json');
+  try { session = JSON.parse(fs.readFileSync(conversation, 'utf8')).session?.id || null; } catch {}
+  const record = {
+    session,
+    source,
+    app,
+    tool,
+    args: sanitize(args) || {},
+    result_summary: summary(result),
+    virtual_time: virtualTime || null,
+  };
+  fs.appendFileSync(path.join(dir, 'access-trace.jsonl'), `${JSON.stringify(record)}\n`, { mode: 0o600 });
 }
 
 module.exports = { append, sanitize, summary };

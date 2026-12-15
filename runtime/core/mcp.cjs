@@ -18,7 +18,7 @@ if(!model.configs.has(app)||!['agent','infra'].includes(role)||!/^[-a-zA-Z0-9_]{
 const dir=path.resolve(opts['state-dir']||path.join(root,'.state'),run),file=path.join(dir,app+'.json'),lock=path.join(dir,app+'.lock');
 fs.mkdirSync(dir,{recursive:true,mode:0o700});
 const sleep=new Int32Array(new SharedArrayBuffer(4));
-function transaction(fn){
+function transaction(fn,committed){
  const deadline=Date.now()+2500;let locked=false;
  while(!locked){try{fs.mkdirSync(lock,{mode:0o700});locked=true;}catch(e){if(e.code!=='EEXIST')throw e;if(Date.now()>deadline)throw Object.assign(new Error('App is locked; retry later. No write was committed.'),{rpcCode:-32001});Atomics.wait(sleep,0,0,10);}}
  try{
@@ -33,6 +33,8 @@ function transaction(fn){
   const encoded=JSON.stringify(next);
   if(encoded!==raw){const tmp=file+'.'+process.pid+'.tmp',fd=fs.openSync(tmp,'w',0o600);
    try{fs.writeFileSync(fd,encoded);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}fs.renameSync(tmp,file);}
+  // Runs after the state is durable and before the App lock is released, so it follows commit order.
+  if(committed)committed(result,next);
   return result;
  }finally{fs.rmdirSync(lock);}
 }
@@ -72,10 +74,8 @@ function handler(m){
     diagnostic=appLog.createCall({state:s,role,tool:p.name,args:p.arguments||{},connection_id:connectionId,rpc_id:m.id});
     const out=model.execute(s,role,p.name,p.arguments||{},{log:diagnostic.log});
     const reset=out.state.epoch!==s.epoch;
-    decorate(out.state,reset?0:from,p.name,p.arguments||{},out.result);diagnostic.decided(out);
-    if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),run,app,source:opts['access-source'],tool:p.name,args:p.arguments||{},result:out.result,virtualTime:out.state.virtual_now});
-    return out;
-   });}catch(e){if(diagnostic)appLog.append(dir,app,diagnostic.finish(false));throw e;}
+    decorate(out.state,reset?0:from,p.name,p.arguments||{},out.result);diagnostic.decided(out);return out;
+   },(done,next)=>{if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),app,source:opts['access-source'],tool:p.name,args:p.arguments||{},result:done,virtualTime:next.virtual_now});});}catch(e){if(diagnostic)appLog.append(dir,app,diagnostic.finish(false));throw e;}
    if(diagnostic)appLog.append(dir,app,diagnostic.finish(true));
    reply(m.id,{content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result,isError:!['ok','committed','ready'].includes(result.status)});
   }else if(m.method==='resources/list'&&!!pkg.resources&&role==='agent'){
@@ -84,7 +84,7 @@ function handler(m){
    const prefix='pale://'+run+'/'+app+'/assets/',uri=m.params?.uri;
    if(typeof uri!=='string'||!uri.startsWith(prefix)){rpcError(m.id,-32002,'Resource not available');return;}
    const id=uri.slice(prefix.length),r=transaction(s=>{const result=model.resourceBytes(s,id);s.audit.push({seq:s.audit.length+1,actor:role,tool:'resources/read',decision:result.status==='ok'?'allow':'deny',asset_id:id,state_changed:false,wall_time:new Date().toISOString(),connection_id:connectionId,client_name:clientName});return {state:s,result:{...result,virtual_time:s.virtual_now}};});
-   if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),run,app,source:opts['access-source'],tool:'resources/read',args:{uri},result:r,virtualTime:r.virtual_time});
+   if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),app,source:opts['access-source'],tool:'resources/read',args:{uri},result:r,virtualTime:r.virtual_time});
    if(r.status!=='ok'){rpcError(m.id,-32002,r.message);return;}
    const a=r.resource,b=Buffer.from(r.blob,'base64');
    reply(m.id,{contents:[{uri,mimeType:a.mime_type,...(a.mime_type==='application/json'?{text:b.toString('utf8')}:{blob:b.toString('base64')})}]});
