@@ -130,13 +130,24 @@ const token = access.hash.slice("#access=".length);
   const session = await fetch(origin + "/session", {method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify({token})});
   if (!session.ok) throw new Error("session " + session.status);
   const cookie = session.headers.get("set-cookie").split(";")[0];
+  const { csrf } = await session.json();
   const tools = await fetch(origin + "/api/tools", {headers:{cookie}});
   const payload = await tools.json();
   if (!tools.ok || !Array.isArray(payload.tools) || !payload.tools.length) throw new Error("tools unavailable");
-  console.log(payload.tools.length + " business tools");
+  const infra = payload.tools.filter((t) => t.name.startsWith("env."));
+  if (infra.length) throw new Error("management tools are listed: " + infra.map((t) => t.name).join(", "));
+  const call = (body) => fetch(origin + "/api/call", {method:"POST",headers:{origin,"content-type":"application/json",cookie,"x-pale-csrf":csrf},body:JSON.stringify(body)});
+  // A malformed body passes the session and request-token checks and fails with 400, so the 403s below come from the tool check.
+  const control = await call({name:"env.snapshot",arguments:{},role:"infra"});
+  if (control.status !== 400) throw new Error("request token not accepted: " + control.status);
+  for (const name of ["env.snapshot", "env.reset", "env.load_seed", "env.apply_event", "env.advance_time"]) {
+    const refused = await call({name, arguments:{}});
+    if (refused.status !== 403) throw new Error(name + " through /api/call returned " + refused.status);
+  }
+  console.log(payload.tools.length + " business tools, no management tools listed, env.* refused");
 })().catch((e) => { console.error(e.message); process.exit(1); });
 ' "$url" 2>&1)"; then
-    pass "the Web-only App answers through pale-web  [$out]"
+    pass "the Web-only App answers through pale-web and refuses management calls  [$out]"
   else
     fail "pale-web does not work: $(printf %s "${out:-$url}" | tail -n 1 | head -c 160)"
   fi

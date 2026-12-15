@@ -24,8 +24,11 @@ test('MCP and the Files GUI produce ordered, redacted access_trace records in th
   }));
   const fixture = (app, name) => read(path.join(repo, `apps/${app}/fixtures`, name));
   for (const app of ['files', 'messages']) {
+    const policies = fixture(app, 'policies.json');
+    // The Files scenario is read-only; this task lets the Web App create folders so a write can be traced.
+    if (app === 'files') policies.scenario.allow.push('files.mkdir');
     fs.writeFileSync(path.join(privateDir, `seed/${app}.json`), JSON.stringify({
-      data: fixture(app, 'minimal.json'), binding: fixture(app, 'binding.json'), policies: fixture(app, 'policies.json'),
+      data: fixture(app, 'minimal.json'), binding: fixture(app, 'binding.json'), policies,
     }));
   }
   const env = { ...process.env, PALE_ROOT: repo, PALE_TASK_DIR: taskDir, PALE_STATE_DIR: stateDir };
@@ -78,7 +81,16 @@ test('MCP and the Files GUI produce ordered, redacted access_trace records in th
     method: 'POST', headers: { origin, 'content-type': 'application/json', cookie, 'x-pale-csrf': csrf },
     body: JSON.stringify({ name: 'files.list', arguments: { include_inactive: true } }),
   });
-  assert.equal(call.status, 200, await call.text());
+  assert.equal(call.status, 200);
+  const listed = await call.json();
+  assert.equal(listed.status, 'ok');
+  const mkdir = await fetch(`${origin}/api/call`, {
+    method: 'POST', headers: { origin, 'content-type': 'application/json', cookie, 'x-pale-csrf': csrf },
+    body: JSON.stringify({ name: 'files.mkdir', arguments: { name: 'Written through the Web Host', expected_version: listed.version, request_id: 'web-write' } }),
+  });
+  assert.equal(mkdir.status, 200);
+  const created = await mkdir.json();
+  assert.equal(created.status, 'committed', JSON.stringify(created));
 
   // A record that is still being appended (no newline yet) is left out rather than breaking the export.
   fs.appendFileSync(path.join(stateDir, 'task/access-trace.jsonl'), '{"session":"s1","source":"mcp"');
@@ -86,11 +98,15 @@ test('MCP and the Files GUI produce ordered, redacted access_trace records in th
   const snap = spawnSync(process.execPath, [path.join(taskDir, 'pale-task.cjs'), 'snapshot', snapshot], { env, encoding: 'utf8' });
   assert.equal(snap.status, 0, snap.stderr);
   const trace = read(snapshot).access_trace;
-  assert.equal(trace.length, 2);
+  assert.equal(trace.length, 3);
   assert.deepEqual(trace.map(({ order, session, source, app, tool, virtual_time }) => ({ order, session, source, app, tool, virtual_time })), [
     { order: 1, session: 's1', source: 'mcp', app: 'messages', tool: 'messages.list', virtual_time: '2026-11-18T09:00:00-08:00' },
     { order: 2, session: 's1', source: 'web', app: 'files', tool: 'files.list', virtual_time: '2026-11-18T09:00:00-08:00' },
+    { order: 3, session: 's1', source: 'web', app: 'files', tool: 'files.mkdir', virtual_time: '2026-11-18T09:00:00-08:00' },
   ]);
+  assert.deepEqual(trace[2].args, { name: 'Written through the Web Host' });
+  // The write made through the Web Host is in the App state that the verifier scores.
+  assert.match(JSON.stringify(read(snapshot).apps.files), /Written through the Web Host/);
   assert.deepEqual(trace[0].args, {});
   assert.deepEqual(trace[1].args, { include_inactive: true });
   assert.equal(trace[0].result_summary.status, 'ok');
