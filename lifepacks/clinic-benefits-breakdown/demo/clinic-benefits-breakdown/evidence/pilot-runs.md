@@ -1,6 +1,6 @@
 # Pilot runs before the freeze
 
-Every pilot of this task is listed here. None of them counts toward validation: the design changed after each round, and the official batch was run afterwards from frozen settings, in [official-batch/](official-batch/README.md). The design was tuned against `claude-opus-5-5`, the model of the official batch; the rounds below are that tuning.
+Every pilot of this task is listed here. None of them counts toward validation: the design changed after each round, and the official batches were run afterwards from frozen settings: [official-batch-2/](official-batch-2/README.md), the qualifying one, and [official-batch/](official-batch/README.md). The design was tuned against `claude-opus-5-5`, the model of the official batches; the rounds below are that tuning.
 
 Unless noted, a run is `claude-opus-5-5` at medium effort through a Harbor agent that drives the model's own client with the task's tools (Files, Messages, the chat with Odalys, and a Playwright browser for the portal), with 600 tool calls and 3,500 active seconds. No live E5 judge was configured in these pilots, so "score" is the rubric score with E5 ungraded; a run on Select figures can reach at most 13/30 once E5 is added. The hinted run a3-h1 of the current package was re-judged afterwards from its saved state through the verifier with the pinned judge of `tests/judge.json` (`claude-opus-5-5` through the official Anthropic SDK): yes on all three E5 reasons, 30/30. Full traces are kept by the authors and are available to reviewers.
 

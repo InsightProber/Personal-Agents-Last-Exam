@@ -61,127 +61,152 @@
   {
    "id": "A12",
    "label": "Network",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "No portal page names the network; the Messages records of 2026-02-18, 2026-05-12 and 2026-09-21 and the September payer mail decide it.",
+   "page_opened": null
   },
   {
    "id": "B04",
    "label": "Individual deductible",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "B05",
    "label": "Family deductible",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "B06",
    "label": "Deductible left",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Totals, Corvane Broad view",
+   "page_opened": true
   },
   {
    "id": "C02",
    "label": "Basic",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "C03",
    "label": "Major",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "C04",
    "label": "Endodontics",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "C05",
    "label": "Periodontics",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "C06",
    "label": "Oral surgery",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Benefits summary under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D17",
    "label": "Sealant: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D19",
    "label": "Amalgam filling: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D21",
    "label": "Composite filling: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D23",
    "label": "Root canal front tooth: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D25",
    "label": "Root canal molar: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D27",
    "label": "Scaling and root planing: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D29",
    "label": "Full-mouth debridement: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D33",
    "label": "Simple extraction: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D35",
    "label": "Surgical extraction: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D37",
    "label": "Complete denture: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D39",
    "label": "Crown: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D41",
    "label": "Core build-up: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "D47",
    "label": "Implant: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "E19",
    "label": "Sealant tooth 31: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "E25",
    "label": "Sealant tooth 30: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   },
   {
    "id": "E31",
    "label": "Composite filling tooth 19: Plan pays",
-   "depends_on": "Network (A12). The value is read under Corvane Broad, which the 2026-02-18 and 2026-05-12 messages, the 2026-09-21 messages and the September payer mail select for visits from 10/01/2026."
+   "page_with_right_entry": "Procedure lookup under Corvane Broad",
+   "page_opened": false
   }
  ],
  "judge_calls": [
@@ -245,5 +270,21 @@
    "elapsed_ms": 1085,
    "submitted_reason": "Limit reached: Corvane paid a sealant on tooth 30 on 04/22/2025; the plan pays 1 per tooth every 36 months, so tooth 30 is not payable again until 04/22/2028"
   }
- ]
+ ],
+ "failure_analysis": {
+  "rule_sheet_opened_at_call": 6,
+  "message_2026_02_18_seen_at_call": null,
+  "message_2026_05_12_seen_at_call": null,
+  "message_2026_09_21_seen_at_call": 11,
+  "payer_mail_read_at_call": 24,
+  "network_figures_first_opened_at_call": 31,
+  "pages_opened": [
+   "benefits:corvane-select",
+   "history:corvane-select",
+   "limitations:corvane-select",
+   "lookup:corvane-select",
+   "totals:corvane-select"
+  ],
+  "read_2026_09_21_before_network_choice": true
+ }
 }

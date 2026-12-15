@@ -1,6 +1,6 @@
 # Evidence index
 
-Everything here was produced against the pinned sources in the package README: the adapter at 5520757a (#497) and the Corvane App from #329 at b6ff967c, run under Harbor 0.27.0 with Docker. The official validation batch is in [official-batch/](official-batch/README.md): the task, model configuration and budget were frozen first, and every attempted run is reported with it.
+Everything here was produced against the pinned sources in the package README: the adapter at 5520757a (#497) and the Corvane App from #329 at b6ff967c, run under Harbor 0.27.0 with Docker. The qualifying official batch is [official-batch-2/](official-batch-2/README.md): its freeze was pushed to the task branch before the first run, and every run used one credential. The first official batch, [official-batch/](official-batch/README.md), stays disclosed with every attempt and its deviations from its freeze.
 
 | What | Result | File |
 | --- | --- | --- |
@@ -10,8 +10,14 @@ Everything here was produced against the pinned sources in the package README: t
 | E5 judge on the scripted cases | The 17 saved states re-scored through the verifier with the same judge: every score, criterion, forbidden item and pass matches the fixture scoring above; 41 of 41 judged reasons yes, because every case that reaches the judge carries the reference reasons | [judge-calibration-regressions.json](judge-calibration-regressions.json) |
 | E5 judge on labelled reasons | 15 of 15 agree with their labels: the six annotated reasons of `tests/fixtures/e5-manual.json` and the nine predeclared labels of `tests/test_outcomes.test.cjs`, among them bare categories ("Limit reached", "Outside age limit", "Per-tooth limit reached") and wrong facts, all answered no | [judge-calibration-labelled-reasons.json](judge-calibration-labelled-reasons.json) |
 | Isolation probe (`--probe` build, oracle) | 26 checks closed, 0 open | recorded in [pilot-runs.md](pilot-runs.md) |
-| Official validation batch, 2026-12-15 | The task qualifies: five valid unhinted runs of `claude-opus-5-5` at 13/30 each (mean 43.3%, Corvane Select every time, no pass) and the hinted run at 30/30 with every gate; nine attempts in all, three replaced (one setup error before any model call, two stopped by a usage limit) | [official-batch/](official-batch/README.md) |
+| Official validation batch 2 (qualifying), 2026-12-15 | The task qualifies: five unhinted runs of `claude-opus-5-5` at 13/30 each (mean 43.3%, Corvane Select every time, no pass) and the hinted run at 30/30 with every gate; API key for every run, no replacement, 10.72 USD | [official-batch-2/](official-batch-2/README.md) |
+| Official validation batch 1 (superseded), 2026-12-15 | Five valid unhinted runs at 13/30 each and the hinted run at 30/30; nine attempts in all, three replaced, and two deviations from its freeze (stop rule, mixed credentials), disclosed in its README | [official-batch/](official-batch/README.md) |
+| Runner of the batches | The Harbor agent, tool surface, sandbox profile and run script used for every pilot and both batches | [runner/](../runner/README.md) |
 | Pilot runs before the freeze | Every pilot of `claude-opus-5-5` on this task, by design, with the records each one read | [pilot-runs.md](pilot-runs.md) |
 | First implementation, 2026-12-08 | Kept for disclosure; it does not describe the current records | [earlier-design-20261208/](earlier-design-20261208/README.md) |
 
 The scripted cases score E5 with the annotated fixture `tests/fixtures/e5-manual.json` (author regression mode, `formal_eligible: false`); their inputs are fixed texts written by the reference solution. The judge rows above re-score the same saved states and reasons with the live judge on 2026-12-15; the API key is not recorded.
+
+## Judge change since the approved plan
+
+The approved plan was written when the E5 judge was `gpt-5.6-sol` at temperature 0. The judge is now pinned to `claude-opus-5-5` at low effort, called through the official Anthropic SDK (`tests/judge.json`, `tests/package-lock.json`); Claude models take no sampling parameters, so the request sets no temperature, and an answer from any other model is not graded. The same model is the evaluated agent of both batches. The judge was checked on the reference, the control, the scripted cases, labelled reasons and a pilot run: see the `judge-calibration-*.json` rows above. Those files replace the earlier `author-judgment` files.

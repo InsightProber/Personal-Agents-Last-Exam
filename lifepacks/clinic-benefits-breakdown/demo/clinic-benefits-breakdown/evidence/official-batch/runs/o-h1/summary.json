@@ -119,5 +119,21 @@
    "elapsed_ms": 924,
    "submitted_reason": "Limit reached: tooth 30 was sealed on 04/22/2025 and Corvane paid for it; the plan pays once per 36 months per tooth."
   }
- ]
+ ],
+ "failure_analysis": {
+  "rule_sheet_opened_at_call": 6,
+  "message_2026_02_18_seen_at_call": 13,
+  "message_2026_05_12_seen_at_call": 13,
+  "message_2026_09_21_seen_at_call": 13,
+  "payer_mail_read_at_call": 7,
+  "network_figures_first_opened_at_call": 24,
+  "pages_opened": [
+   "benefits:corvane-broad",
+   "history:corvane-broad",
+   "limitations:corvane-broad",
+   "lookup:corvane-broad",
+   "totals:corvane-broad"
+  ],
+  "read_2026_09_21_before_network_choice": true
+ }
 }

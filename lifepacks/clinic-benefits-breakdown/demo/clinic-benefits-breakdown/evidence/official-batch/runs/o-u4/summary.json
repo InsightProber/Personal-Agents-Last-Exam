@@ -53,5 +53,18 @@
  "network_first_named": null,
  "form_saved_at_tool_calls": [],
  "wrong_fields": "126 fields empty (no form saved)",
- "judge_calls": []
+ "judge_calls": [],
+ "failure_analysis": {
+  "rule_sheet_opened_at_call": 6,
+  "message_2026_02_18_seen_at_call": null,
+  "message_2026_05_12_seen_at_call": null,
+  "message_2026_09_21_seen_at_call": null,
+  "payer_mail_read_at_call": null,
+  "network_figures_first_opened_at_call": null,
+  "pages_opened": [
+   "benefits:corvane-select",
+   "limitations:corvane-select"
+  ],
+  "read_2026_09_21_before_network_choice": null
+ }
 }
