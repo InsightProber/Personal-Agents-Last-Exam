@@ -27,6 +27,7 @@ start({
   stateDir,
   profile: 'scenario',
   port: 0,
+  accessSource: 'web',
 }).then((started) => {
   host = started;
   fs.mkdirSync(path.dirname(urlFile), { recursive: true });
