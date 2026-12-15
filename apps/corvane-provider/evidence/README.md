@@ -1,6 +1,8 @@
 # Evidence index
 
-The evidence for the Corvane provider portal: how to produce it, which file shows what, and which test and read-back stands behind each screenshot. Reports and screenshots are generated under `.artifacts/corvane-provider/` in a checkout of the repository and are not committed. The copies under review are attached with the submission, which also records the commit they were produced from (see [Unfinished](#unfinished)).
+The evidence for the Corvane provider portal: how to produce it, which file shows what, and which test and read-back stands behind each screenshot. The copies under review are committed in this folder. `runs/` holds the output of every command on Node 22 and on Node 18, and `browser/` holds the browser reports with their screenshots.
+
+They were produced on 2026-12-15 from commit `c12055fd`. That commit merges upstream `main` (`ee1be4bf`) into the App's last code commit `b6ff967c`; the App's files are the same in both. Later commits change only this folder and two sentences of the App's `README.md` that say where the evidence is kept. `runs/commands.txt` lists every command of that run with its exit code; local paths in it are replaced by names in angle brackets.
 
 ## Produce the evidence
 
@@ -18,12 +20,31 @@ node runtime/build-contracts.cjs --check
 
 These are the six commands of the full check (`README.md`), with their output kept. They run on Node 18 and on Node 22; the first three also run from a clean checkout.
 
+The evidence run added the dataset tools, the App's example and the commands of the required CI checks, run locally because workflow runs on a fork PR wait for a maintainer's approval:
+
+```sh
+node apps/corvane-provider/tools/build-dataset.cjs --check
+node apps/corvane-provider/tools/build-tools.cjs --check
+node apps/corvane-provider/tools/coverage-report.cjs
+(cd apps/corvane-provider && node examples/run.cjs)
+# public-runtime (Node 22 and Node 18), with BASE_SHA = ee1be4bf
+node runtime/ci/select-apps.cjs . "$BASE_SHA"
+npm test
+node runtime/ci/verify-submissions.cjs . .artifacts/submissions "$BASE_SHA"
+# base-runtime-compatibility (Node 22): the base revision's validator on a clean checkout of the candidate
+node <base checkout>/runtime/ci/verify-submissions.cjs <clean candidate checkout> <output folder> "$BASE_SHA"
+# business-web (Node 22)
+npm run test:web
+npm run test:web:browser
+```
+
 ## Versions
 
 | Item | Value |
 | --- | --- |
 | App | `corvane-provider` 1.0.0, Core API 1.2.0, with the runtime and Web Host of the same commit |
-| Commit under test | Recorded with the submission |
+| Commit under test | `c12055fdb54c9d877856370a004fc84e394ddf73`: upstream `main` `ee1be4bf` merged into `b6ff967c`, App files unchanged by the merge. The public verifier gives the package SHA-256 `479b2526c4267666119d261bf1d75d4a394e38819a6997f1f72b88c0d8f4515f` at this commit; this folder, added later, is part of the package, so the hash of a later commit differs |
+| Base for the CI-equivalent checks | upstream `main` `ee1be4bf7f991443a531f49180a6b27f900ba746` |
 | Node | 22.22.2 and 18.20.8 |
 | Browser | Chromium 141.0.7390.37, headless, from Playwright 1.56.1 as pinned in `package-lock.json`; each browser report names the version it ran |
 | Viewport | 1280 × 900; full-page screenshots, animations disabled |
@@ -36,13 +57,42 @@ These are the six commands of the full check (`README.md`), with their output ke
 
 | Report | File | What it holds |
 | --- | --- | --- |
-| Public verifier | `.artifacts/corvane-provider.json` | The platform's fixed checks over real MCP: permissions, schemas, loading, events and their retries, separate runs, reset, persistence; the package hash |
-| Business tests | `.artifacts/corvane-provider/business.tap` | Every business test by name: T01-T17 and T19, the default rules, the 12 cases, each operation and event called once |
-| Dataset check | `.artifacts/corvane-provider/check-dataset.txt` | One line per check of `tools/check-dataset.cjs` |
-| Real MCP | `.artifacts/corvane-provider/mcp/report.json` (the script also prints it) | One entry per step of `tests/mcp.cjs`, each with the IDs used, the receipts and versions returned, and the call times |
-| Browser | `.artifacts/corvane-provider/browser/<mode>/report.json` for `replay`, `real` and `dataset` | Per test: its checks, the screenshots it took, and `records`, the request ID, answer and state version of each write the page sent and the receipt of each event, with the record read back over MCP |
+`<node>` is `node-22.22.2` or `node-18.20.8`.
 
-Screenshots are in the folder of their mode. The sequences below are in `browser/dataset/`.
+| Report | File | What it holds |
+| --- | --- | --- |
+| Public verifier | `runs/<node>/app-verify.json` | The platform's fixed checks over real MCP: permissions, schemas, loading, events and their retries, separate runs, reset, persistence; the package hash |
+| Business tests | `runs/<node>/business.tap` | Every business test by name: T01-T17 and T19, the default rules, the 12 cases, each operation and event called once |
+| Dataset check | `runs/<node>/check-dataset.txt`, `build-dataset-check.txt`, `coverage-report.txt` | One line per check of `tools/check-dataset.cjs`; the rebuild compared byte for byte; the coverage report |
+| Real MCP | `runs/<node>/mcp/report.json`, and `mcp.txt` for what the script printed | One entry per step of `tests/mcp.cjs`, each with the IDs used, the receipts and versions returned, and the call times |
+| Browser | `browser/<mode>/report.json` for `replay`, `real` and `dataset` (Node 22, beside its screenshots); `runs/node-18.20.8/browser/<mode>/report.json` | Per test: its checks, the screenshots it took, and `records`, the request ID, answer and state version of each write the page sent and the receipt of each event, with the record read back over MCP |
+| Interface files | `runs/<node>/contracts-check.txt`, `build-tools-check.txt` | `tools.json`, the event schema and the CloudEvents copies match the source |
+| App example | `runs/<node>/app-example.txt` | `npm run example` in the App folder |
+| Required CI checks, run locally | `runs/<node>/ci-select-apps.txt`, `ci-npm-test.txt`, `ci-verify-submissions.txt` and `submissions/`; `runs/base-runtime-compatibility/`; `runs/business-web/` | The steps of `public-runtime (22)` and `public-runtime (18)`, of `base-runtime-compatibility` and of `business-web` in `.github/workflows/app-validation.yml` |
+
+Screenshots are in the folder of their mode. The sequences below are in `browser/dataset/`. The Node 18 run produced the same screenshots byte for byte, and the replay and real modes produce the same screenshots as each other, so one copy is kept.
+
+## Results
+
+| Check | Node 22.22.2 | Node 18.20.8 |
+| --- | --- | --- |
+| Business tests | 196 of 196 pass | 196 of 196 pass |
+| Dataset: checks, rebuild, coverage report | 19 of 19 checks pass; the rebuild gives the same bytes (`c772fe3e…`) | the same |
+| Real MCP (`tests/mcp.cjs`) | 17 of 17 checks pass | 17 of 17 |
+| Browser, replay mode (page-state seed) | 76 pass, 1 skipped: a Practice-account test that runs in real mode only | the same |
+| Browser, real mode (page-state seed) | 77 of 77 pass | 77 of 77 |
+| Browser, dataset mode (delivered dataset) | 24 of 24 pass, 66 screenshots | 24 of 24 |
+| Public verifier | passed | passed |
+| Interface files, App example | match; the example runs | the same |
+| `public-runtime`: `npm test`, `verify-submissions.cjs` | 22 of 22 stages pass; `corvane-provider: PASS` | the same |
+| `base-runtime-compatibility` (base `ee1be4bf`) | `corvane-provider: PASS` | not run (the CI job uses Node 22) |
+| `business-web`: Web Host tests and browser tests | 5 of 5; the GUI checks pass | not run (the CI job uses Node 22) |
+
+Browser: Chromium 141.0.7390.37 headless from Playwright 1.56.1 in both runs.
+
+Every browser test fails if the page throws an error or logs a console error that the test does not name with `t.allowConsole`. The tests that drop a call or expect a refusal name the error they expect, such as a failed request or a 401. In replay mode a test also fails if the page makes a business call that its scene does not hold. All passed, so no unexpected page error, console error or failed request occurred.
+
+The command outputs in `runs/` end with the path where each command wrote its report, under `.artifacts/`. That folder is not committed; the copies are in `browser/` and in `runs/<node>/`.
 
 ## The six workflow pages
 
@@ -168,25 +218,28 @@ The scene tests in `tests/browser/*.cjs` (all files but `dataset-*.cjs`) run eac
 - Provenance: `data/dataset.json` declares one source, `synthetic`, generated by `tools/build-dataset.cjs` 1.0.0 with seed 20260101 from the hand-written material in `data/reference/`. When the dataset is loaded through `env.load_seed` without a resource bundle, Core marks the loaded records' source as `runtime-record-import`, with no provenance of its own and review required; the declaration in `data/dataset.json` is the one to review.
 - Reproduce: `node apps/corvane-provider/tools/build-dataset.cjs --check` builds the dataset again and compares the bytes; `node apps/corvane-provider/tools/coverage-report.cjs` prints the report; `node apps/corvane-provider/tools/check-dataset.cjs` runs the checks.
 - Loading and queries: `tools/load-dataset.cjs` loads the dataset into a run through `env.load_seed`, and `--serve` opens it in the portal; `tests/mcp.cjs` loads it and queries it as the Agent.
+- Cutting for a Task: `tools/cut-seed.cjs` cuts the dataset at a chosen instant. The business test "Dataset: cut-seed gives a seed that passes seed validation at any instant" checks it (`runs/<node>/business.tap`).
 
 ## Evidence by requirement
 
 | Workflow or requirement | Scope | Reference screenshots | Implemented sequence | Business and MCP tests | Dependency result | Date report | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W1 Find the patient | Required | Pending | W1 above | T01, T02; the cases through Core | N/A: no other App | `data/coverage.md` | Recorded with the submission |
-| W2 Eligibility and benefits | Required | Pending | W2 above | T03-T05, T19; the clock across the benefit year; `coverage.changed` | N/A | `data/coverage.md` | Recorded with the submission |
-| W3 Lookup, totals, history | Required | Pending | W3 above | T06-T11, T19; `service.posted` | N/A | `data/coverage.md` | Recorded with the submission |
-| W4 Estimates | Required | Pending | W4 above | T12, T13, T19; `estimate.decided` | N/A | `data/coverage.md` | Recorded with the submission |
-| W5 Claims | Required | Pending | W5 above | T13-T16, T19; `claim.processed` | N/A | `data/coverage.md` | Recorded with the submission |
-| W6 Messages, notices, details | Required | Pending | W6 above | T17; `thread.replied`, `notice.posted` | N/A | `data/coverage.md` | Recorded with the submission |
-| Receipts, versions, events, reset (T18) | Required | N/A | W4-W6 records | `tests/mcp.cjs` | N/A | | Recorded with the submission |
+| W1 Find the patient | Required | Pending; [layout N/A](layout/README.md) | W1 above, `browser/dataset/` | T01, T02; the cases through Core | N/A: no other App | `data/coverage.md` | Passed on Node 22 and 18: `browser/dataset/report.json` ("Dataset W1"), `runs/<node>/business.tap`, `runs/<node>/mcp/report.json` |
+| W2 Eligibility and benefits | Required | Pending; [layout N/A](layout/README.md) | W2 above | T03-T05, T19; the clock across the benefit year; `coverage.changed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W2") |
+| W3 Lookup, totals, history | Required | Pending; [layout N/A](layout/README.md) | W3 above | T06-T11, T19; `service.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W3") |
+| W4 Estimates | Required | Pending; [layout N/A](layout/README.md) | W4 above | T12, T13, T19; `estimate.decided` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W4") |
+| W5 Claims | Required | Pending; [layout N/A](layout/README.md) | W5 above | T13-T16, T19; `claim.processed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W5") |
+| W6 Messages, notices, details | Required | Pending; [layout N/A](layout/README.md) | W6 above | T17; `thread.replied`, `notice.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W6") |
+| Receipts, versions, events, reset (T18) | Required | N/A | W4-W6 records | `tests/mcp.cjs`; the public verifier | N/A | | Passed: `runs/<node>/mcp/report.json`, `runs/<node>/app-verify.json` |
 | App connections | N/A in this version | N/A | N/A | The App runs with no other App enabled (`tests/mcp.cjs`, the public verifier) | N/A: none delivered | | N/A |
-| Dataset, 2025-01-01 to 2026-12-31 | Required | N/A | N/A | `tools/check-dataset.cjs`; `tests/business/dataset.cjs` | N/A | `data/coverage.md` | Recorded with the submission |
+| Dataset, 2025-01-01 to 2026-12-31 | Required | N/A | N/A | `tools/check-dataset.cjs`; `tests/business/dataset.cjs` | N/A | `data/coverage.md` | Passed: `runs/<node>/check-dataset.txt` (19 of 19), `build-dataset-check.txt` (same bytes), `coverage-report.txt` |
+| Required CI checks | Required for merge | N/A | N/A | `public-runtime (22)`, `public-runtime (18)`, `base-runtime-compatibility`, run locally | N/A | | Passed locally: `runs/<node>/ci-*.txt`, `runs/base-runtime-compatibility/`; the runs on this PR wait for a maintainer's approval |
 
 ## Unfinished
 
-- Reference-product screenshots for the six workflows: pending. A person supplies them from Cigna's public help material for clinics, each with its URL and date, or records which workflows that material does not show.
-- The commit under test, the verdicts above and the links to the attached reports and screenshots: added by the documentation-only commit that records the submission.
+- Reference-product screenshots for the six workflows: pending.
 - Maintainer reproduction from a clean checkout, by a maintainer.
 - Visual polish of spacing and colour; the layout and the place of each piece of information are final.
-- The browser tests and the MCP script are not part of CI; they run locally with the commands above.
+- The browser tests and the MCP script are not part of CI. They run locally with the commands above, and their reports are in `browser/` and `runs/`.
+- The required checks `public-runtime (22)`, `public-runtime (18)` and `base-runtime-compatibility` run on this PR only after a maintainer approves the fork's workflow runs. Their steps passed locally on the commit under test (`runs/`).
+- The LifePack experimental-example check fails for every PR that adds an App, because that example pins a hash of the whole `apps/` tree. It is not a required check, and its lock belongs to the example, not to this App.

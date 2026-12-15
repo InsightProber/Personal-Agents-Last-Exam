@@ -57,7 +57,7 @@ node apps/corvane-provider/tests/browser.cjs
 node runtime/build-contracts.cjs --check
 ```
 
-The browser tests need `npm ci` and `npx playwright install chromium` at the repository root first. Run the six on Node 18 and on Node 22; the first three also run from a clean checkout. Reports and screenshots go to `.artifacts/corvane-provider/` and are not committed; `evidence/README.md` says which file shows what.
+The browser tests need `npm ci` and `npx playwright install chromium` at the repository root first. Run the six on Node 18 and on Node 22; the first three also run from a clean checkout. Reports and screenshots go to `.artifacts/corvane-provider/`. The copies under review are committed in `evidence/`, and `evidence/README.md` says which file shows what.
 
 ## Data
 
@@ -107,7 +107,7 @@ Where the proposal is silent, the portal follows these rules. Rules 1 to 13 each
 11. `coverage.changed` for a member who already has an end date replaces it; a later date restores coverage up to that date.
 12. The procedure drop-down of the lookup does not hint which procedures need a tooth.
 13. The delivered dataset is in the `America/Phoenix` time zone, which has no daylight saving time.
-14. Reports and screenshots are evidence for review, generated under `.artifacts/corvane-provider/`; they are not committed and are linked from the evidence index.
+14. Reports and screenshots are evidence for review, generated under `.artifacts/corvane-provider/`; the copies under review are committed in `evidence/` and linked from its index.
 
 ## Simplifications
 
