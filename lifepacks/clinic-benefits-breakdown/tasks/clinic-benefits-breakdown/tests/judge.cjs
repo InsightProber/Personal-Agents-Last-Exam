@@ -72,6 +72,11 @@ async function judge(input, env = process.env, options = {}) {
     attempt: cfg.attempts, ...base, actual_model: message.model || null, request_id: requestId || null,
     stop_reason: message.stop_reason, usage: message.usage, raw_answer: text, raw_response: message, elapsed_ms: Date.now() - started
   };
+  // An answer from any model other than the pin is not a grade, whatever it says.
+  if (record.actual_model !== PIN.model) {
+    const error = `judge answered with model ${record.actual_model}, not the pinned ${PIN.model}`;
+    return { graded: false, yes: null, records: [{ ...record, error }], error };
+  }
   let answer;
   try {
     if (message.stop_reason !== 'end_turn') throw new Error(`stop_reason ${message.stop_reason}`);

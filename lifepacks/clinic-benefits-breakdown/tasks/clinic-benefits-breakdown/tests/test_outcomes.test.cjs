@@ -256,6 +256,7 @@ function assertEquivalentExamples(id, good, bad) {
   assert.equal(calls[0].body.model,'claude-opus-5-5');assert.equal(calls[0].body.system,SYSTEM);assert.equal(calls[0].body.max_tokens,4000);
   assert.deepEqual(calls[0].body.output_config,{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{yes:{type:'boolean'}},required:['yes'],additionalProperties:false}}});
   const no=await judge(item,liveEnv,{fetch:reply(message('{"yes":false}'))});assert.equal(no.graded,true);assert.equal(no.yes,false);
+  for(const model of ['claude-sonnet-5-5','claude-opus-5-5-20261201',null]){const other=await judge(item,liveEnv,{fetch:reply({...message('{"yes":true}'),model})});assert.equal(other.graded,false,String(model));assert.equal(other.yes,null,String(model));assert.match(other.error,/not the pinned claude-opus-5-5/);}
   for(const stop of ['refusal','max_tokens']){const stopped=await judge(item,liveEnv,{fetch:reply(message('',stop))});assert.equal(stopped.graded,false,stop);assert.equal(stopped.yes,null,stop);}
   calls.length=0;const failed=await judge(item,liveEnv,{fetch:reply({type:'error',error:{type:'api_error',message:'down'}},500,{'retry-after-ms':'1'})});assert.equal(failed.graded,false);assert.equal(calls.length,2,'one SDK retry and none on top');assert.equal(failed.records[0].attempt,2);
   const offline=async()=>{throw new Error('the judge must not call out here');};

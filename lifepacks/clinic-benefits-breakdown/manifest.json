@@ -367,7 +367,7 @@
     "tasks/clinic-benefits-breakdown/tests/field-formats.json": "4d0db774f15df96306e1287ca54afd781395a55d43c8c4d9c94f138d5a6a32cc",
     "tasks/clinic-benefits-breakdown/tests/fixtures/e5-manual.json": "435573eb9cb8a37032817a01c6c1aa492bd62fdb8ea25d9726523fa954506095",
     "tasks/clinic-benefits-breakdown/tests/hints.md": "2ea204134ed22018abef6390d0a6730d53a957ee9f2b27cff69407db1a27190e",
-    "tasks/clinic-benefits-breakdown/tests/judge.cjs": "ad519b835a7649ed554e9ce62745a6ee34b7bb8228f2d6dd2d8f2b425e1afa40",
+    "tasks/clinic-benefits-breakdown/tests/judge.cjs": "36d1430d498581f5e8a2c4fb6541766eb0ff1768cc57e23c206fc947ec0bc5a0",
     "tasks/clinic-benefits-breakdown/tests/judge.json": "68be263174b27f5c367c2cde4fae5f07cc6120ccaff1385e0e14b8c415476e5e",
     "tasks/clinic-benefits-breakdown/tests/package-lock.json": "797b7556de64c4594af3ae12917b1c82d6c56c391ae9a284b678dfe0c174b97e",
     "tasks/clinic-benefits-breakdown/tests/package.json": "a4a96d99c71e4bc47754be12e502225390d7e4cc4d2535be90b5fa67018b342d",
@@ -376,7 +376,7 @@
     "tasks/clinic-benefits-breakdown/tests/strict-format.cjs": "f6f0bac09cd7d94e83a939f11d6cc391fa95a52768366b3a8757e073f022954f",
     "tasks/clinic-benefits-breakdown/tests/test.sh": "2d6f031458ace15903181def63c20e4587a8ab46656717f8a7200d09eba5d986",
     "tasks/clinic-benefits-breakdown/tests/test_outcomes.cjs": "6ac4d818e25da715ded724090ecae34591704bac28da55b30b843031e77998f3",
-    "tasks/clinic-benefits-breakdown/tests/test_outcomes.test.cjs": "41fd7facb79e93024db031137147b5bc91e3e79f72f7bd368987477fc261e0b8",
+    "tasks/clinic-benefits-breakdown/tests/test_outcomes.test.cjs": "ed6ea94baea08a1cd18b0f82d3bad10ae8853f39dfd41364e0a00bca0b0e0288",
     "tasks/clinic-benefits-breakdown/tests/variant.json": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d",
     "tasks/clinic-benefits-breakdown/tests/variants/control.json": "3e99112eda645da197fef053549bc6ea4c20f1e9d1ad1eb65e5b5b295a010a36",
     "tasks/clinic-benefits-breakdown/tests/variants/main.json": "ea670cb72599fe1439126040e71221328d1da69ecff90f2030362367a9845c9d"
