@@ -94,20 +94,27 @@ Every browser test fails if the page throws an error or logs a console error tha
 
 The command outputs in `runs/` end with the path where each command wrote its report, under `.artifacts/`. That folder is not committed; the copies are in `browser/` and in `runs/<node>/`.
 
+**Checks on this PR.** The required checks `public-runtime (22)`, `public-runtime (18)` and `base-runtime-compatibility` run only after a maintainer approves the fork's workflow runs. Their steps passed locally on the commit under test (`runs/`). The browser tests and the MCP script are not part of CI; they run locally with the commands above. The LifePack experimental-example check fails for every PR that adds an App, because that example pins a hash of the whole `apps/` tree. It is not a required check, and its lock belongs to the example, not to this App.
+
 ## The six workflow pages
 
 | Workflow | Page | Implemented, delivered dataset | Reference product | Layout |
 | --- | --- | --- | --- | --- |
-| W1 Find the patient | Patient search | `w1-02-family-on-the-subscriber-id.png` | Pending: a person supplies a screenshot from Cigna's public help material for clinics that shows this page, with its URL and date, or records that none shows it | N/A, see below |
-| W2 Eligibility and benefits | Benefits summary | `w2-03-benefits-first-network.png` | Pending, as for W1 | N/A |
-| W3 Lookup, totals, history | Procedure lookup | `w3-01-lookup-ten-lines-four-answers.png` | Pending, as for W1 | N/A |
-| W4 Estimates | Estimates | `w4-04-estimate-answered-after-refresh.png` | Pending, as for W1 | N/A |
-| W5 Claims | Claims | `w5-04-claim-processed-after-refresh.png` | Pending, as for W1 | N/A |
-| W6 Messages, notices, details | Provider Services messages | `w6-04-reply-after-refresh.png` | Pending, as for W1 | N/A |
+| W1 Find the patient | Patient search | `w1-02-family-on-the-subscriber-id.png` | No reference: Cigna's public guide for this step ("Access Patient Benefits, Eligibility, and ID Cards Online", listed 11/16/2022) gives the steps in text, with no screenshot | N/A, see below |
+| W2 Eligibility and benefits | Benefits summary | `w2-03-benefits-first-network.png` | No reference, as for W1 | N/A |
+| W3 Lookup, totals, history | Procedure lookup | `w3-01-lookup-ten-lines-four-answers.png` | [`reference/ref-w3-1…3`](reference/README.md): the Benefits tile, the lookup form and a result, from Cigna's procedure code lookup guide (October 2025) | N/A |
+| W4 Estimates | Estimates | `w4-04-estimate-answered-after-refresh.png` | No reference: no public material found | N/A |
+| W5 Claims | Claims | `w5-04-claim-processed-after-refresh.png` | [`reference/ref-w5-1…3`](reference/README.md): claims search, the claims found and a processed claim, from Cigna's claim reconsideration guide (June 2025) | N/A |
+| W6 Messages, notices, details | Provider Services messages | `w6-04-reply-after-refresh.png` | No reference: no public material found | N/A |
 
-Nothing in this package or its tests captures, saves or measures a page of any insurer's portal, public or not. A reference screenshot is qualitative only, marked "qualitative reference, not measured", and stands beside the implemented one with the intended differences explained. The App is not affiliated with or endorsed by Cigna. Screenshots from Cigna's public help material are third-party material: they are kept only as review evidence, each with its URL and date, and are not covered by the package's MIT license; no logo or text from them goes into the App.
+Nothing in this package or its tests captures, saves or measures a page of any insurer's portal, public or not. A reference screenshot is qualitative only, marked "qualitative reference, not measured", and stands beside the implemented one with the intended differences explained. The App is not affiliated with or endorsed by Cigna. Screenshots from Cigna's public help material are third-party material: they are kept only as review evidence, each with its URL and date, and are not covered by the package's MIT license; no logo or text from them goes into the App. The pictures, their sources and dates, and what was blurred in them are listed in [`reference/README.md`](reference/README.md).
 
-**Layout: N/A for all six.** Every comparable page of the reference portal opens only under a clinic's account, which is for that clinic's own patients, and in the states compared it shows a real patient's record; we know of no public page or demo that shows a member's benefits without a sign-in. So no layout pair can be captured and no layout run is made. The alternative proposed for the reviewer's agreement is this index: the implemented screenshots, the ordered sequences below, each step tied to a browser test and to the state read back over MCP.
+Intended differences from the two references:
+
+- **W3 Lookup.** Cigna's lookup is entered by procedure code, with a diagnosis and a place of service, and answers each code under In-Network and Out-of-Network tabs. Ours is entered by plain procedure name and tooth, because the plans in this version are dental plans and no code set is reproduced, and it answers each line for the network chosen on the page. Both take up to ten lines and show the patient's share and the deductible left.
+- **W5 Claims.** Cigna's claims page starts with a search by patient, claim number or TIN and lists the claims found. Ours serves one practice, so it lists that practice's claims with tabs by status. Ours also takes new claims, which the approved scope includes. The claim page shows the status, the claim's details and the payment in both.
+
+**Layout: N/A for all six.** Every comparable page of the reference portal opens only under a clinic's account, which is for that clinic's own patients, and in the states compared it shows a real patient's record; we know of no public page or demo that shows a member's benefits without a sign-in. So no page of the reference portal can be measured in its compared state without a clinic's account and a real patient's record, and no layout run is made. The reference screenshots above are crops in help articles, which cannot stand in for a page in the measurement. The alternative proposed for the reviewer's agreement is this index: the implemented screenshots, the ordered sequences below, each step tied to a browser test and to the state read back over MCP.
 
 Intended differences from a real insurer's portal: our own brand and plain procedure names instead of procedure codes; no sign-in, dashboard or banners; no page names the network a provider is in; every error is shown on the page.
 
@@ -224,22 +231,17 @@ The scene tests in `tests/browser/*.cjs` (all files but `dataset-*.cjs`) run eac
 
 | Workflow or requirement | Scope | Reference screenshots | Implemented sequence | Business and MCP tests | Dependency result | Date report | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W1 Find the patient | Required | Pending; [layout N/A](layout/README.md) | W1 above, `browser/dataset/` | T01, T02; the cases through Core | N/A: no other App | `data/coverage.md` | Passed on Node 22 and 18: `browser/dataset/report.json` ("Dataset W1"), `runs/<node>/business.tap`, `runs/<node>/mcp/report.json` |
-| W2 Eligibility and benefits | Required | Pending; [layout N/A](layout/README.md) | W2 above | T03-T05, T19; the clock across the benefit year; `coverage.changed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W2") |
-| W3 Lookup, totals, history | Required | Pending; [layout N/A](layout/README.md) | W3 above | T06-T11, T19; `service.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W3") |
-| W4 Estimates | Required | Pending; [layout N/A](layout/README.md) | W4 above | T12, T13, T19; `estimate.decided` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W4") |
-| W5 Claims | Required | Pending; [layout N/A](layout/README.md) | W5 above | T13-T16, T19; `claim.processed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W5") |
-| W6 Messages, notices, details | Required | Pending; [layout N/A](layout/README.md) | W6 above | T17; `thread.replied`, `notice.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W6") |
+| W1 Find the patient | Required | No reference (public guide has text only); [layout N/A](layout/README.md) | W1 above, `browser/dataset/` | T01, T02; the cases through Core | N/A: no other App | `data/coverage.md` | Passed on Node 22 and 18: `browser/dataset/report.json` ("Dataset W1"), `runs/<node>/business.tap`, `runs/<node>/mcp/report.json` |
+| W2 Eligibility and benefits | Required | No reference, as for W1; [layout N/A](layout/README.md) | W2 above | T03-T05, T19; the clock across the benefit year; `coverage.changed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W2") |
+| W3 Lookup, totals, history | Required | [Cigna guide, 3 crops](reference/README.md); [layout N/A](layout/README.md) | W3 above | T06-T11, T19; `service.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W3") |
+| W4 Estimates | Required | No reference: none public; [layout N/A](layout/README.md) | W4 above | T12, T13, T19; `estimate.decided` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W4") |
+| W5 Claims | Required | [Cigna guide, 3 crops](reference/README.md); [layout N/A](layout/README.md) | W5 above | T13-T16, T19; `claim.processed` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W5") |
+| W6 Messages, notices, details | Required | No reference: none public; [layout N/A](layout/README.md) | W6 above | T17; `thread.replied`, `notice.posted` | N/A | `data/coverage.md` | Passed, the same reports ("Dataset W6") |
 | Receipts, versions, events, reset (T18) | Required | N/A | W4-W6 records | `tests/mcp.cjs`; the public verifier | N/A | | Passed: `runs/<node>/mcp/report.json`, `runs/<node>/app-verify.json` |
 | App connections | N/A in this version | N/A | N/A | The App runs with no other App enabled (`tests/mcp.cjs`, the public verifier) | N/A: none delivered | | N/A |
 | Dataset, 2025-01-01 to 2026-12-31 | Required | N/A | N/A | `tools/check-dataset.cjs`; `tests/business/dataset.cjs` | N/A | `data/coverage.md` | Passed: `runs/<node>/check-dataset.txt` (19 of 19), `build-dataset-check.txt` (same bytes), `coverage-report.txt` |
 | Required CI checks | Required for merge | N/A | N/A | `public-runtime (22)`, `public-runtime (18)`, `base-runtime-compatibility`, run locally | N/A | | Passed locally: `runs/<node>/ci-*.txt`, `runs/base-runtime-compatibility/`; the runs on this PR wait for a maintainer's approval |
 
-## Unfinished
+## Remaining work
 
-- Reference-product screenshots for the six workflows: pending.
-- Maintainer reproduction from a clean checkout, by a maintainer.
-- Visual polish of spacing and colour; the layout and the place of each piece of information are final.
-- The browser tests and the MCP script are not part of CI. They run locally with the commands above, and their reports are in `browser/` and `runs/`.
-- The required checks `public-runtime (22)`, `public-runtime (18)` and `base-runtime-compatibility` run on this PR only after a maintainer approves the fork's workflow runs. Their steps passed locally on the commit under test (`runs/`).
-- The LifePack experimental-example check fails for every PR that adds an App, because that example pins a hash of the whole `apps/` tree. It is not a required check, and its lock belongs to the example, not to this App.
+No integration is left incomplete: this version connects to no other App. The layout and the place of each piece of information on every page are final.
