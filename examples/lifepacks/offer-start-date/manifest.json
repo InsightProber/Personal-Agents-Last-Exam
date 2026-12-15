@@ -32,22 +32,22 @@
       "id": "lifepack-harbor-steps",
       "kind": "adapter",
       "version": "0.3.0",
-      "revision": "3038f2caa4df5522d43e6629e2e585a1b954d6f9",
-      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/3038f2caa4df5522d43e6629e2e585a1b954d6f9/scripts/lifepack",
+      "revision": "4fbb17f376b31089daa2b1d6f323fdae6d264928",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/4fbb17f376b31089daa2b1d6f323fdae6d264928/scripts/lifepack",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
           "scripts/lifepack"
         ],
-        "sha256": "d4e5e0bb413710bb914af15787f0111a2a248523230f4588ee51674b76e395f7"
+        "sha256": "52da6577e9cddfd3a0833dbdad055d398dee5dc99a937df72b31bc591d105ca3"
       }
     },
     {
       "id": "pale-runtime",
       "kind": "core",
       "version": "1.6.0",
-      "revision": "3038f2caa4df5522d43e6629e2e585a1b954d6f9",
-      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/3038f2caa4df5522d43e6629e2e585a1b954d6f9/runtime",
+      "revision": "4fbb17f376b31089daa2b1d6f323fdae6d264928",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/4fbb17f376b31089daa2b1d6f323fdae6d264928/runtime",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
@@ -55,7 +55,7 @@
           "package.json",
           "LICENSE"
         ],
-        "sha256": "75ab68511a38085bdda162d376c7aece6d0c926fc28f6412028ce886d6561c97"
+        "sha256": "c0b5a80af7176aac0a43c11417f1290ed897793d53b1eddc5bf7ab37aafb5285"
       }
     },
     {
