@@ -39,7 +39,7 @@ harbor run -p build/clinic-trial -a oracle \
   --verifier-env 'PALE_JUDGE_API_KEY=${PALE_JUDGE_API_KEY}'
 ```
 
-Use Harbor 0.27.0 and Docker. Set the two judge variables in your shell for this invocation (`PALE_JUDGE_MODEL=claude-opus-5-5` and an Anthropic API key as `PALE_JUDGE_API_KEY`); the placeholders are resolved for the verifier. `PALE_JUDGE_BASE_URL` is optional and only replaces the Anthropic API endpoint. The verifier installs its judge client with `npm ci` from `tests/package-lock.json`, so it needs network access, which the task allows. The task image installs the browser packages pinned in its npm lockfile. Add `--hinted` to `to-harbor.cjs` for the hinted build. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
+Use Harbor 0.27.0 and Docker. Set the two judge variables in your shell for this invocation (`PALE_JUDGE_MODEL=claude-opus-5-5` and an Anthropic API key as `PALE_JUDGE_API_KEY`); the placeholders are resolved for the verifier. `PALE_JUDGE_BASE_URL` is optional and only replaces the Anthropic API endpoint; it takes effect only when it is also passed to the verifier (for example `--verifier-env 'PALE_JUDGE_BASE_URL=${PALE_JUDGE_BASE_URL}'`). The verifier installs its judge client with `npm ci` from `tests/package-lock.json`, so it needs network access, which the task allows. The task image installs the browser packages pinned in its npm lockfile. Add `--hinted` to `to-harbor.cjs` for the hinted build. For the isolation check, build a separate directory with `--probe` and run it with the oracle. To inspect the empty baseline, run the ordinary build with `-a nop`.
 
 ## Scoring
 

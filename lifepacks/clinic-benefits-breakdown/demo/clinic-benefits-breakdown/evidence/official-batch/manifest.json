@@ -2,10 +2,12 @@
  "schema": "clinic-benefits-batch-manifest/1",
  "algorithm": "sha256",
  "files": {
-  "README.md": "0c6c52641c3b5d5eb921746ddf7df2d5c7c5b8798648c49b5c7d4a7e85dc5a9f",
+  "README.md": "5db8a0d98b5af0ef651e1439f8f1955cf91837587c7a4421339d5e9286dae2cd",
+  "failure-analysis.md": "c549dd53ddb4753301c01ba4b20027f1e091ca744909dbbea1b9a477ee04fe6b",
   "freeze-amendment.md": "badb95060a8c7dc32d0baeaa6af676a6d2b78a8f7392eb0540a62fb3dac67386",
   "freeze.json": "99899c69f368ca96b6ad3f6d121b887f5424094d64ade9e1fb64535da9d0ada2",
   "freeze.md": "11a5248096a26eb97b69371466e4170f8681452b0ca1d4e2e534ab6742b2740c",
+  "runs-index.json": "9e8bdcaacfd06be55843ec0193647bca7ab2dfcf3cb173e054807af3f5ac4027",
   "runs/o-h1/outcome.json": "5904c81a16c54fbd5849fc7df02db22d6c0741ac52d09135108afcc412907240",
   "runs/o-h1/reward.json": "4707bf270fbb2bd6998496e08e77f7ae4063054bbecaff9479c26efcc40f0172",
   "runs/o-h1/summary.json": "738edea63d4bb83b928c5af9503cd8cfa6ef8eb69ed13e69f65919593cdbaab2",

@@ -1,6 +1,6 @@
 {
  "label": "o2-h1",
- "hinted": false,
+ "hinted": true,
  "status": "completed",
  "status_note": null,
  "credential": "API key",

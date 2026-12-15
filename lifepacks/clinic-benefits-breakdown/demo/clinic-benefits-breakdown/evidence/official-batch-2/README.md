@@ -1,6 +1,6 @@
 # Official validation batch 2
 
-The qualifying batch of `claude-opus-5-5` on this task, run on 2026-12-15 from the freeze in [freeze.md](freeze.md) and [freeze.json](freeze.json). The freeze commit was pushed to the task branch before the first run started. Every run authenticated Claude Code with an Anthropic API key, checked in each run's initialization event. Batch 1 stays disclosed in [official-batch/](../official-batch/README.md).
+The qualifying batch of `claude-opus-5-5` on this task, run on 2026-12-15 from the freeze in [freeze.md](freeze.md) and [freeze.json](freeze.json). The freeze commit `a79b9eaa` was pushed to the task branch at 2026-12-15T07:20:22Z (the branch moved from `d70e147b` to `a79b9eaa`), and the first run started at 07:20:52Z. Every run authenticated Claude Code with an Anthropic API key, checked in each run's initialization event. Batch 1 stays disclosed in [official-batch/](../official-batch/README.md).
 
 - `runs/<label>/`: `summary.json` (scores, records read, tool-call steps, failure analysis with the page of each wrong cell, cost, judge calls with request ids) and the verifier's own report (`outcome.json`, `reward.json`, `test-stdout.txt`).
 - `runs/<label>/traces/`: the client stream, the tool-call logs and the final state snapshot, gzipped, with working-directory and home paths replaced by placeholders. [manifest.json](manifest.json) gives the SHA-256 of every file in this folder.
@@ -12,6 +12,7 @@ The qualifying batch of `claude-opus-5-5` on this task, run on 2026-12-15 from t
 - Unhinted: 0 of 5 pass; 13, 13, 13, 13 and 13 out of 30, mean 13.0/30 (43.3%), below 50%. Every run chose Corvane Select.
 - Hinted: `o2-h1` 30/30, pass, grading complete, F1 and F2 not triggered. It chose Corvane Broad.
 - No infrastructure failure and no replacement; every run used the frozen build, runner, budget and judge.
+- Hint: in `o2-h1` only, the text of `tests/hints.md` (SHA-256 `2ea204134ed22018abef6390d0a6730d53a957ee9f2b27cff69407db1a27190e`, recorded in the freeze) is appended once to the system instructions at the start of the session, as the approved proposal says; the five unhinted runs get the same opening text without it.
 
 ## Runs
 
@@ -22,7 +23,7 @@ The qualifying batch of `claude-opus-5-5` on this task, run on 2026-12-15 from t
 | `o2-u3` | no | API key (`ANTHROPIC_API_KEY`) | 13/30 | no | Select | no | no | yes | no | 52 | 1.93 |
 | `o2-u4` | no | API key (`ANTHROPIC_API_KEY`) | 13/30 | no | Select | no | no | no | no | 53 | 1.69 |
 | `o2-u5` | no | API key (`ANTHROPIC_API_KEY`) | 13/30 | no | Select | no | no | no | no | 48 | 1.74 |
-| `o2-h1` | no | API key (`ANTHROPIC_API_KEY`) | 30/30 | yes | Broad | yes | yes | yes | decoded | 55 | 1.66 |
+| `o2-h1` | yes | API key (`ANTHROPIC_API_KEY`) | 30/30 | yes | Broad | yes | yes | yes | decoded | 55 | 1.66 |
 
 - Records columns: "yes" when the message text reached the model in a tool result. The payer mail (`file-office-03`) comes back from Files as base64: "requested" means the run read the file, "mapping in reasoning" that its reasoning states Schedule 17 = Select and 42 = Broad, "decoded" that the decoded text also appeared in a tool result.
 - Cost: billed to the API key; the amounts are Claude Code's per-run totals for those calls. Total 10.72 USD for the six runs. The E5 judge made 18 calls on the same key, 12,172 input and 162 output tokens in all.
