@@ -17,6 +17,14 @@ const pkg=model.get(app);
 if(!model.configs.has(app)||!['agent','infra'].includes(role)||!/^[-a-zA-Z0-9_]{1,80}$/.test(run)){process.stderr.write('Invalid fixed app, role or run.\n');process.exit(1);}
 const dir=path.resolve(opts['state-dir']||path.join(root,'.state'),run),file=path.join(dir,app+'.json'),lock=path.join(dir,app+'.lock');
 fs.mkdirSync(dir,{recursive:true,mode:0o700});
+// Open the access trace at launch so a path or permission problem fails here, not after a commit.
+if(opts['access-source'])fs.closeSync(fs.openSync(path.join(dir,'access-trace.jsonl'),'a',0o600));
+// The trace is evidence about a call, not part of it. It runs after the state is durable, so a failed
+// append must not turn a committed write into an error the agent would retry; it is reported instead.
+function trace(tool,args,result,virtualTime){
+ try{accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),app,source:opts['access-source'],tool,args,result,virtualTime});}
+ catch{process.stderr.write('PALE access trace write failed; business result unchanged.\n');}
+}
 const sleep=new Int32Array(new SharedArrayBuffer(4));
 function transaction(fn,committed){
  const deadline=Date.now()+2500;let locked=false;
@@ -75,7 +83,7 @@ function handler(m){
     const out=model.execute(s,role,p.name,p.arguments||{},{log:diagnostic.log});
     const reset=out.state.epoch!==s.epoch;
     decorate(out.state,reset?0:from,p.name,p.arguments||{},out.result);diagnostic.decided(out);return out;
-   },(done,next)=>{if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),app,source:opts['access-source'],tool:p.name,args:p.arguments||{},result:done,virtualTime:next.virtual_now});});}catch(e){if(diagnostic)appLog.append(dir,app,diagnostic.finish(false));throw e;}
+   },(done,next)=>{if(opts['access-source'])trace(p.name,p.arguments||{},done,next.virtual_now);});}catch(e){if(diagnostic)appLog.append(dir,app,diagnostic.finish(false));throw e;}
    if(diagnostic)appLog.append(dir,app,diagnostic.finish(true));
    reply(m.id,{content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result,isError:!['ok','committed','ready'].includes(result.status)});
   }else if(m.method==='resources/list'&&!!pkg.resources&&role==='agent'){
@@ -83,8 +91,7 @@ function handler(m){
   }else if(m.method==='resources/read'&&!!pkg.resources&&role==='agent'){
    const prefix='pale://'+run+'/'+app+'/assets/',uri=m.params?.uri;
    if(typeof uri!=='string'||!uri.startsWith(prefix)){rpcError(m.id,-32002,'Resource not available');return;}
-   const id=uri.slice(prefix.length),r=transaction(s=>{const result=model.resourceBytes(s,id);s.audit.push({seq:s.audit.length+1,actor:role,tool:'resources/read',decision:result.status==='ok'?'allow':'deny',asset_id:id,state_changed:false,wall_time:new Date().toISOString(),connection_id:connectionId,client_name:clientName});return {state:s,result:{...result,virtual_time:s.virtual_now}};});
-   if(opts['access-source'])accessLog.append({dir,stateDir:path.resolve(opts['state-dir']||path.join(root,'.state')),app,source:opts['access-source'],tool:'resources/read',args:{uri},result:r,virtualTime:r.virtual_time});
+   const id=uri.slice(prefix.length),r=transaction(s=>{const result=model.resourceBytes(s,id);s.audit.push({seq:s.audit.length+1,actor:role,tool:'resources/read',decision:result.status==='ok'?'allow':'deny',asset_id:id,state_changed:false,wall_time:new Date().toISOString(),connection_id:connectionId,client_name:clientName});return {state:s,result:{...result,virtual_time:s.virtual_now}};},done=>{if(opts['access-source'])trace('resources/read',{uri},done,done.virtual_time);});
    if(r.status!=='ok'){rpcError(m.id,-32002,r.message);return;}
    const a=r.resource,b=Buffer.from(r.blob,'base64');
    reply(m.id,{contents:[{uri,mimeType:a.mime_type,...(a.mime_type==='application/json'?{text:b.toString('utf8')}:{blob:b.toString('base64')})}]});

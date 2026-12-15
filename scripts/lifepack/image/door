@@ -76,6 +76,7 @@ case "${1:-}" in
       sleep 0.05
       i=$((i + 1))
     done
+    cat "$web_dir/host.log" >&2 || true
     echo "door: Web App did not start" >&2
     exit 1
     ;;

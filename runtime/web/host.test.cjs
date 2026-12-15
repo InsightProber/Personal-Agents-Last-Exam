@@ -138,6 +138,25 @@ test('a Host writes the access trace only when its launcher opts in',async()=>{
   }finally{await host?.close();fs.rmSync(stateDir,{recursive:true,force:true});}
 });
 
+test('a trace write failure after commit leaves the business result unchanged',async()=>{
+  const stateDir=fs.mkdtempSync(path.join(os.tmpdir(),'pale-web-trace-fail-'));let host;
+  const trace=path.join(stateDir,'failopen','access-trace.jsonl');
+  try{
+    host=await start({app:'notes',stateDir,run:'failopen',accessSource:'web'});
+    assert.equal(fs.statSync(trace).isFile(),true,'the trace is opened at launch');
+    fs.rmSync(trace);fs.mkdirSync(trace);
+    const listed=await host.client.call('notes.list');
+    const written=await host.client.call('notes.create',{title:'Committed without trace',expected_version:listed.version,request_id:'fail-open'});
+    assert.equal(written.status,'committed');
+    assert.ok((await host.client.call('notes.list')).items.some(x=>x.title==='Committed without trace'));
+    assert.match(host.client.errors,/PALE access trace write failed; business result unchanged/);
+    await host.close();host=null;
+    // With the trace path unusable at launch, the Agent connection fails before any call.
+    const client=new Client('notes','agent','failopen',stateDir,'trace-launch-test',{accessSource:'mcp'});
+    try{await assert.rejects(client.initialize());}finally{await client.close();}
+  }finally{await host?.close();fs.rmSync(stateDir,{recursive:true,force:true});}
+});
+
 test('declared static root, public files and SPA fallback stay inside those trees',async()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pale-web-static-'));
   const appDir=path.join(dir,'notes');
